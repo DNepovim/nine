@@ -955,19 +955,19 @@ msgstr "Nejlepší skóre nahoře"
 msgid "BETTER ON YOUR PHONE"
 msgstr "NA TELEFONU JE TO LEPŠÍ"
 
-#: modes/challenges/catalog.ts:851
+#: modes/challenges/catalog.ts:853
 msgid "BIN"
 msgstr "BIN"
 
-#: modes/challenges/catalog.ts:848
+#: modes/challenges/catalog.ts:850
 msgid "BINA­RY"
 msgstr "DVOJ­KOVĚ"
 
-#: modes/challenges/catalog.ts:991
+#: modes/challenges/catalog.ts:993
 msgid "BLACK­OUT"
 msgstr "TMA"
 
-#: modes/challenges/catalog.ts:994
+#: modes/challenges/catalog.ts:996
 msgid "BLK"
 msgstr "TMA"
 
@@ -1064,7 +1064,7 @@ msgstr "VÝZVA SE ZAVŘE ZA"
 #: components/overlays/admin-challenges.tsx:55
 #: components/overlays/admin-overlay.tsx:243
 #: components/overlays/admin-sessions.tsx:57
-#: components/overlays/player-profile-overlay.tsx:305
+#: components/overlays/player-profile-overlay.tsx:301
 #: lib/how-to-play-sections.ts:33
 msgid "CHALLENGES"
 msgstr "VÝZVY"
@@ -1152,7 +1152,7 @@ msgstr "Až budeš chvíli sbírat body, vrať se k Tréninku. Je to jediné mí
 msgid "Comfortable. Comfort is how boards change hands."
 msgstr "Pohodlné vedení. Právě takhle žebříčky mění majitele."
 
-#: components/overlays/player-profile-overlay.tsx:375
+#: components/overlays/player-profile-overlay.tsx:371
 msgid "COMPARE WITH ME"
 msgstr "POROVNAT SE MNOU"
 
@@ -1290,7 +1290,7 @@ msgstr "Sněz poslední z nich a prázdná řada začne pulzovat: hladovíš a k
 msgid "EDIT CHALLENGE"
 msgstr "EDIT CHALLENGE"
 
-#: modes/challenges/catalog.ts:852
+#: modes/challenges/catalog.ts:854
 msgid "Eight keys, each on or off."
 msgstr "Osm tlačítek, každé zapnuté, nebo vypnuté."
 
@@ -1349,7 +1349,7 @@ msgstr "Každý den patřil hráči [A], kromě jednoho: [D] ho vzal [B]. Stači
 msgid "Every hit spins the dial."
 msgstr "Každý zásah roztočí číselník."
 
-#: modes/challenges/catalog.ts:922
+#: modes/challenges/catalog.ts:924
 msgid "Every move works backwards."
 msgstr "Každý pohyb funguje obráceně."
 
@@ -1566,7 +1566,7 @@ msgstr "O krok vpřed"
 msgid "Four keys, doubled speed"
 msgstr "Čtyři tlačítka, dvojnásobné tempo"
 
-#: modes/challenges/catalog.ts:787
+#: modes/challenges/catalog.ts:789
 msgid "FREEZE"
 msgstr "MRÁZ"
 
@@ -1574,7 +1574,7 @@ msgstr "MRÁZ"
 msgid "Friday"
 msgstr "v pátek"
 
-#: modes/challenges/catalog.ts:790
+#: modes/challenges/catalog.ts:792
 msgid "FRZ"
 msgstr "MRZ"
 
@@ -1812,7 +1812,7 @@ msgstr "NAINSTALOVAT"
 msgid "INTO THE DEEP"
 msgstr "DO HLOUBKY"
 
-#: components/overlays/player-profile-overlay.tsx:151
+#: components/overlays/player-profile-overlay.tsx:147
 msgid "IS THAT YOU?"
 msgstr "TO JSI TY?"
 
@@ -2108,11 +2108,11 @@ msgstr "Messages sent in"
 msgid "MINUTES"
 msgstr "MINUTES"
 
-#: modes/challenges/catalog.ts:921
+#: modes/challenges/catalog.ts:923
 msgid "MIR"
 msgstr "ZRC"
 
-#: modes/challenges/catalog.ts:918
+#: modes/challenges/catalog.ts:920
 msgid "MIR­ROR"
 msgstr "ZRCA­DLO"
 
@@ -2298,7 +2298,7 @@ msgstr "No role's stack holds this feature."
 msgid "No roles yet."
 msgstr "No roles yet."
 
-#: components/overlays/player-profile-overlay.tsx:317
+#: components/overlays/player-profile-overlay.tsx:313
 msgid "No runs counted yet."
 msgstr "Zatím tu není započítaná žádná hra."
 
@@ -2810,7 +2810,7 @@ msgstr "Zahraj si na Těžkém žebříčku."
 #: components/overlays/game-over-overlay.tsx:358
 #: components/overlays/multiplayer-game-over.tsx:188
 msgid "PLAY AGAIN"
-msgstr "HRÁT ZNOVU"
+msgstr "HRAJ ZNOVU"
 
 #: constants/achievements.ts:662
 msgid "Play five runs with friends and win none of them."
@@ -3450,7 +3450,7 @@ msgstr "SESTUP NA {rungName}"
 
 #: components/overlays/game-over-challenge.tsx:30
 msgid "STEP UP TO {rungName}"
-msgstr "POSUŇ SE NA {rungName}"
+msgstr "ZKUS {rungName}"
 
 #: components/overlays/how-to-play-achievements.tsx:38
 msgid "Sticking with it — targets landed across every run you have ever played, and days played in a row."
@@ -3736,7 +3736,7 @@ msgstr "Hrdina se zastaví hodně před branou, hradby se táhnou přes horní o
 msgid "The hit that leaves the board empty counts double."
 msgstr "Zásah, po kterém zůstane mřížka prázdná, se počítá dvakrát."
 
-#: modes/challenges/catalog.ts:995
+#: modes/challenges/catalog.ts:997
 msgid "The keys go dark. Count in your head."
 msgstr "Tlačítka zhasnou. Počítej v hlavě."
 
@@ -3778,7 +3778,7 @@ msgstr "Pořád stejná devítka. Buď rychlý."
 msgid "The standings stay exactly as they are and the places settle now. This cannot be undone — running it again is a new session, with a board of its own."
 msgstr "The standings stay exactly as they are and the places settle now. This cannot be undone — running it again is a new session, with a board of its own."
 
-#: modes/challenges/catalog.ts:791
+#: modes/challenges/catalog.ts:793
 msgid "The sum only moves when you hit."
 msgstr "Součet se pohne, jen když trefíš."
 
@@ -3918,7 +3918,7 @@ msgstr "TOHLE JE TVŮJ SOUČET"
 msgid "This one is over. The dial has been kinder to them."
 msgstr "Tohle je rozhodnuto. Číselník byl k soupeři laskavější."
 
-#: components/overlays/player-profile-overlay.tsx:257
+#: components/overlays/player-profile-overlay.tsx:253
 msgid "This profile could not be loaded."
 msgstr "Profil se nepodařilo načíst."
 
@@ -4040,7 +4040,7 @@ msgstr "ZKUS {modeName}"
 
 #: components/crash-screen.tsx:27
 #: components/overlays/compare-overlay.tsx:180
-#: components/overlays/player-profile-overlay.tsx:265
+#: components/overlays/player-profile-overlay.tsx:261
 msgid "TRY AGAIN"
 msgstr "ZKUSIT ZNOVU"
 
@@ -4229,7 +4229,7 @@ msgstr "KÝM CHCEŠ BÝT?"
 msgid "WHO IS BETTER?"
 msgstr "KDO JE LEPŠÍ?"
 
-#: components/overlays/player-profile-overlay.tsx:151
+#: components/overlays/player-profile-overlay.tsx:147
 msgid "WHO IS IT?"
 msgstr "KDO TO JE?"
 
