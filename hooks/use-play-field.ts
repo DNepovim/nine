@@ -25,6 +25,7 @@ import { track } from '@/lib/analytics'
 import { drillFor } from '@/lib/drill'
 import { headingOf } from '@/lib/run-average'
 import { newRunId } from '@/lib/run-id'
+import { analyticsKindOf } from '@/lib/run-kind'
 import { savedSessionOf } from '@/lib/run-session'
 import { STEP_UP_BOARD } from '@/lib/step-up'
 import { tipForTarget } from '@/lib/tutorial-tip'
@@ -108,7 +109,12 @@ export function usePlayField({
     onRestart: () => {
       endRunEarly('restart')
       send({ type: 'RESTART', now: Date.now(), runId: newRunId() })
-      track('run_started', { mode, difficulty, from: 'hold' })
+      track('run_started', {
+        mode,
+        difficulty,
+        kind: analyticsKindOf(mode, tutorial),
+        from: 'hold',
+      })
     },
   })
 

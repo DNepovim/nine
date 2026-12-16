@@ -15,6 +15,7 @@ import type { ScreenSession } from '@/hooks/use-run-session'
 import type { ScreenDialogs } from '@/hooks/use-screen-dialogs'
 import { track } from '@/lib/analytics'
 import { newRunId } from '@/lib/run-id'
+import { analyticsKindOf } from '@/lib/run-kind'
 import { isMode } from '@/modes'
 
 // The menu-level overlays and the intro's dialogs: options, the news, the guide, joining a
@@ -205,7 +206,12 @@ export function MenuDialogs({
               send({ type: 'START', now: Date.now(), runId: newRunId() })
               setChallengeCard(undefined)
               setMenuOverlay('none')
-              track('run_started', { mode: modeId, difficulty, from: 'dev' })
+              track('run_started', {
+                mode: modeId,
+                difficulty,
+                kind: analyticsKindOf(modeId, false),
+                from: 'dev',
+              })
               return
             }
             // Set before the run is dealt, so the first thing the run can do —
@@ -223,7 +229,12 @@ export function MenuDialogs({
             send({ type: 'SET_MODE', mode: modeId })
             send({ type: 'START', now: Date.now(), runId: newRunId() })
             setChallengeCard(undefined)
-            track('run_started', { mode: modeId, difficulty, from: 'session' })
+            track('run_started', {
+              mode: modeId,
+              difficulty,
+              kind: analyticsKindOf(modeId, false),
+              from: 'session',
+            })
           }}
           onDismiss={() => {
             setChallengeCard(undefined)

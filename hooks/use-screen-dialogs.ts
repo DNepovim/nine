@@ -101,7 +101,8 @@ export function useScreenDialogs({ control }: { control: ScreenControl }) {
       send({ type: 'SET_MODE', mode: WELCOME_BOARD.mode })
       send({ type: 'SET_DIFFICULTY', difficulty: WELCOME_BOARD.difficulty })
       send({ type: 'START', now: Date.now(), runId: newRunId(), tutorial: true })
-      if (from !== 'dev') track('run_started', { ...WELCOME_BOARD, from })
+      if (from !== 'dev')
+        track('run_started', { ...WELCOME_BOARD, kind: 'tutorial', from })
     },
     [send],
   )

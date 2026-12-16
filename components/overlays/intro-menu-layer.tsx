@@ -8,6 +8,7 @@ import type { ScreenDialogs } from '@/hooks/use-screen-dialogs'
 import { idsOf, latestAchievement } from '@/lib/achievement-store'
 import { track } from '@/lib/analytics'
 import { newRunId } from '@/lib/run-id'
+import { analyticsKindOf } from '@/lib/run-kind'
 import { bestOn } from '@/machines/game'
 
 // The intro screen, as the game screen hands it everything it reads and every door it opens.
@@ -94,7 +95,12 @@ export function IntroMenuLayer({
             setRunSession(null)
             setMenuInitialTab('alone')
             send({ type: 'START', now: Date.now(), runId: newRunId() })
-            track('run_started', { mode, difficulty, from: 'menu' })
+            track('run_started', {
+              mode,
+              difficulty,
+              kind: analyticsKindOf(mode, false),
+              from: 'menu',
+            })
           }}
           onPlayArcade={() => {
             setMenuInitialTab('alone')

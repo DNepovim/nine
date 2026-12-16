@@ -13,6 +13,7 @@ import { currentBoardMedals } from '@/lib/board-medals'
 import { recordScreen, type RecordScreen } from '@/lib/champions'
 import { runChallenge } from '@/lib/next-challenge'
 import { heldPeriods, medalPeriods } from '@/lib/record-medals'
+import { analyticsKindOf } from '@/lib/run-kind'
 import { countRun } from '@/lib/run-submission'
 import { runKindOf } from '@/lib/run-totals'
 import { claimedTime } from '@/machines/game'
@@ -47,6 +48,7 @@ export function useRunEnding({
     spdSum,
     state,
     strikes,
+    tutorial,
   } = control
   const { isReady, nickname, userId } = account
   const { setShowNicknameModal, submitScore } = asks
@@ -115,6 +117,7 @@ export function useRunEnding({
       track('run_finished', {
         mode,
         difficulty,
+        kind: analyticsKindOf(mode, tutorial),
         score: state.context.score,
         hits: state.context.hits,
         strikes: state.context.strikes,
@@ -241,6 +244,7 @@ export function useRunEnding({
     track('run_ended', {
       mode,
       difficulty,
+      kind: analyticsKindOf(mode, tutorial),
       reason,
       score: state.context.score,
       hits: state.context.hits,

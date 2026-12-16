@@ -19,6 +19,7 @@ import { glowStyle } from '@/hooks/use-scheme'
 import { track } from '@/lib/analytics'
 import type { AnalyticsEvents } from '@/lib/analytics-events'
 import { newRunId } from '@/lib/run-id'
+import { analyticsKindOf } from '@/lib/run-kind'
 import { restoredSessionOf } from '@/lib/run-session'
 import { accentFor, subtitleFor } from '@/lib/run-title'
 import { restoreRun, savedPositions } from '@/lib/saved-run'
@@ -112,6 +113,7 @@ export function useRunControl() {
       track('run_paused', {
         mode,
         difficulty,
+        kind: analyticsKindOf(mode, tutorial),
         source,
         score,
         hits,
@@ -146,6 +148,7 @@ export function useRunControl() {
       track('run_resumed', {
         mode,
         difficulty,
+        kind: analyticsKindOf(mode, tutorial),
         away_ms: pausedAt === null ? 0 : now - pausedAt,
       })
       send({ type: 'RESUME', now })

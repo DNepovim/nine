@@ -17,6 +17,7 @@ import { achievementCard } from '@/lib/achievements'
 import { track } from '@/lib/analytics'
 import { personalBar } from '@/lib/announcements'
 import { newRunId } from '@/lib/run-id'
+import { analyticsKindOf } from '@/lib/run-kind'
 import { sessionClockOf } from '@/lib/run-session'
 import { STEP_UP_BOARD } from '@/lib/step-up'
 import { bestOn } from '@/machines/game'
@@ -155,7 +156,12 @@ export function RunOverlays({
         achievementFacts={achievements.facts}
         onPlayAgain={() => {
           send({ type: 'RESTART', now: Date.now(), runId: newRunId() })
-          track('run_started', { mode, difficulty, from: 'play_again' })
+          track('run_started', {
+            mode,
+            difficulty,
+            kind: analyticsKindOf(mode, tutorial),
+            from: 'play_again',
+          })
         }}
         onChallenge={(nextMode, nextDifficulty) => {
           // A dare is a different board, so it is not the session's run any more.
@@ -176,6 +182,7 @@ export function RunOverlays({
           track('run_started', {
             mode: nextMode,
             difficulty: nextDifficulty,
+            kind: analyticsKindOf(nextMode, false),
             from: 'challenge',
           })
         }}
@@ -213,6 +220,7 @@ export function RunOverlays({
             track('run_started', {
               mode: STEP_UP_BOARD.mode,
               difficulty: STEP_UP_BOARD.difficulty,
+              kind: analyticsKindOf(STEP_UP_BOARD.mode, false),
               from: 'challenge',
             })
           }}
@@ -261,7 +269,12 @@ export function RunOverlays({
             // before the fresh one replaces it — same as leaving for the intro.
             endRunEarly('restart')
             send({ type: 'RESTART', now: Date.now(), runId: newRunId() })
-            track('run_started', { mode, difficulty, from: 'restart' })
+            track('run_started', {
+              mode,
+              difficulty,
+              kind: analyticsKindOf(mode, tutorial),
+              from: 'restart',
+            })
           }}
           onMenu={() => {
             endRunEarly('end_run')

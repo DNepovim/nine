@@ -2,6 +2,7 @@ import type { AchievementId } from '@/constants/achievements'
 import type { ButtonId, ButtonScreen } from '@/constants/buttons'
 import type { Stage } from '@/lib/achievements'
 import type { Period } from '@/lib/announcements'
+import type { RunKind } from '@/lib/run-kind'
 import { type Difficulty, type ModeId } from '@/modes'
 import type { InstallTarget } from '@/types/install'
 
@@ -16,6 +17,8 @@ export type AnalyticsEvents = {
   run_started: {
     mode: ModeId
     difficulty: Difficulty
+    // Which kind of run this is — `practice` and `tutorial` are not counted in total runs.
+    kind: RunKind
     // What put the player into this run, which is the whole question behind the
     // challenge button: did they choose the board or accept the one offered? 'welcome' is
     // the tutorial a first launch offers on a card over the intro, taken from there — and
@@ -49,6 +52,8 @@ export type AnalyticsEvents = {
   run_paused: {
     mode: ModeId
     difficulty: Difficulty
+    // Which kind of run this is — `practice` and `tutorial` are not counted in total runs.
+    kind: RunKind
     source:
       | 'button'
       | 'double_tap'
@@ -68,6 +73,8 @@ export type AnalyticsEvents = {
   run_resumed: {
     mode: ModeId
     difficulty: Difficulty
+    // Which kind of run this is — `practice` and `tutorial` are not counted in total runs.
+    kind: RunKind
     away_ms: number
   }
   // A run the player ended rather than lost — END RUN or RESTART from the pause screen,
@@ -77,6 +84,8 @@ export type AnalyticsEvents = {
   run_ended: {
     mode: ModeId
     difficulty: Difficulty
+    // Which kind of run this is — `practice` and `tutorial` are not counted in total runs.
+    kind: RunKind
     reason: 'end_run' | 'restart'
     score: number
     hits: number
@@ -90,6 +99,8 @@ export type AnalyticsEvents = {
   run_finished: {
     mode: ModeId
     difficulty: Difficulty
+    // Which kind of run this is — `practice` and `tutorial` are not counted in total runs.
+    kind: RunKind
     score: number
     hits: number
     strikes: number
