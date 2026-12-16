@@ -41,6 +41,10 @@ export function TakeoffGround({ clock }: { clock: SharedValue<number> }) {
   const slide = useAnimatedStyle(() => ({
     transform: [{ translateX: -(((clock.value * GROUND_SPEED) / 1000) % TILE) }],
   }))
+  // Not drawn until the screen has a size. Measured at nought, as a first render is off the
+  // desktop frame, the track is nought long: every thing on it is at 0 under one key, and the
+  // seven that stood there were never taken away again, piled at the left edge of the ground.
+  if (width === 0 || height === 0) return null
   return (
     <View
       pointerEvents="none"
@@ -48,7 +52,12 @@ export function TakeoffGround({ clock }: { clock: SharedValue<number> }) {
     >
       <View style={{ position: 'absolute', left: 0, right: 0, bottom: depth - 8 }}>
         {things.map((thing) => (
-          <TakeoffPasser key={thing.at} thing={thing} clock={clock} track={track} />
+          <TakeoffPasser
+            key={`${thing.kind}-${thing.at}`}
+            thing={thing}
+            clock={clock}
+            track={track}
+          />
         ))}
       </View>
       <Animated.View style={[{ position: 'absolute', left: 0, top: 0 }, slide]}>

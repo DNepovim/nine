@@ -159,6 +159,10 @@ export function PlaneOver({
   const ceiling = height * CEILING
   const floor = height * (1 - GROUND)
   const y = useSharedValue(height * START_AT)
+  // Whether `y` has been set from a real height. A component's first render is measured at
+  // nought off the desktop frame (see `useViewport`), so a plane mounted then — as one is when
+  // the run is already going — would otherwise be seeded at the top and clamped to the ceiling.
+  const seeded = useSharedValue(height > 0)
   const climb = useSharedValue(-LAUNCH)
   const live = useSharedValue(running)
   const falling = useSharedValue(running)
@@ -186,14 +190,20 @@ export function PlaneOver({
   // and leave it there until the next run; a plane already flying is not moved by a resize.
   useEffect(() => {
     crashedAt = 0
-    y.value = height * START_AT
+    if (height > 0) y.value = height * START_AT
+    seeded.value = height > 0
     climb.value = -LAUNCH
     down.value = false
     boom.value = 0
   }, [runId])
 
+  // The plane stands where the scene left it until the run is falling. A plane that has not
+  // yet been given a height is seeded the moment there is one, falling or not.
   useEffect(() => {
-    if (!falling.value) y.value = height * START_AT
+    if (height === 0) return
+    if (seeded.value && falling.value) return
+    y.value = height * START_AT
+    seeded.value = true
   }, [height])
 
   // A press kicks it up: a little more speed upward than it had.
@@ -212,7 +222,7 @@ export function PlaneOver({
   }
 
   useFrameCallback((frame) => {
-    if (!falling.value || down.value) return
+    if (!seeded.value || !falling.value || down.value) return
     const step = Math.min((frame.timeSincePreviousFrame ?? 16) / 1000, 0.05)
     climb.value += (GRAVITY - climb.value * DRAG) * step
     y.value += climb.value * step
