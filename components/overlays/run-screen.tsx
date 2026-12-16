@@ -35,6 +35,11 @@ import type { RunStat } from '@/lib/run-stats'
 // in the same place whether there are high scores above them or nothing at all.
 const MIN_HEIGHT = 560
 
+// What a screen painted in its own colours is drawn on, for the snow to show against: the
+// gold screen's surface as it is, and the mode screens' gradient — dark whatever the mode —
+// as one dark ground, since their surface token is transparent.
+const PAINTED_DARK = '#201C2C'
+
 const shadow = {
   shadowColor: '#000',
   shadowOpacity: 0.3,
@@ -73,6 +78,12 @@ export type RunScore = {
 // the screen rather than being taken off it — a screen whose shape changes depending on
 // why the run ended reads as a different screen — and goes quiet instead.
 export type RunCta = { label: ReactNode; onPress: () => void; disabled?: boolean }
+
+function groundOf(tokens: Record<string, string> | undefined): string | undefined {
+  const surface = tokens?.['--color-surface']
+  if (surface === undefined) return undefined
+  return surface.startsWith('#') ? surface : PAINTED_DARK
+}
 
 export function RunScreen({
   overRun = false,
@@ -122,7 +133,7 @@ export function RunScreen({
   exits?: ReactNode
 }) {
   return (
-    <Screen overlay overRun={overRun}>
+    <Screen overlay overRun={overRun} ground={groundOf(tokens)}>
       {behind}
       <VariableContextProvider value={tokens ?? {}}>
         <View

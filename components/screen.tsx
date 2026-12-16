@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import Animated, { FadeIn, FadeOut } from 'react-native-reanimated'
 
+import { Snowfall } from '@/components/game/snowfall'
 import { SurfaceWash } from '@/components/surface-wash'
 import { LAYER } from '@/constants/layers'
 
@@ -68,12 +69,16 @@ export function ScreenLayer({
   children,
   className = '',
   overRun = false,
+  ground,
 }: {
   children: ReactNode
   className?: string
   // This screen is arriving over a live run rather than over another screen, so it fades in
   // like the pause screen and game over do. See `useArrival`.
   overRun?: boolean
+  // The colour the screen is painted on, where it is not its scheme's — the snow is drawn to
+  // show on it. Asked for by the painted game-over screens.
+  ground?: string
 }) {
   const { replacing, settled } = useArrival(overRun)
   return (
@@ -84,6 +89,7 @@ export function ScreenLayer({
       className={`absolute inset-0 bg-surface ${className}`}
     >
       <SurfaceWash />
+      <Snowfall ground={ground} />
       {children}
     </Animated.View>
   )
@@ -97,17 +103,21 @@ export function Screen({
   overlay = false,
   topAligned = false,
   overRun = false,
+  ground,
 }: {
   children: ReactNode
   overlay?: boolean
   topAligned?: boolean
   // Passed through to `ScreenLayer`: this one arrives over a live run, so it fades.
   overRun?: boolean
+  // Passed through to `ScreenLayer`: the colour this screen is painted on.
+  ground?: string
 }) {
   if (overlay) {
     return (
       <ScreenLayer
         overRun={overRun}
+        ground={ground}
         className={`items-center px-4 py-2 ${topAligned ? 'justify-start pt-12' : 'justify-center'}`}
       >
         {children}

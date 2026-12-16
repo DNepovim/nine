@@ -12,6 +12,7 @@ import { RunBar } from '@/components/game/run-bar'
 import { RunDial } from '@/components/game/run-dial'
 import { RunSumRow } from '@/components/game/run-sum-row'
 import { RunTargets } from '@/components/game/run-targets'
+import { Snowfall } from '@/components/game/snowfall'
 import { StrikeShot } from '@/components/game/strike-shot'
 import { Screen } from '@/components/screen'
 import { TrackedPressable } from '@/components/tracked-pressable'
@@ -77,6 +78,8 @@ export function GameLayer({
           grid={state.context.grid}
           figures={{ accuracy: avgAccuracy, speed: avgSpeed, streak, hits, lives }}
         />
+        {/* Snow, in the scheme's own colour, behind the bar, the targets and the dial. */}
+        {!isMenu && <Snowfall />}
         {/* Each time a run leaves the intro, the screen comes in a piece at a time
         — see components/game/arrival.tsx. */}
         <ArrivalStage arrived={!isMenu} topAtOnce={dial.mirror}>
