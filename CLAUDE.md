@@ -164,6 +164,15 @@ The state lives on disk — `docs/work/<date>-<slug>/spec.md` and `plan.md` — 
 
 Two escape hatches, both deliberate. `shape` can put an evening's work on the **small** track — shape → build → verify → ship, no spec and no plan file. And a one-line fix skips the cycle entirely: fix it, **`check`**, **`commit`**. Seven stages over a typo is how a process stops being used.
 
+## Tickets and the cairn panel
+
+Work is tracked as local ticket files in `.claude/tickets/<id>.md` (gitignored; format and the `tags:` / `priority:` lines are described in `~/projects/cairn/README.md`, _Local ticket files_). The panel is **cairn**: `~/projects/cairn/bin/cairn --split` in tmux, configured by `.claude/cairn.json`, bridge `~/.claude/cairn-nine`.
+
+- **Always write a ticket as `#<id>`** (`#9`, not "ticket 9" or "9"). The `ticket-pane` mod turns every `#<id>` in chat into a link, and pressing it opens that ticket's detail in the cairn sidebar. An id written any other way is not clickable.
+- **Start with `cairn up`** (`~/projects/cairn/bin/cairn up`): it opens the sidebar and starts Claude Code with the mod and this `#<id>` rule already in place.
+- **If a session was started some other way, check that the mod is loaded** (the `/cairn` command exists, and `~/.claude/cairn-nine/state.json` appears once a ticket is mentioned). If not, link it into this session's mod folder, never copy it: `ln -s /Users/dominik/projects/cairn/claude-plugin/ticket-pane ~/.claude-personal/dev-mods/<session id>/ticket-pane` (the session id is in the scratchpad path), or start Claude Code with `--plugin-dir /Users/dominik/projects/cairn/claude-plugin/ticket-pane`.
+- A ticket's `status` is moved by the main chat only (`queued → shaping → spec → ready → building → review → accept → shipping → done`); `accept` means it waits for the user.
+
 ## Commands
 
 ```bash

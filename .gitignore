@@ -55,3 +55,6 @@ locales/*/messages.ts
 
 # ESLint's --cache file. Prettier's lives under node_modules/.cache, already ignored.
 .eslintcache
+
+# Local tickets, shown by the cairn panel (see .claude/cairn.json)
+.claude/tickets/
