@@ -39,7 +39,10 @@ export function useLaunchAsks({
   // **The vote** on which of the next two challenges opens first. Lifted to the screen
   // because two things read it that share no parent: the rating dialog's third step and the
   // intro's link, whose dialog is opened here for the scrim's sake.
-  const nextVote = useNextVote(shownFeatures.has('challenges') && userId !== null)
+  const nextVote = useNextVote(
+    shownFeatures.has('challenges') && userId !== null,
+    whatsNew.rating.asking?.sessionId ?? null,
+  )
   const [voteOpen, setVoteOpen] = useState(false)
   const [voteResultsOpen, setVoteResultsOpen] = useState(false)
   // Whether the launch popup *or the rating that follows it* is up. Everything that waits
