@@ -963,11 +963,11 @@ msgstr "BIN"
 msgid "BINA­RY"
 msgstr "BINA­RY"
 
-#: modes/challenges/catalog.ts:993
+#: modes/challenges/catalog.ts:998
 msgid "BLACK­OUT"
 msgstr "BLACK­OUT"
 
-#: modes/challenges/catalog.ts:996
+#: modes/challenges/catalog.ts:1001
 msgid "BLK"
 msgstr "BLK"
 
@@ -1188,7 +1188,7 @@ msgstr "CONNOISSEUR"
 msgid "CONTINUE"
 msgstr "CONTINUE"
 
-#: components/game/game-layer.tsx:151
+#: components/game/game-layer.tsx:154
 msgid "Continue the tutorial"
 msgstr "Continue the tutorial"
 
@@ -1350,8 +1350,8 @@ msgid "Every hit spins the dial."
 msgstr "Every hit spins the dial."
 
 #: modes/challenges/catalog.ts:924
-msgid "Every move works backwards."
-msgstr "Every move works backwards."
+msgid "Every move works backwards. Tap the glass and it cracks."
+msgstr "Every move works backwards. Tap the glass and it cracks."
 
 #: modes/challenges/catalog.ts:579
 msgid "Every number drifts. Catch it before it moves."
@@ -3736,7 +3736,7 @@ msgstr "The hero halts well short of the gate, with the walls across the top of 
 msgid "The hit that leaves the board empty counts double."
 msgstr "The hit that leaves the board empty counts double."
 
-#: modes/challenges/catalog.ts:997
+#: modes/challenges/catalog.ts:1002
 msgid "The keys go dark. Count in your head."
 msgstr "The keys go dark. Count in your head."
 

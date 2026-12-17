@@ -109,8 +109,10 @@ function Crack({ at, seed }: { at: Position; seed: number }) {
   }, [])
   return (
     <>
-      {rays.map((ray) => (
-        <Ray key={ray.path} ray={ray} drawn={drawn} />
+      {/* By place in the crack, not by its path: on a first 0×0 render every ray has no
+          length and the same path, and equal keys are what React warns about. */}
+      {rays.map((ray, index) => (
+        <Ray key={index} ray={ray} drawn={drawn} />
       ))}
     </>
   )

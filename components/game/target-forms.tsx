@@ -2,9 +2,11 @@ import type { ComponentProps, ComponentType, ReactNode } from 'react'
 
 import { BlobTarget } from '@/components/game/blob-target'
 import { ChipTarget } from '@/components/game/chip-target'
+import { CloudTarget } from '@/components/game/cloud-target'
 import { DancerTarget } from '@/components/game/dancer-target'
 import { DraftedTarget } from '@/components/game/drafted-target'
 import { FlashlitTarget } from '@/components/game/flashlit-target'
+import { GlassTarget } from '@/components/game/glass-target'
 import { HeartTarget } from '@/components/game/heart-target'
 import { StruckTarget } from '@/components/game/struck-target'
 import { TargetCard } from '@/components/game/target-card'
@@ -24,7 +26,7 @@ type BoardProps = {
   children: ReactNode
 }
 
-// Discs, chips, struck, beating, drafted, blobs and flashlit numbers stand wherever they were dealt, with nothing around them.
+// Discs, chips, glass, clouds, struck, beating, drafted, blobs and flashlit numbers stand wherever they were dealt, with nothing around them.
 function DealtBoard({ children }: BoardProps) {
   return <>{children}</>
 }
@@ -36,6 +38,8 @@ export const TARGET_FORMS = {
   beating: { Board: DealtBoard, Card: HeartTarget },
   drafted: { Board: DealtBoard, Card: DraftedTarget },
   chips: { Board: DealtBoard, Card: ChipTarget },
+  glass: { Board: DealtBoard, Card: GlassTarget },
+  clouds: { Board: DealtBoard, Card: CloudTarget },
   dancers: { Board: DealtBoard, Card: DancerTarget },
   tiled: { Board: TileBoard, Card: TiledTarget },
   blobs: { Board: DealtBoard, Card: BlobTarget },

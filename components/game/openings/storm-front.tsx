@@ -17,6 +17,7 @@ import { StormWater } from '@/components/game/openings/storm-water'
 import { STORM } from '@/constants/colors'
 import { useViewport } from '@/hooks/use-viewport'
 import { boltForks, boltPath, boltPoints, RAIN_LEAN, rainStreaks } from '@/lib/storm'
+import type { RunFigures } from '@/lib/vitals'
 import type { OpeningTake } from '@/modes'
 
 // GLIMPSE's **opening**: a storm breaking.
@@ -64,10 +65,14 @@ function Sheet({
   seed,
   count,
   length,
-  opacity,
-  period,
+  opacity: base,
+  period: slow,
   width: stroke,
-}: (typeof SHEETS)[number]) {
+  strength,
+}: (typeof SHEETS)[number] & { strength: number }) {
+  // Heavier rain is brighter and quicker, the sheets not changing in step.
+  const opacity = Math.min(1, base * (0.75 + 0.7 * strength))
+  const period = slow / (1 + 0.8 * strength)
   const { width, height } = useViewport()
   const streaks = useMemo(
     () => rainStreaks(seed, count, width, height, length[0], length[1]),
@@ -87,7 +92,7 @@ function Sheet({
         -1,
       ),
     )
-  }, [])
+  }, [period])
   const style = useAnimatedStyle(() => ({
     transform: [{ translateY: (phase.value - 1) * height }],
   }))
@@ -119,11 +124,11 @@ function Sheet({
   )
 }
 
-function Rain() {
+function Rain({ strength = 0 }: { strength?: number }) {
   return (
     <View className="absolute inset-0 overflow-hidden" pointerEvents="none" aria-hidden>
       {SHEETS.map((sheet) => (
-        <Sheet key={sheet.seed} {...sheet} />
+        <Sheet key={sheet.seed} {...sheet} strength={strength} />
       ))}
     </View>
   )
@@ -134,12 +139,27 @@ export function StormUnder() {
   return <Rain />
 }
 
-// The rain, and the water that rises through the run. See `StormWater`.
-export function StormRemains({ running, runId }: { running: boolean; runId: string }) {
+// How many hearts a run starts with, which is what a run's losses are counted against.
+const HEARTS = 3
+
+// The rain, and the water that rises through the run. Every heart lost brings heavier rain and
+// quicker water, and a run that is over has the heaviest rain of all. See `StormWater`.
+export function StormRemains({
+  running,
+  runId,
+  figures,
+  finished,
+}: {
+  running: boolean
+  runId: string
+  figures: RunFigures
+  finished: boolean
+}) {
+  const lost = Math.min(HEARTS, Math.max(0, HEARTS - figures.lives))
   return (
     <>
-      <Rain />
-      <StormWater running={running} runId={runId} />
+      <Rain strength={finished ? 1.4 : lost / HEARTS} />
+      <StormWater running={running} runId={runId} lost={lost} finished={finished} />
     </>
   )
 }

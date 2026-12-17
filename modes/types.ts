@@ -155,6 +155,9 @@ export type LivesRules = {
   wastefulCostsLife: boolean
   // Whether a target running out costs one.
   expiryCostsLife: boolean
+  // Whether a tap on the targets area, where no target is, costs one. MIRROR's: the glass
+  // cracks where it is tapped. Left out, a tap there costs nothing.
+  tapCostsLife?: boolean
   // The accuracy a hit has to reach to keep its life, where the mode names its own
   // rather than taking the rung's `wastefulThreshold`. Read only where
   // `wastefulCostsLife` is on — a bar on a mode that does not spend lives that way would
@@ -361,7 +364,7 @@ export type SchemeKind =
 // dealt, each with a ring running down, and are every mode's unless it names another; `lines`
 // are lines of a terminal, each with a bar; `flashlit` are numbers on a dark wall in a
 // flashlight's beam, which reddens and closes in as the clock runs down; `struck` are discs
-// a bolt of lightning hits when their glimpse is over, putting the number out; `beating` are discs that pulse like a heart; `drafted` are circles ruled in pencil and coloured in pastel, on a drawing board; `tiled` are tiles of an azulejo wall, on the keys' own grid; `dancers` are dancers seen from above, the disc being the head and the number on it, with shoulders and arms turned a different way for each; `blobs` are lumps of lava-lamp wax that morph, coloured on a scale from purple to pink by the number they show, and lean the way it drifts; `chips` are casino chips, a red disc with a gold rim and notched edge, whose number is a row of slot-machine drums that spin to rest as the chip arrives and when it is hit. Drawn by `TARGET_FORMS` in
+// a bolt of lightning hits when their glimpse is over, putting the number out; `beating` are discs that pulse like a heart; `drafted` are circles ruled in pencil and coloured in pastel, on a drawing board; `tiled` are tiles of an azulejo wall, on the keys' own grid; `dancers` are dancers seen from above, the disc being the head and the number on it, with shoulders and arms turned a different way for each; `blobs` are lumps of lava-lamp wax that morph, coloured on a scale from purple to pink by the number they show, and lean the way it drifts; `glass` are panes of glass in the challenge's own light blue, with a sheen and a glint on them; `chips` are casino chips, a red disc with a gold rim and notched edge, whose number is a row of slot-machine drums that spin to rest as the chip arrives and when it is hit. Drawn by `TARGET_FORMS` in
 // `components/game/target-forms.tsx`. Drawing only: a hit is decided by the sum, an expiry by
 // the clock, and both are the same in every form.
 export type TargetForm =
@@ -370,11 +373,13 @@ export type TargetForm =
   | 'flashlit'
   | 'struck'
   | 'beating'
+  | 'glass'
   | 'drafted'
   | 'tiled'
   | 'blobs'
   | 'dancers'
   | 'chips'
+  | 'clouds'
 
 // What every mode says about itself, whichever engine runs it.
 type ModeIdentity = {

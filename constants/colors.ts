@@ -363,6 +363,11 @@ type SchemeInks = {
   // The line round a key drawn black (`DialSpec.blackout`), so a black key on a dark
   // screen is still a key. Transparent on day, where nothing draws one.
   keyRim: string
+  // The ink the run's hearts are drawn in under a **monochrome** scheme, where it is not the
+  // scheme's one ink — the challenge's own colour. Absent for the schemes that draw them in `mono`.
+  hearts?: string
+  // Whether the sum is drawn in seven-segment digits, as a monitor's figures are.
+  segments?: boolean
   // The status bar's icons over this scheme: dark on day, light on dark.
   statusBar: 'dark' | 'light'
   // The screen's ground and the text drawn on it, for a colour computed in JS that has to
@@ -575,6 +580,8 @@ const STORM_TOKENS = {
 }
 
 const STORM_BAR = '#A9BCDD'
+// STORM's hearts: the electric blue of its targets' charge, rather than the bar's pale one.
+const STORM_HEART = '#6FA2FF'
 
 // FREEZE's tokens, shared with `frostBar`, and the one ink everything above its dial wears.
 const FROST_TOKENS = {
@@ -746,6 +753,7 @@ export const SCHEMES = {
     },
     inks: {
       score: STORM_BAR,
+      hearts: STORM_HEART,
       keyRim: 'transparent',
       statusBar: 'light',
       ground: '#0A1428',
@@ -819,6 +827,7 @@ export const SCHEMES = {
     tokens: MONITOR_TOKENS,
     inks: {
       score: '#7DFFB4',
+      segments: true,
       keyRim: 'rgba(125, 255, 180, 0.85)',
       statusBar: 'light',
       ground: '#04100B',
@@ -1323,6 +1332,15 @@ export const STORM = {
   splash: 'rgba(200, 224, 255, 0.9)',
 } as const
 
+// NO SLIP's target: a dark disc in the trace's green, its number in the monitor's seven-segment
+// digits (`face` is added by the target once the font has loaded). See `orb` on `PieCountdown`.
+export const MONITOR_ORB = {
+  ground: '#06180F',
+  rim: '#5CFFA0',
+  charge: '#9BFFC8',
+  ink: '#7DFFB4',
+} as const
+
 // STORM's target: a charged orb — a dark navy disc, an electric-blue rim and charge, the number in
 // the night's cold white. See `orb` on `PieCountdown`.
 export const STORM_ORB = {
@@ -1341,6 +1359,21 @@ export const CASINO_CHIP = {
   charge: '#FFD76A',
   ink: '#FFF3C4',
   notch: '#FFF3C4',
+} as const
+
+// MIRROR's target: a pane of glass — a light blue body in the challenge's own hue (200°), a bright
+// rim and charge, the number in the dark navy the glass scheme's text is. The lustre on it
+// (`GLASS_GLOSS`) is points of white. See `orb` on `PieCountdown` and
+// `components/game/glass-target.tsx`.
+export const MIRROR_ORB = {
+  ground: '#62A9D2',
+  rim: '#EAF7FF',
+  charge: '#FFFFFF',
+  ink: '#10283A',
+} as const
+
+export const GLASS_GLOSS = {
+  spark: 'rgba(255, 255, 255, 0.95)',
 } as const
 
 // FREEZE's snow globe (`components/game/openings/frost-creep.tsx`, `snow.tsx`). Ice is white
@@ -1370,6 +1403,16 @@ export const MONITOR = {
 // and the fire when the plane meets it.
 export const SKY = {
   cloud: 'rgba(255, 255, 255, 0.92)',
+  // A target's cloud (`components/game/cloud-target.tsx`): the storm it turns into when its ring runs
+  // out, the bolt in it, and the number written on it.
+  // The underside of a cloud, in shade, and of a storm cloud.
+  cloudShade: '#C3D2E6',
+  storm: '#4B5563',
+  rain: '#CFE6F7',
+  stormShade: '#2C3340',
+  bolt: '#FFE766',
+  boltGlow: 'rgba(255, 216, 74, 0.45)',
+  numeral: '#1B3A5C',
   grass: '#5DB85A',
   grassEdge: '#3F8F47',
   soil: '#8A5A33',

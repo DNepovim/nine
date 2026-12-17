@@ -347,6 +347,9 @@ type Event =
   // same index that addresses TUTORIAL_TARGETS and LESSON_AFTER_HIT.
   | { type: 'REWIND'; board: number; now: number }
   | { type: 'TARGET_EXPIRED'; id: number; now: number }
+  // The glass was tapped where no target stands, on a run whose rules charge a life for it.
+  // Ignored anywhere else, so a stray send can never cost a life a mode does not take.
+  | { type: 'GLASS_TAPPED'; now: number }
 
 // The machine's `send` function, for hooks that dispatch events.
 export type GameSend = (event: Event) => void
@@ -1338,6 +1341,33 @@ export const gameMachine = createMachine({
                 streak: 0,
               }),
             ),
+          },
+        ],
+        GLASS_TAPPED: [
+          {
+            guard: ({ context }: { context: Context }) =>
+              rulesOf(context).lives.tapCosts && context.lives <= 1,
+            target: 'gameOver',
+            actions: assign(
+              ({
+                context,
+                event,
+              }: {
+                context: Context
+                event: Extract<Event, { type: 'GLASS_TAPPED' }>
+              }) => ({
+                lives: 0,
+                streak: 0,
+                ...stopClock(context, event.now),
+              }),
+            ),
+          },
+          {
+            guard: ({ context }: { context: Context }) => rulesOf(context).lives.tapCosts,
+            actions: assign(({ context }: { context: Context }) => ({
+              lives: context.lives - 1,
+              streak: 0,
+            })),
           },
         ],
         ADD_TARGET: {

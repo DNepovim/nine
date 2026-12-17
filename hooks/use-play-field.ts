@@ -32,7 +32,7 @@ import { tipForTarget } from '@/lib/tutorial-tip'
 import { keyControl, type LessonVoice } from '@/machines/tutorial-lesson'
 import { cellsOf, gradientOf, streakMultiplier, sumOf } from '@/modes'
 import { challengeTints, hueOf } from '@/modes/challenges/palette'
-import type { DisplayTarget } from '@/types/game'
+import type { DisplayTarget, Position } from '@/types/game'
 
 // What the board draws, given what the lesson is saying.
 //
@@ -95,14 +95,32 @@ export function usePlayField({
   const barDrawn = drafting ? opening.sweep : null
   const { drawing, plot } = useSegments(runId, grid)
 
+  // Where the glass was tapped this run, in the window's measure, for a mirror to crack at.
+  // Emptied with each run, as the marks it joins are.
+  const [taps, setTaps] = useState<readonly Position[]>([])
+  const tapRun = useRef(runId)
+  useEffect(() => {
+    if (tapRun.current === runId) return
+    tapRun.current = runId
+    setTaps([])
+  }, [runId])
+  const glassTaps = rules.lives.tapCosts
+
   const targetsShortcuts = useTargetsShortcuts({
     playing: isPlaying,
     tutorial,
+    // A drawing board plots the tap; a run whose glass cracks costs a life for it. Past the
+    // double tap's window, so the tap that pauses the run is never also a crack.
     onPlot: drafting
       ? (x, y) => {
           plot({ x, y })
         }
-      : null,
+      : glassTaps
+        ? (_x, _y, windowX, windowY) => {
+            send({ type: 'GLASS_TAPPED', now: Date.now() })
+            setTaps((all) => [...all, { x: windowX, y: windowY }])
+          }
+        : null,
     onPause: () => {
       pauseRun('double_tap')
     },
@@ -391,6 +409,7 @@ export function usePlayField({
     shuffleDial,
     shuffles,
     targetsShortcuts,
+    taps,
     taught,
     tip,
   }

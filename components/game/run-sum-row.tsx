@@ -6,6 +6,7 @@ import { AXIS_STRIP } from '@/components/game/dial-axes'
 import { HitSync } from '@/components/game/hit-sync'
 import { ScoreDigit } from '@/components/game/score-digit'
 import { SumHush } from '@/components/game/sum-hush'
+import { SumTile } from '@/components/game/sum-tile'
 import { TutorialCard } from '@/components/game/tutorial-card'
 import { TUTORIAL_BANNER_HEIGHT } from '@/constants/tutorial'
 import { SUM_ROW_HEIGHT } from '@/hooks/use-dial-metrics'
@@ -46,18 +47,20 @@ export function RunSumRow({
                 {/* The sum's half of a hit — it swells as the target's number swells
         out of the ring collapsing above. */}
                 <HitSync seq={hitBatch.seq}>
-                  <View className="flex-row">
-                    {String(shownSum)
-                      .split('')
-                      .map((digit, i, arr) => (
-                        <ScoreDigit
-                          key={arr.length - 1 - i}
-                          digit={digit}
-                          direction={direction}
-                          progress={valueProgress(shownSum, dial.maxSum)}
-                        />
-                      ))}
-                  </View>
+                  <SumTile height={SUM_ROW_HEIGHT - 4}>
+                    <View className="flex-row">
+                      {String(shownSum)
+                        .split('')
+                        .map((digit, i, arr) => (
+                          <ScoreDigit
+                            key={arr.length - 1 - i}
+                            digit={digit}
+                            direction={direction}
+                            progress={valueProgress(shownSum, dial.maxSum)}
+                          />
+                        ))}
+                    </View>
+                  </SumTile>
                 </HitSync>
               </SumHush>
             )}

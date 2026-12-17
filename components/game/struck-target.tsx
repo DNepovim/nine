@@ -1,5 +1,5 @@
 import * as Haptics from 'expo-haptics'
-import { useEffect, useMemo, type ComponentProps } from 'react'
+import { useEffect, useMemo, useRef, useState, type ComponentProps } from 'react'
 import { View } from 'react-native'
 import Animated, {
   cancelAnimation,
@@ -15,6 +15,7 @@ import { scheduleOnRN } from 'react-native-worklets'
 import { TargetCard } from '@/components/game/target-card'
 import { STORM, STORM_ORB } from '@/constants/colors'
 import { PIE_SIZE, TARGET_EXIT_MS } from '@/constants/game'
+import { useViewport } from '@/hooks/use-viewport'
 import { boltPath, boltPoints } from '@/lib/storm'
 import { glimpseLeft } from '@/lib/target-clock'
 
@@ -28,7 +29,12 @@ import { glimpseLeft } from '@/lib/target-clock'
 //
 // Keeps the contract a disc keeps, so the machine and the screen never hear about it.
 
-const BOLT_WIDTH = 120
+// How wide the screen's padding is either side of the board, which the board's middle is the
+// screen's middle past; and how far above the board a bolt starts until it has been measured.
+const SCREEN_PAD = 16
+const SKY_FALLBACK = 120
+// How wide a bolt's stroke is, and how much room the box it is drawn in leaves for it.
+const BOLT_MARGIN = 12
 // How far the glow around the foot of the bolt spreads, against the disc.
 const GLOW_RATIO = 3.2
 // A disc that is hit burns out: charred black with an ember rim, there at once and gone with the card.
@@ -89,12 +95,38 @@ export function StruckTarget(props: ComponentProps<typeof TargetCard>) {
     )
   }, [active])
 
-  // Everything from the top of the board down to the middle of the disc.
-  const reach = target.position.y + size / 2
-  const points = useMemo(
-    () => boltPath(boltPoints(target.seq + 1, BOLT_WIDTH, reach)),
-    [target.seq, reach],
-  )
+  // Every bolt falls from the same place — the middle of the screen's top edge, behind the top bar —
+  // down to the middle of its disc. The edge is found by measuring: how far this board's top is
+  // from the window's.
+  const { width } = useViewport()
+  const box = useRef<View>(null)
+  const [sky, setSky] = useState(SKY_FALLBACK)
+  const bolt = useMemo(() => {
+    const from = {
+      x: (width - SCREEN_PAD * 2) / 2 - target.position.x,
+      y: -target.position.y - sky,
+    }
+    const foot = { x: size / 2, y: size / 2 }
+    const length = Math.hypot(foot.x - from.x, foot.y - from.y)
+    const along = { x: (foot.x - from.x) / length, y: (foot.y - from.y) / length }
+    // A bolt straight down in its own box, laid along the line from the sky to the disc.
+    const spine = boltPoints(target.seq + 1, 0, length).map((point) => ({
+      x: from.x + along.x * point.y - along.y * point.x,
+      y: from.y + along.y * point.y + along.x * point.x,
+    }))
+    const xs = spine.map((point) => point.x)
+    const ys = spine.map((point) => point.y)
+    const left = Math.min(...xs) - BOLT_MARGIN
+    const top = Math.min(...ys) - BOLT_MARGIN
+    return {
+      left,
+      top,
+      width: Math.max(...xs) - left + BOLT_MARGIN,
+      height: Math.max(...ys) - top + BOLT_MARGIN,
+      points: boltPath(spine.map((point) => ({ x: point.x - left, y: point.y - top }))),
+    }
+  }, [target.seq, target.position.x, target.position.y, size, width, sky])
+  const points = bolt.points
   const boltStyle = useAnimatedStyle(() => ({ opacity: strike.value }))
   const glow = size * GLOW_RATIO
   const id = `strike-${target.id}`
@@ -103,7 +135,15 @@ export function StruckTarget(props: ComponentProps<typeof TargetCard>) {
     <>
       <TargetCard orb={STORM_ORB} {...props} />
       <View
+        ref={box}
         pointerEvents="none"
+        onLayout={() => {
+          box.current?.measureInWindow((_x, y) => {
+            setSky((was) =>
+              Math.abs(was - (y - target.position.y)) < 1 ? was : y - target.position.y,
+            )
+          })
+        }}
         style={{
           position: 'absolute',
           left: target.position.x,
@@ -155,13 +195,13 @@ export function StruckTarget(props: ComponentProps<typeof TargetCard>) {
           style={[
             {
               position: 'absolute',
-              left: (size - BOLT_WIDTH) / 2,
-              top: -reach + size / 2,
+              left: bolt.left,
+              top: bolt.top,
             },
             boltStyle,
           ]}
         >
-          <Svg width={BOLT_WIDTH} height={reach}>
+          <Svg width={bolt.width} height={bolt.height}>
             <Polyline
               points={points}
               fill="none"

@@ -1,3 +1,4 @@
+import { useFonts } from 'expo-font'
 import { useEffect, useRef } from 'react'
 import Animated, {
   Easing,
@@ -9,6 +10,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 
+import DSEG7Font from '@/assets/fonts/DSEG7Classic-Bold.ttf'
 import { SCORE_COLORS } from '@/constants/colors'
 import { SUM_DIGIT_SIZE, SUM_DIGIT_TRACKING } from '@/constants/game'
 import { mono } from '@/constants/theme'
@@ -32,7 +34,11 @@ export function ScoreDigit({
   // The calm end of the ramp is the screen's text colour, which the **scheme** decides:
   // the app's near-black on day, its parchment on dark. Read once per scheme, as a plain
   // string the worklet below closes over.
-  const { score: settled, mono: monoInk } = useScheme().inks
+  const inks = useScheme().inks
+  const { score: settled, mono: monoInk } = inks
+  // A monitor's figures are seven-segment digits, once the font is there.
+  const [loaded] = useFonts({ DSEG7: DSEG7Font })
+  const segments = loaded && 'segments' in inks
   const low = monoInk ?? SCORE_COLORS.low
 
   // Animate the tint as the sum changes.
@@ -74,7 +80,7 @@ export function ScoreDigit({
         {
           fontSize: size,
           fontWeight: '700',
-          fontFamily: mono,
+          fontFamily: segments ? 'DSEG7' : mono,
           letterSpacing: SUM_DIGIT_TRACKING,
         },
         glow,

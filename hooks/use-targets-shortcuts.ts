@@ -27,7 +27,9 @@ export function useTargetsShortcuts({
   tutorial: boolean
   onPause: () => void
   onRestart: () => void
-  onPlot?: ((x: number, y: number) => void) | null
+  // Where it fell on the canvas, and then on the window — the second pair for a crack drawn
+  // over the whole screen, which does not share the canvas's origin.
+  onPlot?: ((x: number, y: number, windowX: number, windowY: number) => void) | null
 }) {
   const enabled = playing && !tutorial
   const plots = onPlot !== null
@@ -56,7 +58,7 @@ export function useTargetsShortcuts({
       .enabled(enabled && plots)
       .runOnJS(true)
       .onEnd((event, success) => {
-        if (success) onPlot?.(event.x, event.y)
+        if (success) onPlot?.(event.x, event.y, event.absoluteX, event.absoluteY)
       }),
   )
 }

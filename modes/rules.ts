@@ -121,6 +121,8 @@ export type RunRules = {
     // Whether a hit under that bar takes every heart left rather than one.
     wastefulTakesAll: boolean
     expiryCosts: boolean
+    // Whether a tap on the empty board costs a life — see `tapCostsLife`.
+    tapCosts: boolean
   }
   capabilities: Capabilities
   // Whether a run of it **opens** — plays its mode's opening first, held **ready** until
@@ -144,6 +146,7 @@ const livesOf = (lives: LivesRules, difficulty: Difficulty): RunRules['lives'] =
     : null,
   wastefulTakesAll: lives.wastefulCostsLife && lives.wastefulTakesAll === true,
   expiryCosts: lives.expiryCostsLife,
+  tapCosts: lives.tapCostsLife === true,
 })
 
 // The rules a run is played under.

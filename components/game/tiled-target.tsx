@@ -18,7 +18,11 @@ import { snapToGrid, type Spot } from '@/lib/tile-snap'
 // and its number, in a round at the middle.
 
 // How much of the tile the card takes, the rest being the painted border round it.
-const ROUND = 0.66
+const ROUND = 0.62
+// The glaze roundel the card stands on, as the digit of a key does on its tile: how much of the tile
+// it takes. Wider than the card, so the ring has a rim of glaze round it and the number is
+// read off white rather than off the pattern.
+const ROUNDEL = 0.8
 
 const BoardOrigin = createContext<Spot>({ x: 0, y: 0 })
 
@@ -73,6 +77,19 @@ export function TiledTarget(props: ComponentProps<typeof TargetCard>) {
         }}
       >
         <TileFace index={target.seq} level={TOP_LEVEL} ink={AZULEJO.glaze} />
+        <View
+          style={{
+            position: 'absolute',
+            left: ((cell ?? 80) * (1 - ROUNDEL)) / 2,
+            top: ((cell ?? 80) * (1 - ROUNDEL)) / 2,
+            width: (cell ?? 80) * ROUNDEL,
+            height: (cell ?? 80) * ROUNDEL,
+            borderRadius: ((cell ?? 80) * ROUNDEL) / 2,
+            backgroundColor: AZULEJO.glaze,
+            borderWidth: 2,
+            borderColor: AZULEJO.joint,
+          }}
+        />
       </Animated.View>
       <TargetCard
         {...props}

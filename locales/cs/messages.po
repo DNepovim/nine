@@ -963,11 +963,11 @@ msgstr "BIN"
 msgid "BINA­RY"
 msgstr "DVOJ­KOVĚ"
 
-#: modes/challenges/catalog.ts:993
+#: modes/challenges/catalog.ts:998
 msgid "BLACK­OUT"
 msgstr "TMA"
 
-#: modes/challenges/catalog.ts:996
+#: modes/challenges/catalog.ts:1001
 msgid "BLK"
 msgstr "TMA"
 
@@ -1188,7 +1188,7 @@ msgstr "ZNALEC"
 msgid "CONTINUE"
 msgstr "POKRAČOVAT"
 
-#: components/game/game-layer.tsx:151
+#: components/game/game-layer.tsx:154
 msgid "Continue the tutorial"
 msgstr "Pokračovat v tutoriálu"
 
@@ -1350,8 +1350,8 @@ msgid "Every hit spins the dial."
 msgstr "Každý zásah roztočí číselník."
 
 #: modes/challenges/catalog.ts:924
-msgid "Every move works backwards."
-msgstr "Každý pohyb funguje obráceně."
+msgid "Every move works backwards. Tap the glass and it cracks."
+msgstr "Každý pohyb funguje obráceně. Klepni na sklo a praskne."
 
 #: modes/challenges/catalog.ts:579
 msgid "Every number drifts. Catch it before it moves."
@@ -3736,7 +3736,7 @@ msgstr "Hrdina se zastaví hodně před branou, hradby se táhnou přes horní o
 msgid "The hit that leaves the board empty counts double."
 msgstr "Zásah, po kterém zůstane mřížka prázdná, se počítá dvakrát."
 
-#: modes/challenges/catalog.ts:997
+#: modes/challenges/catalog.ts:1002
 msgid "The keys go dark. Count in your head."
 msgstr "Tlačítka zhasnou. Počítej v hlavě."
 

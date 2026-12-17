@@ -654,6 +654,8 @@ const ONE_KEY: ChallengeSpec = {
   // and each press of the key lifts it. See `OpeningKind` and `SchemeKind`.
   opening: 'takeoff',
   scheme: 'sky',
+  // Each target is a cloud: it melts away when hit and turns to a storm cloud when it runs out.
+  targetForm: 'clouds',
   gradient: SKY_PAIR,
   darkGradient: SKY_PAIR,
   // No `shot`: Accuracy's sniper, inherited — the streak is Accuracy's own. Its 420 ms
@@ -921,7 +923,7 @@ const MIRROR: ChallengeSpec = {
   // Its own, as every challenge since HABIT's: a profile row reading ACC would file it
   // under a board it is not.
   code: msg`MIR`,
-  description: msg`Every move works backwards.`,
+  description: msg`Every move works backwards. Tap the glass and it cracks.`,
   mark: 'mirror',
   // Glass-blue, asked for by the author — see `LIGHT_BLUE`.
   hue: LIGHT_BLUE,
@@ -930,6 +932,8 @@ const MIRROR: ChallengeSpec = {
   // See `OpeningKind` and `SchemeKind`.
   opening: 'passingEdge',
   scheme: 'glass',
+  // Targets of glass in the challenge's own blue. See `TargetForm`.
+  targetForm: 'glass',
   // No `shot`: Accuracy's sniper, inherited — the streak is Accuracy's own.
   //
   // Every line about reflections and reversal.
@@ -957,6 +961,9 @@ const MIRROR: ChallengeSpec = {
   until: Date.UTC(2026, 10, 4) + DAY,
   rules: {
     fixedDifficulty: 'hard',
+    // The glass cracks where it is tapped, and each crack is a heart. A double tap pauses, and
+    // a hold restarts, before either can count as a tap — see `useTargetsShortcuts`.
+    lives: { tapCostsLife: true },
     dial: defineDial({
       id: 'mirror',
       rows: 3,

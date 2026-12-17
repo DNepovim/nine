@@ -680,6 +680,11 @@ describe('mirror', () => {
     expect(rules.dial.mirror).toBe(true)
     expect(openingOf(challengeId('mirror'))).toBe('passingEdge')
     expect(schemeOf(challengeId('mirror'))).toBe('glass')
+    expect(targetFormOf(challengeId('mirror'))).toBe('glass')
+    // The glass cracks where it is tapped, and Accuracy's three hearts stay.
+    expect(rules.lives.tapCosts).toBe(true)
+    expect(rules.lives.count).toBe(3)
+    expect(rules.lives.expiryCosts).toBe(true)
     expect(rules.dial.orientation).toBe('upright')
     // The nine's weights reflected corner to corner: the ×9 top-left, the ×1 bottom-right.
     expect(rules.dial.weights).toEqual([...NINE_DIAL.weights].reverse())
@@ -915,6 +920,7 @@ describe('NO SLIP', () => {
       wasteful: 1,
       wastefulTakesAll: true,
       expiryCosts: true,
+      tapCosts: false,
     })
   })
 

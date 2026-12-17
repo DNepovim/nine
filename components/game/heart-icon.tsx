@@ -44,7 +44,9 @@ export function HeartIcon({
 
   // Under a **monochrome** scheme a full heart and an empty one are the same colour, so
   // the difference is the shape: filled, or only its outline.
-  const { mono } = useScheme().inks
+  const inks = useScheme().inks
+  const { mono } = inks
+  const heart = ('hearts' in inks ? inks.hearts : undefined) ?? mono ?? '#FFFFFF'
   const glow = useGlow()
 
   const scaleStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.value }] }))
@@ -55,7 +57,7 @@ export function HeartIcon({
       {mono === null ? (
         <AntDesign name="heart" size={22} color={emptyColor} />
       ) : (
-        <Ionicons name="heart-outline" size={22} color={mono} style={glow} />
+        <Ionicons name="heart-outline" size={22} color={heart} style={glow} />
       )}
       <Animated.View
         style={[
@@ -66,7 +68,7 @@ export function HeartIcon({
         {mono === null ? (
           <AntDesign name="heart" size={22} color="#E5534B" />
         ) : (
-          <Ionicons name="heart" size={22} color={mono} style={glow} />
+          <Ionicons name="heart" size={22} color={heart} style={glow} />
         )}
       </Animated.View>
     </Animated.View>

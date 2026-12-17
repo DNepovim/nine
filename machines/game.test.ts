@@ -1738,3 +1738,29 @@ describe('a run that opens', () => {
     expect(tutorial.getSnapshot().value).toBe('playing')
   })
 })
+
+describe('a tap on the glass', () => {
+  const MIRROR = challengeId('mirror')
+
+  it('costs a life on a run whose rules charge for it, and the last one ends the run', () => {
+    const actor = createActor(gameMachine)
+    actor.start()
+    actor.send({ type: 'SET_MODE', mode: MIRROR })
+    actor.send({ type: 'START', now: 0, runId: nextRunId() })
+    // Its opening holds the run until the scene is over.
+    actor.send({ type: 'BEGIN', now: 0 })
+    actor.send({ type: 'GLASS_TAPPED', now: 0 })
+    expect(actor.getSnapshot().context.lives).toBe(2)
+    actor.send({ type: 'GLASS_TAPPED', now: 0 })
+    actor.send({ type: 'GLASS_TAPPED', now: 0 })
+    expect(actor.getSnapshot().context.lives).toBe(0)
+    expect(actor.getSnapshot().value).toBe('gameOver')
+  })
+
+  it('costs nothing anywhere else', () => {
+    const actor = start('accuracy')
+    actor.send({ type: 'GLASS_TAPPED', now: 0 })
+    expect(actor.getSnapshot().context.lives).toBe(3)
+    expect(actor.getSnapshot().value).toBe('playing')
+  })
+})

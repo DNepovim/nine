@@ -54,6 +54,7 @@ export function useLifeLoss({
     targets: boardTargets,
     lives,
     boardRef: targetsAreaRef,
+    taps: field.taps,
   })
 
   // The bookmark stays off the game-over screen entirely until the cinematic has

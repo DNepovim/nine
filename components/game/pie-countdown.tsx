@@ -37,6 +37,11 @@ const DRAWN_GHOST = { offset: 0.9, opacity: 0.4 } as const
 // as the clock drains — absent exactly when the target is most worth reading.
 const ARC_MAX = 0.9
 
+// A seven-segment face (`orb.face`) is set smaller than the app's own, since its digits are wide and
+// tall for their size, and nudged right by this share of its size, for the decimal point's room.
+const SEGMENT_SIZE = 0.58
+const SEGMENT_NUDGE = 0.1
+
 // What the disc is inked in: an orb's own colours where it has them, the scheme's where it is
 // monochrome, and none where it is the ordinary band-tinted disc.
 const discInks = (
@@ -49,6 +54,20 @@ const discInks = (
   discGround: orb?.ground ?? ground,
   rim: orb?.rim ?? mono ?? undefined,
 })
+
+// The number's size, and for a seven-segment face its font and its nudge: the face's cell keeps room
+// for its decimal point on the right, so its digit sits left of the middle until it is brought back.
+const numberSize = (value: number, scale: number, face: string | undefined) => {
+  const size = fontSizeForDigits(value, scale)
+  if (face === undefined) return { fontSize: size, includeFontPadding: false }
+  const set = size * SEGMENT_SIZE
+  return {
+    fontSize: set,
+    includeFontPadding: false,
+    fontFamily: face,
+    transform: [{ translateX: set * SEGMENT_NUDGE }],
+  }
+}
 
 // An orb's number is in its own ink until the target is lost, which turns it as it does any disc.
 const orbInk = (orb: { ink: string } | undefined, failed: boolean) =>
@@ -112,7 +131,8 @@ export function PieCountdown({
   // A disc dressed as an **orb**: a dark `ground`, a thin `rim`, the clock as an arc of `charge` running
   // round it and the number in `ink` — the way a monochrome scheme draws a disc, in colours of its own
   // rather than the scheme's. The `struck` form's.
-  orb?: { ground: string; rim: string; charge: string; ink: string }
+  // `face` is the font its number is set in, where it is not the app's own.
+  orb?: { ground: string; rim: string; charge: string; ink: string; face?: string }
   // Whether this target **stays on the board** once it is taken, rather than leaving it.
   //
   // A **drilled** run is the one that does: its nine are a fixed picture the player is
@@ -327,7 +347,7 @@ export function PieCountdown({
             !failed && hitInk === null && bare === undefined && 'text-pie',
           )}
           style={[
-            { fontSize: fontSizeForDigits(value, scale), includeFontPadding: false },
+            numberSize(value, scale, orb?.face),
             bare !== undefined && { color: bare.ink },
             orbInk(orb, failed),
             failed && bare === undefined && numberColorStyle,

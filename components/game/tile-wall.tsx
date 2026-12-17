@@ -36,6 +36,7 @@ function WallTile({
   top,
   at,
   sweep,
+  out,
   index,
   level,
   ink,
@@ -46,14 +47,24 @@ function WallTile({
   // Where in the wave this tile lands, nought to one.
   at: number
   sweep: SharedValue<number> | null
+  // How far the wave that takes the tiles away has got, nought to one — the laying run backwards,
+  // from the same corner — or null while the wall stands.
+  out: SharedValue<number> | null
   index: number
   level: number
   ink: string
 }) {
   const style = useAnimatedStyle(() => {
-    if (sweep === null) return { opacity: 1 }
-    const landed = Math.min(1, Math.max(0, (sweep.value - at * (1 - SETTLE)) / SETTLE))
-    return { opacity: landed, transform: [{ scale: 0.7 + 0.3 * landed }] }
+    const laid =
+      sweep === null
+        ? 1
+        : Math.min(1, Math.max(0, (sweep.value - at * (1 - SETTLE)) / SETTLE))
+    const taken =
+      out === null
+        ? 0
+        : Math.min(1, Math.max(0, (out.value - at * (1 - SETTLE)) / SETTLE))
+    const shown = laid * (1 - taken)
+    return { opacity: shown, transform: [{ scale: 0.7 + 0.3 * shown }] }
   })
   return (
     <Animated.View
@@ -76,7 +87,13 @@ function WallTile({
   )
 }
 
-export function TileWall({ sweep = null }: { sweep?: SharedValue<number> | null }) {
+export function TileWall({
+  sweep = null,
+  out = null,
+}: {
+  sweep?: SharedValue<number> | null
+  out?: SharedValue<number> | null
+}) {
   const { width, height } = useViewport()
   const grid = useTileGrid()
   const ink = useTileInk()
@@ -121,6 +138,7 @@ export function TileWall({ sweep = null }: { sweep?: SharedValue<number> | null 
               top={y0 + r * size}
               at={(r + c) / span}
               sweep={sweep}
+              out={out}
               index={index}
               level={level}
               ink={ink}

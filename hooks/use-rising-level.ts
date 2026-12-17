@@ -18,8 +18,11 @@ export function useRisingLevel(
   running: boolean,
   runId: string,
   { from, to, delayMs, ms }: { from: number; to: number; delayMs: number; ms: number },
+  // A level that lives somewhere else, for a caller whose other layers read the same one.
+  into?: SharedValue<number>,
 ): SharedValue<number> {
-  const level = useSharedValue(from)
+  const own = useSharedValue(from)
+  const level = into ?? own
 
   // A new run starts from the foot again.
   useEffect(() => {
@@ -42,7 +45,9 @@ export function useRisingLevel(
       wait,
       withTiming(to, { duration: ms * left, easing: Easing.linear }),
     )
-  }, [running, runId])
+    // `ms` is a dependency so a climb that is quickened part way carries on at the new pace from
+    // where it stands.
+  }, [running, runId, Math.round(ms)])
 
   return level
 }

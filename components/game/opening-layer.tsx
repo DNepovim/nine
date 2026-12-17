@@ -39,11 +39,13 @@ import {
   StormRemains,
   StormUnder,
 } from '@/components/game/openings/storm-front'
+import { floodLeft, StormFlood } from '@/components/game/openings/storm-water'
 import { crashFireLeft, PlaneOver, Takeoff } from '@/components/game/openings/takeoff'
 import { SkyRemains, SkyUnder } from '@/components/game/openings/takeoff-sky'
 import { Terminal } from '@/components/game/openings/terminal'
 import {
   Tilework,
+  tileworkOutLeft,
   TileworkRemains,
   TileworkUnder,
 } from '@/components/game/openings/tilework'
@@ -130,7 +132,7 @@ const REMAINS: Record<
   lightsOut: { Drawing: LightsOutRemains, Over: LightsOutPull },
   terminal: null,
   passingEdge: { Drawing: PassingEdgeRemains, Over: MirrorDamage },
-  stormFront: { Drawing: StormRemains, Over: null },
+  stormFront: { Drawing: StormRemains, Over: StormFlood },
   frostCreep: { Drawing: FrostRemains, Over: null },
   defibrillator: { Drawing: DefibrillatorRemains, Over: null },
   takeoff: { Drawing: SkyRemains, Over: PlaneOver },
@@ -152,13 +154,13 @@ const HOLDS: Record<OpeningKind, (() => number) | null> = {
   lightsOut: null,
   terminal: null,
   passingEdge: null,
-  stormFront: null,
+  stormFront: floodLeft,
   frostCreep: null,
   defibrillator: beatsClearIn,
   takeoff: crashFireLeft,
   leverPull: lightsOutLeft,
   drawingBoard: null,
-  tilework: null,
+  tilework: tileworkOutLeft,
   ballroom: null,
   lavaLamp: null,
 }

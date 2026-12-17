@@ -1,7 +1,9 @@
 import { useEffect, useMemo } from 'react'
 import { View } from 'react-native'
 import Animated, {
+  cancelAnimation,
   Easing,
+  makeMutable,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
@@ -37,6 +39,18 @@ const START_LEVEL = 0
 const TOP_LEVEL = 0.4
 const RISE_DELAY_MS = 4000
 const RISE_MS = 180_000
+
+// How much quicker the water climbs for each life lost: the first loss adds this share of the
+// base pace, the second the same again.
+const PACE_PER_LIFE = 0.9
+
+// The flood that takes the screen when the run is over: from wherever the water stands to past the
+// top, slowly at first and ever faster, as water that has stopped being held back.
+const FLOOD_TO = 1.1
+const FLOOD_MS = 2600
+const FLOOD_PAUSE_MS = 300
+// How much taller the waves stand at the top of the climb than at the foot, as a multiple.
+const SWELL = 2.6
 
 // Splashes along the surface, each of three droplets thrown up and out and let fall.
 const SPLASHES = splashSpots(17, 14)
@@ -151,15 +165,16 @@ function SplashAt({ spot, width }: { spot: Splash; width: number }) {
   )
 }
 
-export function StormWater({ running, runId }: { running: boolean; runId: string }) {
+// The one level the water stands at, read by the water behind the run and by the flood in front of
+// it, so the flood begins where the water was. Made on first use rather than at import.
+let sharedLevel: SharedValue<number> | null = null
+const waterLevel = (): SharedValue<number> => (sharedLevel ??= makeMutable(START_LEVEL))
+
+// A surface at `level`, a share of the screen: two layers of wave, the splashes breaking on it, all
+// turned level whichever way the phone is held. The waves stand taller the higher the water.
+function Surface({ level }: { level: SharedValue<number> }) {
   const { width, height } = useViewport()
   const tilt = useTilt()
-  const level = useRisingLevel(running, runId, {
-    from: START_LEVEL,
-    to: TOP_LEVEL,
-    delayMs: RISE_DELAY_MS,
-    ms: RISE_MS,
-  })
 
   // Wide enough to cover the screen from any angle the surface can be turned to.
   const reach = Math.hypot(width, height)
@@ -169,6 +184,16 @@ export function StormWater({ running, runId }: { running: boolean; runId: string
       { translateX: width / 2 },
       { translateY: height * (1 - level.value) },
       { rotate: `${tilt.value}rad` },
+    ],
+  }))
+  // About the surface line: the body under it only gets taller, which nobody sees.
+  const swell = useAnimatedStyle(() => ({
+    transform: [
+      {
+        scaleY:
+          1 +
+          SWELL * Math.min(1, Math.max(0, (level.value - TOP_LEVEL) / (1 - TOP_LEVEL))),
+      },
     ],
   }))
 
@@ -185,7 +210,12 @@ export function StormWater({ running, runId }: { running: boolean; runId: string
             <SplashAt key={spot.at} spot={spot} width={width * 1.3} />
           ))}
         </Animated.View>
-        <View style={{ position: 'absolute', left: -reach, top: -8 }}>
+        <Animated.View
+          style={[
+            { position: 'absolute', left: -reach, top: -8, transformOrigin: 'top' },
+            swell,
+          ]}
+        >
           <Wave
             span={span}
             depth={reach}
@@ -204,8 +234,67 @@ export function StormWater({ running, runId }: { running: boolean; runId: string
             direction={-1}
             fill={STORM.water}
           />
-        </View>
+        </Animated.View>
       </Animated.View>
     </View>
   )
+}
+
+// The flood behind the dial, for as long as the run is played. `lost` is how many hearts have gone:
+// each quickens the climb. Once the run is over (`finished`) the flood in front takes the water
+// over where it stands.
+export function StormWater({
+  running,
+  runId,
+  lost = 0,
+  finished = false,
+}: {
+  running: boolean
+  runId: string
+  lost?: number
+  finished?: boolean
+}) {
+  const level = useRisingLevel(
+    running,
+    runId,
+    {
+      from: START_LEVEL,
+      to: TOP_LEVEL,
+      delayMs: RISE_DELAY_MS,
+      ms: RISE_MS / (1 + PACE_PER_LIFE * lost),
+    },
+    waterLevel(),
+  )
+  return finished ? null : <Surface level={level} />
+}
+
+// When the flood began, or 0 while there is none.
+let floodAt = 0
+
+// How much longer the flood needs, for the last-life cinematic to wait on.
+export function floodLeft(): number {
+  return floodAt === 0 ? 0 : Math.max(0, floodAt + FLOOD_MS + FLOOD_PAUSE_MS - Date.now())
+}
+
+// The end of a storm run, in front of everything: once the run is over (`finished`) the water
+// comes up over the whole screen, dial and all, from where it stood — slowly, then faster and
+// faster, with the waves growing as it climbs — before the game-over screen takes it.
+export function StormFlood({ finished }: { finished: boolean }) {
+  const level = waterLevel()
+  useEffect(() => {
+    floodAt = finished ? Date.now() : 0
+    if (!finished) return
+    // After the water behind the run has let go of the level in the same commit.
+    const start = setTimeout(() => {
+      cancelAnimation(level)
+      level.value = withTiming(FLOOD_TO, {
+        duration: FLOOD_MS,
+        easing: Easing.in(Easing.cubic),
+      })
+    }, 0)
+    return () => {
+      clearTimeout(start)
+    }
+  }, [finished, level])
+  return finished ? <Surface level={level} /> : null
 }

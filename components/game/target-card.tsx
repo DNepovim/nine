@@ -71,7 +71,7 @@ export function TargetCard({
   // Whether the card is only its number — see `bare` on `PieCountdown`. The `blobs` form's.
   bare?: { ink: string }
   // Whether the disc is an orb — see `orb` on `PieCountdown`. The `struck` form's.
-  orb?: { ground: string; rim: string; charge: string; ink: string }
+  orb?: { ground: string; rim: string; charge: string; ink: string; face?: string }
   // Whether a card taken on this board **stays** on it, marked, instead of leaving.
   //
   // True for a **drilled** run and nothing else. Its nine are a fixed picture, dealt in
