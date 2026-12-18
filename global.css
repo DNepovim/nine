@@ -50,6 +50,21 @@ html {
   user-select: none;
 }
 
+/* `html` alone is only an inherited default, and anything that sets its own
+   `user-select` beats it. react-native-web does exactly that: a `<Text>` without
+   `selectable={false}` is written with `user-select: text`, so every such Text is a
+   place where a long press, a double tap or the system magnifier still selects the
+   line. That is the rare "the text got highlighted" on the home-screen app — it only
+   happens where a Text was left without the prop.
+
+   Said once more on every descendant, with `!important` because the atomic class that
+   sets `text` is just as specific. Fields stay exempt, below. */
+html *:not(input):not(textarea) {
+  -webkit-touch-callout: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
 /* The one exception. The nickname field renders as an <input> on web, and a field
    you cannot place a caret in or select-all inside is broken rather than tidy. */
 input,

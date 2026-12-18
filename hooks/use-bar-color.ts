@@ -36,7 +36,16 @@ function paint() {
   // for a native build to do — production is the web app, and this is where its bar is.
   if (Platform.OS !== 'web' || typeof document === 'undefined') return
   const tag = document.querySelector('meta[name="theme-color"]')
-  if (tag instanceof HTMLMetaElement) tag.content = claims.at(-1)?.color ?? base
+  if (!(tag instanceof HTMLMetaElement)) return
+  const color = claims.at(-1)?.color ?? base
+  if (tag.content === color) return
+  // A new tag rather than a new value on the old one. Chrome and Safari watch the
+  // attribute, but Firefox on Android reads the tag when it is inserted and never again
+  // when `content` changes, which left its toolbar in the launch colour all run long.
+  // Replacing the element is seen by every browser, so nobody needs a case of their own.
+  const next = tag.cloneNode() as HTMLMetaElement
+  next.content = color
+  tag.replaceWith(next)
 }
 
 // Claim the bar for as long as this component is mounted. `null` claims nothing, so a

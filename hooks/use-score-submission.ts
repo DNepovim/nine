@@ -5,6 +5,8 @@ import { AppState } from 'react-native'
 import { useLocalScores } from '@/hooks/use-local-scores'
 import { useOnline } from '@/hooks/use-online'
 import { refreshOpenSessions } from '@/hooks/use-open-sessions'
+import { announceBoardsMoved } from '@/lib/board-live'
+import { isOnline } from '@/lib/connectivity'
 import { pendingOf } from '@/lib/local-scores'
 import { flushRunTotals } from '@/lib/run-submission'
 import { flushPendingScores, submitScore } from '@/lib/score-submission'
@@ -96,6 +98,10 @@ export function useScoreSubmission(
         elapsedMs,
       ).then(() => {
         if (sessionId !== null) refreshOpenSessions()
+        // The boards hear about a score from Realtime, which is a connection that can be
+        // down, late or not yet subscribed — and the intro then shows the best from before
+        // the run until something else moves. The write has landed here, so say so directly.
+        if (isOnline()) announceBoardsMoved()
       }),
     [userId, nickname],
   )
