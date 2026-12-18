@@ -12,7 +12,7 @@ import { AdminStatPeople } from '@/components/overlays/admin-stat-people'
 import { AdminStatsModes } from '@/components/overlays/admin-stats-modes'
 import { AdminChip, AdminTable } from '@/components/overlays/admin-table'
 import { PrimaryButton } from '@/components/primary-button'
-import { ARCADE_INK } from '@/constants/colors'
+import { ADVENTURE_INK } from '@/constants/colors'
 import { TYPE } from '@/constants/typography'
 import { against } from '@/lib/admin/stat-figures'
 import { type StatTileKey } from '@/lib/admin/stat-people'
@@ -230,7 +230,7 @@ export function AdminStats({
               </Text>
             </View>
             <DayBars
-              color={ARCADE_INK}
+              color={ADVENTURE_INK}
               days={stats.series.map((day) => ({ day: day.day, value: day.runs }))}
             />
             <View className="mt-1 flex-row justify-between">

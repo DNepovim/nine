@@ -1,4 +1,4 @@
-// The card the intro's slot holds: Trainee's tips, and the teaser ARCADE shows a player who
+// The card the intro's slot holds: Trainee's tips, and the teaser ADVENTURE shows a player who
 // cannot open it yet. One shape for both, because they stand in the same place one pill
 // apart — a box that changed width or height as the pills were tried would be the screen
 // rearranging itself under a player who was only looking.
@@ -14,7 +14,7 @@
 // its content is the rest of the screen moving whenever that content changes.
 //
 // Re-measure if any of those three change. The check is the one the player would make:
-// press through TRAINEE, ACCURACY, SPEED and ARCADE and watch PLAY GAME — it must not move.
+// press through TRAINEE, ACCURACY, SPEED and ADVENTURE and watch PLAY GAME — it must not move.
 //
 // The height and nothing else. The two cards also shared a radius and a border here
 // once; the teaser has had neither since it became a page of the map, and the tips

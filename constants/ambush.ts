@@ -10,7 +10,7 @@
 
 // How often a fan offers a way with bandits on it, at the first stage and at the stage the
 // ramp tops out on. Like every pair in this file it is read off a **stage** rather than off
-// how deep the run has got — see lib/arcade-stage.ts.
+// how deep the run has got — see lib/adventure-stage.ts.
 //
 // Both ends below FORT_CHANCE, and that is the balance between the two fights rather than a
 // guess: a walled village is announced before it is chosen and an ambush is not, so the

@@ -1,16 +1,16 @@
+import { ANCHOR } from '@/constants/adventure'
 import { AMBUSH_ALONG, AMBUSH_AT, GROUND_MARGIN, GROUND_MIN } from '@/constants/ambush'
-import { ANCHOR } from '@/constants/arcade'
 import { FIELD_MIN, HERO_AT, SIEGE_ZOOM, SKY, WALL_AT } from '@/constants/siege'
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
-import { type ArcadeWay } from '@/machines/arcade'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
+import { type AdventureWay } from '@/machines/adventure'
 
-// Arcade's geometry: a crossroad and its ways turned into points and curves, and the two
+// Adventure's geometry: a crossroad and its ways turned into points and curves, and the two
 // worklets that draw one and ride along it.
 //
 // Every spline is in its own crossroad's frame — the crossroad is the origin and the way
 // leaves it — so a way's shape never depends on where the run has got to. The screen places
 // each crossroad's box and lets the curves inside it stay local. Points, not pitches:
-// machines/arcade.ts holds the map in pitches, and this is the one place that knows how long
+// machines/adventure.ts holds the map in pitches, and this is the one place that knows how long
 // a pitch is.
 
 // How far along the way each control point sits. The near control leans along the way in and
@@ -76,7 +76,7 @@ export type SiegeFrame = {
 // the margin is a point taken off the fight. At `WALL_AT` and `HERO_AT` as they stand the
 // shortest way the map grows lands a touch inside it — pull those two any further apart and
 // the clamp bites, which shows up as a hero drawn above the foot of the wall rather than at
-// it. lib/arcade-layout.test.ts holds that line.
+// it. lib/adventure-layout.test.ts holds that line.
 const HELD = 0.05
 
 export function siegeFrame(canvasHeight: number, reach: number): SiegeFrame {
@@ -212,7 +212,7 @@ function splineLength(s: Omit<Spline, 'length'>): number {
 }
 
 // The spline for a way out of a crossroad that the way in arrived at on `heading`.
-export function splineFor(way: ArcadeWay, heading: number, pitch: number): Spline {
+export function splineFor(way: AdventureWay, heading: number, pitch: number): Spline {
   const d = pitch * way.reach
   const toX = Math.cos(way.angle) * d
   const toY = Math.sin(way.angle) * d

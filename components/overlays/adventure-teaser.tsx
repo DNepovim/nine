@@ -2,13 +2,13 @@ import { Trans } from '@lingui/react/macro'
 import { Text, View } from 'react-native'
 import Svg, { G, Path } from 'react-native-svg'
 
-import { ARCADE_INK, MAP_INK, SURFACE } from '@/constants/colors'
+import { ADVENTURE_INK, MAP_INK, SURFACE } from '@/constants/colors'
 import { SLOT_CARD } from '@/constants/intro-slot'
 import { mapLabel } from '@/constants/theme'
 import { drawFeature } from '@/lib/map-marks'
-import type { LandFeature } from '@/machines/arcade-land'
+import type { LandFeature } from '@/machines/adventure-land'
 
-// What ARCADE says to a player who cannot play it yet.
+// What ADVENTURE says to a player who cannot play it yet.
 //
 // The pill is on the intro for everyone — it wears SOON, and PLAY GAME under it is dead.
 // A tab that does nothing and says nothing is worse than no tab at all: the player has
@@ -26,8 +26,8 @@ import type { LandFeature } from '@/machines/arcade-land'
 // pill above it already wears SOON, and a card that opened by saying it twice spent its
 // first line on the one thing the player had just read.
 
-// The map's lettering, the same way `arcade-dawn.tsx` takes it: the platform's own serif,
-// which costs nothing to load. A teaser set in mono would be a screen about arcade; set in
+// The map's lettering, the same way `adventure-dawn.tsx` takes it: the platform's own serif,
+// which costs nothing to load. A teaser set in mono would be a screen about adventure; set in
 // this it is a piece of it.
 const CARD_FONT = { fontFamily: mapLabel } as const
 
@@ -38,11 +38,11 @@ const CARD_FONT = { fontFamily: mapLabel } as const
 //
 // Hand-written rather than generated: `featureIn` answers with whatever its cell rolls, and
 // a teaser that was a wood on some launches would be a teaser about trees. The numbers are
-// `RIDGE_BIG`'s own ranges — see `machines/arcade-regions.ts` — so this is a range the
+// `RIDGE_BIG`'s own ranges — see `machines/adventure-regions.ts` — so this is a range the
 // mountains region could actually have dealt.
 const RIDGE: LandFeature = {
   kind: 'ridge',
-  key: 'arcade-teaser',
+  key: 'adventure-teaser',
   at: 0,
   peaks: [
     { x: 0.1, y: 0, height: 0.14, width: 0.085, form: 'round', flip: false, seed: 7 },
@@ -75,7 +75,7 @@ const RANGE = drawFeature(RIDGE, RIDGE_PITCH)
 const INK_WIDTH = 1.05
 const HACHURE_WIDTH = 0.75
 
-function ArcadeRange() {
+function AdventureRange() {
   return (
     <Svg width={RANGE.width} height={RANGE.height}>
       {/* Body then hachures, one peak at a time: all the bodies first would put the far
@@ -104,7 +104,7 @@ function ArcadeRange() {
   )
 }
 
-export function ArcadeTeaser() {
+export function AdventureTeaser() {
   return (
     // The tips card's own box, to the pixel — its width, its height, and the air it leaves
     // under itself for Trainee's dots. The two stand one pill apart and a player tries both
@@ -119,7 +119,7 @@ export function ArcadeTeaser() {
       className="mb-8 w-full max-w-3xs items-center justify-center gap-3 self-center px-2"
       style={{ height: SLOT_CARD.height }}
     >
-      <ArcadeRange />
+      <AdventureRange />
       {/* Two sentences and a question. It was four paragraphs explaining the mode, which
           is the wrong thing to hand someone who cannot play it — a teaser is a picture,
           not a manual.
@@ -137,11 +137,11 @@ export function ArcadeTeaser() {
           Same dial, new adventures. Set out on the path of multiplication and conquest.
         </Trans>
       </Text>
-      {/* The same question the mode's own dawn card ends on, in the amber arcade's label is
+      {/* The same question the mode's own dawn card ends on, in the amber adventure's label is
           in everywhere else. */}
       <Text
         selectable={false}
-        style={[CARD_FONT, { color: ARCADE_INK }]}
+        style={[CARD_FONT, { color: ADVENTURE_INK }]}
         className="text-center text-[13px] leading-[19px]"
       >
         <Trans>How far can you go?</Trans>

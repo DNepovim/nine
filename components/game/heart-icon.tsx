@@ -14,7 +14,7 @@ import { useGlow, useScheme } from '@/hooks/use-scheme'
 
 // A heart, filled or spent.
 //
-// Lifted out of the game screen when arcade grew hearts of its own. Two screens drawing
+// Lifted out of the game screen when adventure grew hearts of its own. Two screens drawing
 // the same three hearts two different ways would be two things to keep in step, and the
 // player reads them as one thing.
 export function HeartIcon({

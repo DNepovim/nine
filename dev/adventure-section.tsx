@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react'
 import { Text, View } from 'react-native'
 
-import { useArcadeDev } from '@/dev/arcade-dev-state'
+import { useAdventureDev } from '@/dev/adventure-dev-state'
 import { GalleryButton } from '@/dev/gallery-button'
 
-// The arcade dev tools, as one more section of the picker's list.
+// The adventure dev tools, as one more section of the picker's list.
 //
 // They started out beside it — a second column, one either side of the phone, each with its
 // own width, border and heading. Which cost the frame a couple of hundred pixels it was
@@ -17,12 +17,12 @@ import { GalleryButton } from '@/dev/gallery-button'
 // the buttons are the picker's own, so it reads as one list either way.
 //
 // Unfolded, alone in the column: the other seventeen sections fold because a folded index
-// fits on a desk at once, and the arcade rows are the opposite case — they are pressed in
+// fits on a desk at once, and the adventure rows are the opposite case — they are pressed in
 // sequence while a fight is on screen, and only one fold is open at a time, so folding
 // these would mean reopening one to reach the other mid-siege.
 //
 // Absent entirely with no run, rather than drawn greyed out with a line about how to get
-// one: the way in — ARCADE on the intro, behind the `arcade` flag — is in the list above it,
+// one: the way in — ADVENTURE on the intro, behind the `adventure` flag — is in the list above it,
 // and a section of dead buttons is worth less than the space it takes.
 //
 // Bare English, like the rest of dev/: a surface behind `__DEV__` is folded out of a
@@ -52,8 +52,8 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   )
 }
 
-export function ArcadeSection() {
-  const dev = useArcadeDev()
+export function AdventureSection() {
+  const dev = useAdventureDev()
   if (dev === null) return null
 
   return (
@@ -66,7 +66,7 @@ export function ArcadeSection() {
           selectable={false}
           className="font-mono text-[12px] font-black tracking-[2px] text-primary"
         >
-          ARCADE
+          ADVENTURE
         </Text>
         <Text
           selectable={false}

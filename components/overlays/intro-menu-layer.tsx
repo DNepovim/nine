@@ -29,7 +29,7 @@ export function IntroMenuLayer({
 }) {
   const { difficulty, mode, send, setRunSession, stats } = control
   const {
-    setArcadeOpen,
+    setAdventureOpen,
     setChallengeCard,
     setMenuOverlay,
     setShareInvite,
@@ -45,9 +45,9 @@ export function IntroMenuLayer({
     introDrawn,
     markSessionSeen,
     menuInitialTab,
-    menuOnArcade,
+    menuOnAdventure,
     setMenuInitialTab,
-    setMenuOnArcade,
+    setMenuOnAdventure,
   } = intro
   return (
     <>
@@ -87,9 +87,9 @@ export function IntroMenuLayer({
           }}
           initialPlayMode={menuInitialTab}
           onPlayModeChange={setMenuInitialTab}
-          initialFocus={menuOnArcade ? 'arcade' : mode}
+          initialFocus={menuOnAdventure ? 'adventure' : mode}
           onFocusChange={(focus) => {
-            setMenuOnArcade(focus === 'arcade')
+            setMenuOnAdventure(focus === 'adventure')
           }}
           onPlay={() => {
             setRunSession(null)
@@ -102,9 +102,9 @@ export function IntroMenuLayer({
               from: 'menu',
             })
           }}
-          onPlayArcade={() => {
+          onPlayAdventure={() => {
             setMenuInitialTab('alone')
-            setArcadeOpen(true)
+            setAdventureOpen(true)
           }}
           onSetMode={(next) => {
             send({ type: 'SET_MODE', mode: next })

@@ -18,7 +18,7 @@ import type { RunStat } from '@/lib/run-stats'
 // stopped.
 //
 // Every run in the app ends up on one of these: the pause screen, the game-over screen,
-// and both of arcade's. They were four files with the same body, which is how arcade's
+// and both of adventure's. They were four files with the same body, which is how adventure's
 // came to show its score in a card while the other two glowed — the drift took one
 // forgotten prop, and nobody had a reason to look.
 //

@@ -12,9 +12,9 @@ import Svg, { G } from 'react-native-svg'
 
 import { FlameCoat } from '@/components/game/flame-coat'
 import { HeroSmoke } from '@/components/game/hero-smoke'
-import { HERO_SIZE, WALK_MS } from '@/constants/arcade'
-import { splinePoint, type Spline } from '@/lib/arcade-layout'
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
+import { HERO_SIZE, WALK_MS } from '@/constants/adventure'
+import { splinePoint, type Spline } from '@/lib/adventure-layout'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
 import { createTrail, driftTrail, LAY_MS, layTrail } from '@/lib/smoke'
 
 // The hero: a torch, looked down on.
@@ -138,7 +138,7 @@ function heroAt(
   return { x: originX + at.x, y: originY + at.y }
 }
 
-export function ArcadeHero({
+export function AdventureHero({
   originX,
   originY,
   spline,

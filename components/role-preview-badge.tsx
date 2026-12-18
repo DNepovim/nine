@@ -10,7 +10,7 @@ import { cn } from '@/lib/cn'
 // How far off the safe area the badge sits. Small: this is a corner marker, and the
 // corner is the point.
 //
-// Measured from the inset rather than from the viewport, the way arcade and the
+// Measured from the inset rather than from the viewport, the way adventure and the
 // multiplayer game measure their own top padding — nothing above this component pads for
 // a notch, so a flat offset would put the badge under one. The corner it lands in is
 // empty on every screen that pads its content down from the top; the exception is the

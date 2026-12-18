@@ -1,4 +1,4 @@
-import type { Bump, LandFeature, Peak, Tree } from '@/machines/arcade-land'
+import type { Bump, LandFeature, Peak, Tree } from '@/machines/adventure-land'
 
 // The hand. One feature in, SVG path strings out.
 //

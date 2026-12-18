@@ -28,8 +28,8 @@ all of that by filling in slots.
   live run instead of over another screen — then it does fade, which is what the pause
   screen wants.
 - **Re-derive the run-screen shape.** Every screen a run stops on — the pause screen,
-  game over, and both of arcade's — is `overlays/run-screen.tsx`. It was four files with
-  the same body, which is how arcade's came to show its score in a card while the other
+  game over, and both of adventure's — is `overlays/run-screen.tsx`. It was four files with
+  the same body, which is how adventure's came to show its score in a card while the other
   two glowed. The shape is a head, the number the run was worth, the figures behind it,
   whatever the engine says next, and at the foot one loud way back into a run over one
   quiet way out. Fill the slots.

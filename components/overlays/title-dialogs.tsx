@@ -39,7 +39,7 @@ export function TitleDialogs({
   const { t } = useLingui()
   const { difficulty, isGameOver, mode, opening, resuming, state } = control
   const {
-    arcadeOpen,
+    adventureOpen,
     bookmarkRevealed,
     feedbackOpen,
     menuOverlay,
@@ -75,7 +75,7 @@ export function TitleDialogs({
         feedbackOpen,
         isGameOver,
         gameOverBookmarkReady,
-        inArcade: arcadeOpen,
+        inAdventure: adventureOpen,
         inArchive: menuOverlay === 'news',
       }) && (
         <FeedbackBookmark

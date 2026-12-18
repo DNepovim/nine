@@ -9,7 +9,7 @@ const AT_INTRO: ScreenFacts = {
   menuOverlay: 'none',
   titleDialog: 'none',
   feedbackOpen: false,
-  arcadeOpen: false,
+  adventureOpen: false,
   multi: { waiting: false, game: false, menu: false, results: false },
 }
 
@@ -52,8 +52,8 @@ describe('currentScreen', () => {
     expect(at({ feedbackOpen: true, splashDone: false })).toBe('splash')
   })
 
-  it('names the arcade map over the intro', () => {
-    expect(at({ arcadeOpen: true })).toBe('arcade')
+  it('names the adventure map over the intro', () => {
+    expect(at({ adventureOpen: true })).toBe('adventure')
   })
 
   it('names each multiplayer screen over the intro', () => {

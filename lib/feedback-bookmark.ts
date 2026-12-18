@@ -28,7 +28,7 @@ export function showFeedbackBookmark({
   isPlaying,
   resuming,
   showMultiGame,
-  inArcade,
+  inAdventure,
   feedbackOpen,
   isGameOver,
   gameOverBookmarkReady,
@@ -37,15 +37,22 @@ export function showFeedbackBookmark({
   isPlaying: boolean
   resuming: boolean
   showMultiGame: boolean
-  // An arcade run is a live run too, and the one screen in the app a stray tab could be
+  // An adventure run is a live run too, and the one screen in the app a stray tab could be
   // grazed on is a dial somebody is dialling.
-  inArcade: boolean
+  inAdventure: boolean
   feedbackOpen: boolean
   isGameOver: boolean
   gameOverBookmarkReady: boolean
   inArchive: boolean
 }): boolean {
-  if (isPlaying || resuming || showMultiGame || inArcade || feedbackOpen || inArchive) {
+  if (
+    isPlaying ||
+    resuming ||
+    showMultiGame ||
+    inAdventure ||
+    feedbackOpen ||
+    inArchive
+  ) {
     return false
   }
   return !isGameOver || gameOverBookmarkReady

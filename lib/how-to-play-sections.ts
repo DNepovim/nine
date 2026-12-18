@@ -21,9 +21,9 @@ export const SECTIONS = {
   // The one section that steps off the game scale, because achievements are the one
   // reward that is not a place on a board — the green says so before the words do.
   achievements: { icon: 'trophy', title: msg`ACHIEVEMENTS`, color: ACHIEVEMENT_SCALE[3] },
-  // Arcade's own amber, which is the last stop of the scale and the one the pill, the
-  // hero and the lit way are all drawn in. Behind the `arcade` flag, like the chapter.
-  arcade: { icon: 'git-network', title: msg`ADVENTURE`, color: GAME_SCALE[4] },
+  // Adventure's own amber, which is the last stop of the scale and the one the pill, the
+  // hero and the lit way are all drawn in. Behind the `adventure` flag, like the chapter.
+  adventure: { icon: 'git-network', title: msg`ADVENTURE`, color: GAME_SCALE[4] },
   // A challenge borrows the scale's third stop rather than its own colour, which it does
   // now have — a near-black paired with a hue off the violet arc, see
   // `modes/challenges/palette.ts`. That pair cannot do this job: the near-black is the
@@ -46,14 +46,14 @@ const ALL_SECTIONS = [
   'targets',
   'modes',
   'challenges',
-  'arcade',
+  'adventure',
   'champions',
   'achievements',
   'multiplayer',
   'tips',
 ] as const satisfies readonly SectionKey[]
 
-// What the guide actually offers. Multiplayer and arcade each leave with the door that
+// What the guide actually offers. Multiplayer and adventure each leave with the door that
 // leads to them — a chapter telling a player to pick something the intro does not show is
 // the guide being wrong, which is worse than the guide being short. Filtered in one place
 // so the contents list and the page below it cannot disagree about what is here.
@@ -62,12 +62,12 @@ const ALL_SECTIONS = [
 // the reader's role, which is not known when this module is loaded.
 export function sectionOrder(
   showMultiplayer: boolean,
-  showArcade: boolean,
+  showAdventure: boolean,
   showChallenges: boolean,
 ): readonly SectionKey[] {
   return ALL_SECTIONS.filter((key) => {
     if (key === 'multiplayer') return showMultiplayer
-    if (key === 'arcade') return showArcade
+    if (key === 'adventure') return showAdventure
     if (key === 'challenges') return showChallenges
     return true
   })

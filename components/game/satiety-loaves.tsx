@@ -12,11 +12,11 @@ import Animated, {
 } from 'react-native-reanimated'
 import Svg, { Path } from 'react-native-svg'
 
-import { WALK_MS } from '@/constants/arcade'
+import { WALK_MS } from '@/constants/adventure'
 import { SATIETY_INK, SURFACE } from '@/constants/colors'
 import { SATIETY_DIRE, SATIETY_LOW } from '@/machines/satiety'
 
-// How fed the hero is, as five loaves of bread: the one reading an arcade run has where a
+// How fed the hero is, as five loaves of bread: the one reading an adventure run has where a
 // scored run keeps its score.
 //
 // Handed a fraction and a boolean rather than the run, so it knows nothing about bites,
@@ -89,7 +89,7 @@ const SCORE_WIDTH = 0.9
 const LAYER = { position: 'absolute', top: 0, left: 0, height: BOX_H } as const
 
 // What an eaten loaf leaves: the same hollow an empty heart leaves, so the row's two counts
-// are spent in one visual language. The hearts' own value, which arcade-game.tsx hands them
+// are spent in one visual language. The hearts' own value, which adventure-game.tsx hands them
 // as well — named here because two copies of a hex is how the row would drift.
 export const EMPTY_LOAF = '#FDFCFA'
 

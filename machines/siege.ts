@@ -15,15 +15,15 @@ import {
   WARRIORS_LIVE_FULL,
   WARRIORS_LIVE_ONE,
 } from '@/constants/siege'
-import { byStage } from '@/lib/arcade-stage'
-import { ARCADE_DIAL, parValues, rngFor } from '@/machines/arcade'
+import { byStage } from '@/lib/adventure-stage'
+import { ADVENTURE_DIAL, parValues, rngFor } from '@/machines/adventure'
 import { accuracyFactor, computePar } from '@/machines/scoring'
 import { decayed, type Grid } from '@/modes'
 
 // A siege: the walls at a fortified village, the warriors coming out of its gate, and
 // what a press does to either.
 //
-// Pure, like machines/arcade.ts and for the same reason: no pixels, no React and no
+// Pure, like machines/adventure.ts and for the same reason: no pixels, no React and no
 // clock. The hook owns the one timer and calls in here for every rule, so a fight can be
 // replayed from a seed and tested without a render.
 //
@@ -78,7 +78,7 @@ export type Blow = {
 export type Siege = {
   // The crossroad this is the siege of, which is also what its randomness is keyed on.
   at: string
-  // The stage this wall was built at — see lib/arcade-stage.ts. Every figure of the fight
+  // The stage this wall was built at — see lib/adventure-stage.ts. Every figure of the fight
   // is read off it, and it is kept on the siege rather than asked for again so that a wall
   // is the wall it was when the hero arrived at it.
   stage: number
@@ -258,7 +258,10 @@ export function land(
   const struck = siege.towers.find((tower) => tower.left > 0 && tower.value === nextSum)
   if (struck !== undefined) {
     const clean =
-      accuracyFactor(computePar(ARCADE_DIAL, siege.refGrid, nextSum), spent.presses) === 1
+      accuracyFactor(
+        computePar(ADVENTURE_DIAL, siege.refGrid, nextSum),
+        spent.presses,
+      ) === 1
     const left = clean ? 0 : struck.left - 1
     const chipped: Tower = {
       ...struck,
@@ -391,7 +394,7 @@ export function spawnWarrior(siege: Siege, grid: Grid, now: number): Siege {
 
 // When the next thing in this siege happens: a warrior leaving the gate, or one reaching
 // the hero, whichever comes first. One timer in the hook is armed to this, and re-armed
-// after every event — the same single-timer shape every other arcade beat has.
+// after every event — the same single-timer shape every other adventure beat has.
 export function nextEvent(siege: Siege): number {
   let due = siege.nextAt
   for (const warrior of siege.warriors) {

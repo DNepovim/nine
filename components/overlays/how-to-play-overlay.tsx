@@ -3,7 +3,7 @@ import { useMemo, useRef } from 'react'
 import { ScrollView, Text } from 'react-native'
 
 import { HowToPlayAchievements } from '@/components/overlays/how-to-play-achievements'
-import { HowToPlayArcade } from '@/components/overlays/how-to-play-arcade'
+import { HowToPlayAdventure } from '@/components/overlays/how-to-play-adventure'
 import { HowToPlayChallenges } from '@/components/overlays/how-to-play-challenges'
 import { HowToPlayChampions } from '@/components/overlays/how-to-play-champions'
 import { HowToPlayContents } from '@/components/overlays/how-to-play-contents'
@@ -41,11 +41,11 @@ export function HowToPlayOverlay({
   // Read once and used twice — by the contents list and by the chapter itself — so the
   // list cannot offer a jump to a section that is not on the page.
   const showMultiplayer = useFlag('multiplayer')
-  const showArcade = useFlag('arcade')
+  const showAdventure = useFlag('adventure')
   const showChallenges = useFlag('challenges')
   const sections = useMemo(
-    () => sectionOrder(showMultiplayer, showArcade, showChallenges),
-    [showMultiplayer, showArcade, showChallenges],
+    () => sectionOrder(showMultiplayer, showAdventure, showChallenges),
+    [showMultiplayer, showAdventure, showChallenges],
   )
 
   const scrollRef = useRef<ScrollView>(null)
@@ -120,9 +120,9 @@ export function HowToPlayOverlay({
               standings, and rules printed on the card before you start. */}
           {showChallenges && <HowToPlayChallenges onMeasure={measure} />}
 
-          {/* Arcade. Gone with the pill that leads to it — see the arcade flag in
+          {/* Adventure. Gone with the pill that leads to it — see the adventure flag in
               constants/features.ts. */}
-          {showArcade && <HowToPlayArcade onMeasure={measure} />}
+          {showAdventure && <HowToPlayAdventure onMeasure={measure} />}
 
           {/* Champions — the marks the boards hand out, explained where a player who
               has just seen one on a row will look for them. */}

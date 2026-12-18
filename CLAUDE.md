@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-**Nine** is a mobile number-puzzle game built with Expo (React Native). The player dials a grid of digits — nine of them, on the dial every shipped mode is played on — to match target sums; modes (Trainee / Accuracy / Speed, plus Arcade behind a flag) and difficulties add scoring, lives, and streak mechanics.
+**Nine** is a mobile number-puzzle game built with Expo (React Native). The player dials a grid of digits — nine of them, on the dial every shipped mode is played on — to match target sums; modes (Trainee / Accuracy / Speed, plus Adventure behind a flag) and difficulties add scoring, lives, and streak mechanics.
 
 A mode is a value, not a branch: `modes/` holds one file per mode and resolves each into the rules a run is governed by, so the engine never names one. That is what makes room for **challenges** — custom modes on the app for a day at a time, each free to change the dial, the clock, how targets arrive, the scoring and the lives.
 
@@ -42,7 +42,7 @@ Two naming traps here: `multiplayer-menu.tsx` is **not** the multiplayer intro �
 
 A third trap, newer: that room `admin` — `rooms.admin_id`, `isAdmin` — has nothing to do with the **role** `admin` on `profiles`. One says who started a room; the other says what the app may show a person. Never read one off the other.
 
-A fourth, about a mode: the player reads **ADVENTURE** (Czech **VÝPRAVA**) where the code says `arcade` — the mode id, the `arcade` feature key, `machines/arcade.ts`, `use-arcade-run.ts` and every `Arcade*` identifier. The player-facing name changed and the code word did not, the same split host/guest runs over `admin`. The same goes for **LAVA** (Czech **LÁVA**), the challenge whose slug, id and mechanic are still `drift`.
+A fourth, about a challenge: the player reads **LAVA** (Czech **LÁVA**) where the challenge's slug, id and mechanic are still `drift` — the same split host/guest runs over `admin`.
 
 ### Other key words
 
@@ -93,8 +93,8 @@ One line each. The full definitions — the reasoning, the edge cases, what each
 | **slot**          | A Monday or Thursday noon (Prague) a queued session opens on, noon to noon the next day.                                                          | `challenge_queue_slot`                                                    |
 | **recap**         | Last week on the boards in two or three sentences, on the launch popup.                                                                           | `lib/recap.ts`, `lib/recap-lines.ts`, `weekly_recap`                      |
 | **takeover**      | An all-time board changing hands in a window; a **push** also says it of the day and the week. Players read "record"; code may not.               | `Takeover` in `lib/recap.ts`                                              |
-| **stage**         | Arcade fight difficulty as one number; only stage one exists. Not depth, not an SDLC stage.                                                       | `lib/arcade-stage.ts`, `constants/siege.ts`, `constants/ambush.ts`        |
-| **satiety**       | How fed the arcade hero is, 0–1, drawn as five loaves. Arcade only.                                                                               | `machines/satiety.ts`, `satiety-loaves.tsx`                               |
+| **stage**         | Adventure fight difficulty as one number; only stage one exists. Not depth, not an SDLC stage.                                                    | `lib/adventure-stage.ts`, `constants/siege.ts`, `constants/ambush.ts`     |
+| **satiety**       | How fed the adventure hero is, 0–1, drawn as five loaves. Adventure only.                                                                         | `machines/satiety.ts`, `satiety-loaves.tsx`                               |
 | **ambush**        | A fight on a way; a way that has one is **ambushed**, never "held". Not a siege.                                                                  | `machines/ambush.ts`                                                      |
 | **bandit**        | One man on an ambushed road; one hit each.                                                                                                        | `SiegeSoldier`                                                            |
 | **spoil**         | What clearing an ambush pays once: food, a heart, or nothing.                                                                                     | `Spoil`, `spoilOf` in `machines/ambush.ts`                                |
@@ -108,7 +108,7 @@ One line each. The full definitions — the reasoning, the edge cases, what each
 | **restore**       | Moving a profile onto this device from its address. A **move** — never "sync"/"copy".                                                             | `restoreProfile`, `lib/account-email.ts`                                  |
 | **account**       | The `auth.users` row under a profile. Code word only; the player has a **profile**.                                                               | `auth.users`                                                              |
 | **orientation**   | `upright` or `sideways` dial. Not turn, not tilt.                                                                                                 | `DialSpec.orientation`, `orientMove`                                      |
-| **tilt**          | How far the arcade map lies back (perspective). Arcade only.                                                                                      | `lib/arcade-tilt.ts`                                                      |
+| **tilt**          | How far the adventure map lies back (perspective). Adventure only.                                                                                | `lib/adventure-tilt.ts`                                                   |
 | **push**          | A notification while the app is closed; players read NOTIFICATIONS. Two triggers: a **takeover** and being **passed**. Behind the `push` feature. | `lib/push.ts`, `hooks/use-push-consent.ts`, `send-push` function          |
 | **subscription**  | One device's address for a push, belonging to one profile. Not a **session**.                                                                     | `push_subscriptions`, `save_push_subscription`                            |
 | **outbox**        | Pushes owed and not yet sent; one per player, board, period and day.                                                                              | `push_outbox`, `drain_push_outbox`                                        |
@@ -203,7 +203,7 @@ pnpm check          # All of the above in sequence (CI gate)
 
 **Modes** — `modes/` is a package, not a table. One file per mode in `modes/definitions/`, each written as the difference from one base set of rules; `modes/registry.ts` collects them and is the only thing that knows how many there are; `modes/rules.ts` resolves a mode × difficulty × submode into the `RunRules` everything else reads. Nothing outside `modes/` branches on a mode's name — it asks the rules, or `traitsOf`. Adding a mode is one file in `definitions/` plus one entry in the registry's tuple; adding a **challenge** is one entry in `modes/challenges/catalog.ts` — the **`challenge`** skill walks that entry's six decisions and owns the defaults.
 
-**State machines** — XState v5 + `@xstate/react`. Game logic lives in `machines/game.ts`, which is the engine for every `engine: 'targets'` mode and names none of them; scoring and the route DP in `machines/scoring.ts`, both parameterised by the run's dial. Arcade is the one mode on another engine (`machines/arcade.ts`, `hooks/use-arcade-run.ts`). The game screen holds the machine via `useMachine` in `hooks/use-run-control.ts`, the first of the hooks `app/(tabs)/index.tsx` calls; its layers take what those hooks return.
+**State machines** — XState v5 + `@xstate/react`. Game logic lives in `machines/game.ts`, which is the engine for every `engine: 'targets'` mode and names none of them; scoring and the route DP in `machines/scoring.ts`, both parameterised by the run's dial. Adventure is the one mode on another engine (`machines/adventure.ts`, `hooks/use-adventure-run.ts`). The game screen holds the machine via `useMachine` in `hooks/use-run-control.ts`, the first of the hooks `app/(tabs)/index.tsx` calls; its layers take what those hooks return.
 
 **Persistence** — `@react-native-async-storage/async-storage`. Thin hook wrappers in `hooks/use-persisted-*.ts` hydrate the machine on mount and write back on change.
 

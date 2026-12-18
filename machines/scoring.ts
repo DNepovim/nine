@@ -20,9 +20,9 @@ export function stepCost(digits: number, a: number, f: number): number {
 // and the table is what the DP naturally produces.
 //
 // A sum no arrangement reaches holds `Infinity`. Callers decide what that means:
-// `computePar` answers 0, and arcade passes the sum over.
+// `computePar` answers 0, and adventure passes the sum over.
 //
-// Exported because arcade asks the question the other way round. A crossroad is two to
+// Exported because adventure asks the question the other way round. A crossroad is two to
 // four targets chosen *by* what they cost, so what it needs is "which sums are three or
 // four steps from here" — one pass, rather than one pass per candidate it might have
 // picked.

@@ -8,7 +8,7 @@ import { cn } from '@/lib/cn'
 // and nobody has answered — and how many.
 //
 // Not `CornerBadge`, which is the flag that says what is behind a tab is *unfinished*
-// (ARCADE's SOON, multiplayer's BETA). That is a standing fact about a feature; this is a
+// (ADVENTURE's SOON, multiplayer's BETA). That is a standing fact about a feature; this is a
 // thing to go and do, and it goes away when it is done.
 //
 // **A count, where it used to be a bare 7px dot.** The dot was drawn on the reasoning that

@@ -30,7 +30,7 @@ export function RunTopBar({
   accent: string
   // What the run is. The mode's name, or the submode's — see `runLabel`.
   title: ReactNode
-  // Under it, dim: the rung a scored run is on, the place an arcade run is standing in.
+  // Under it, dim: the rung a scored run is on, the place an adventure run is standing in.
   // Null where the run has nothing to add.
   subtitle?: ReactNode
   // NINE's own colour, which is the only thing about this row that differs by rung.

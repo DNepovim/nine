@@ -1,6 +1,6 @@
 import { Text, View } from 'react-native'
 
-// The little flag pinned to a tab's top-right corner: ARCADE's SOON, multiplayer's
+// The little flag pinned to a tab's top-right corner: ADVENTURE's SOON, multiplayer's
 // BETA. One component so the two cannot drift, because they are the same statement —
 // what is behind this tab is not finished — and should look identical making it.
 //

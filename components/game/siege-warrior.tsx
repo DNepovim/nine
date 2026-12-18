@@ -64,7 +64,7 @@ export function SiegeWarrior({
   // The wall clock, sampled on every frame. The one clock a warrior can be measured
   // against: `spawnedAt` is a `Date.now()` and a pause moves it by a `Date.now()`
   // difference, so anything counting frames would have to be rebased onto this one — and a
-  // rebase taken once goes wrong the first time the phone sleeps. See arcade-game.tsx.
+  // rebase taken once goes wrong the first time the phone sleeps. See adventure-game.tsx.
   now: SharedValue<number>
   // How far down the field he steps out of the gate, and how far down it the hero is
   // standing. Both measured from the wall's own foot line.

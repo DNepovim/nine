@@ -49,10 +49,10 @@ export function useScreenDialogs({ control }: { control: ScreenControl }) {
   const [challengeCard, setChallengeCard] = useState<ChallengeModalCard>()
   // The invite SHARE on the intro would send, while its dialog is up.
   const [shareInvite, setShareInvite] = useState<string>()
-  // Whether an arcade run is up. Its own boolean rather than a state of the game machine:
-  // arcade is not that machine's run — no score, no lives, no board — and the screen it
+  // Whether an adventure run is up. Its own boolean rather than a state of the game machine:
+  // adventure is not that machine's run — no score, no lives, no board — and the screen it
   // puts up is mounted over the intro the way a multiplayer game is.
-  const [arcadeOpen, setArcadeOpen] = useState(false)
+  const [adventureOpen, setAdventureOpen] = useState(false)
   const [titleDialog, setTitleDialog] = useState<TitleDialog>('none')
   // The feedback dialog floats over whatever is showing rather than replacing it, so
   // it is its own boolean instead of a member of the overlay union above.
@@ -158,7 +158,7 @@ export function useScreenDialogs({ control }: { control: ScreenControl }) {
   return {
     adminPage,
     applyUpdate,
-    arcadeOpen,
+    adventureOpen,
     bookmarkRevealed,
     challengeCard,
     feedbackAnswered,
@@ -168,7 +168,7 @@ export function useScreenDialogs({ control }: { control: ScreenControl }) {
     menuOverlay,
     replayConsent,
     setAdminReturn,
-    setArcadeOpen,
+    setAdventureOpen,
     setBookmarkRevealed,
     setChallengeCard,
     setFeedbackOpen,

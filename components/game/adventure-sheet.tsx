@@ -1,25 +1,25 @@
 import Animated, { FadeIn } from 'react-native-reanimated'
 
+import { AdventureHero } from '@/components/game/adventure-hero'
+import { AdventureMouth } from '@/components/game/adventure-mouth'
+import { AdventureStrike } from '@/components/game/adventure-strike'
 import { AmbushField } from '@/components/game/ambush-field'
 import { AmbushMark } from '@/components/game/ambush-mark'
-import { ArcadeHero } from '@/components/game/arcade-hero'
-import { ArcadeMouth } from '@/components/game/arcade-mouth'
-import { ArcadeStrike } from '@/components/game/arcade-strike'
 import { LandMark } from '@/components/game/land-mark'
 import { SiegeField } from '@/components/game/siege-field'
 import { VillageArrival } from '@/components/game/village-arrival'
 import { WayBud } from '@/components/game/way-bud'
 import { WayStem } from '@/components/game/way-stem'
-import { DAWN_OUT_MS } from '@/constants/arcade'
-import { ARCADE_INK, MAP_INK, PIE_INK, SURFACE, WAY_INK } from '@/constants/colors'
-import type { useArcadeCamera } from '@/hooks/use-arcade-camera'
-import type { useArcadeLand } from '@/hooks/use-arcade-land'
-import type { ArcadeRun } from '@/hooks/use-arcade-run'
-import type { ArcadeCanvas } from '@/lib/arcade-canvas'
-import { pointsOf, type AmbushFrame } from '@/lib/arcade-layout'
+import { DAWN_OUT_MS } from '@/constants/adventure'
+import { ADVENTURE_INK, MAP_INK, PIE_INK, SURFACE, WAY_INK } from '@/constants/colors'
+import type { useAdventureCamera } from '@/hooks/use-adventure-camera'
+import type { useAdventureLand } from '@/hooks/use-adventure-land'
+import type { AdventureRun } from '@/hooks/use-adventure-run'
+import type { AdventureCanvas } from '@/lib/adventure-canvas'
+import { pointsOf, type AmbushFrame } from '@/lib/adventure-layout'
 import { gradientOf, lerpColor } from '@/modes'
 
-const [EMBER, AMBER] = gradientOf('arcade')
+const [EMBER, AMBER] = gradientOf('adventure')
 
 const HERO_CORE = lerpColor(AMBER, '#FFFFFF', 0.62)
 
@@ -28,9 +28,9 @@ const HERO_CORE = lerpColor(AMBER, '#FFFFFF', 0.62)
 const BUD_EDGE = `${AMBER}73`
 
 // ADVENTURE's map: the sheet, turned and panned by the camera, and everything on it — the
-// country, the ways, the villages, a fight, the hero. See `ArcadeGame` for the screen
-// round it, `useArcadeCamera` for how it moves and `canvasOf` for what is on it.
-export function ArcadeSheet({
+// country, the ways, the villages, a fight, the hero. See `AdventureGame` for the screen
+// round it, `useAdventureCamera` for how it moves and `canvasOf` for what is on it.
+export function AdventureSheet({
   run,
   drawn,
   camera,
@@ -42,10 +42,10 @@ export function ArcadeSheet({
   anchorY,
   ground,
 }: {
-  run: ArcadeRun
-  drawn: ArcadeCanvas
-  camera: ReturnType<typeof useArcadeCamera>
-  land: ReturnType<typeof useArcadeLand>
+  run: AdventureRun
+  drawn: AdventureCanvas
+  camera: ReturnType<typeof useAdventureCamera>
+  land: ReturnType<typeof useAdventureLand>
   pitch: number
   // The square each way's drawing is laid in.
   box: number
@@ -131,7 +131,7 @@ export function ArcadeSheet({
                 />
               ))}
               {stub !== null && nearMouth && (
-                <ArcadeMouth
+                <AdventureMouth
                   x={stub.toX}
                   y={stub.toY}
                   sheet={sheet}
@@ -175,14 +175,14 @@ export function ArcadeSheet({
               />
             ))}
             {skipped !== null && (
-              <ArcadeStrike
+              <AdventureStrike
                 // Keyed on the beat, so each strike is its own word rather than one view
                 // restarting — two in a row would otherwise share an animation.
                 key={run.seq}
                 x={skipped.fromX}
                 y={skipped.fromY}
                 sheet={sheet}
-                ink={ARCADE_INK}
+                ink={ADVENTURE_INK}
               />
             )}
             {/* The fight, over the ground it is fought on. Outside the group above,
@@ -201,7 +201,7 @@ export function ArcadeSheet({
                 ink={PIE_INK}
                 line={MAP_INK.line}
                 hatch={MAP_INK.hatch}
-                // The one red on this screen, which is arcade's own first stop. A
+                // The one red on this screen, which is adventure's own first stop. A
                 // siege does not get a second — see the design guide.
                 blood={EMBER}
                 face={SURFACE}
@@ -233,10 +233,10 @@ export function ArcadeSheet({
                 y={pointsOf(here.pos, pitch).y}
                 name={here.name}
                 sheet={sheet}
-                ink={ARCADE_INK}
+                ink={ADVENTURE_INK}
               />
             )}
-            <ArcadeHero
+            <AdventureHero
               originX={hero.x}
               originY={hero.y}
               spline={hero.spline}

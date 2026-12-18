@@ -4,33 +4,38 @@ import { useState } from 'react'
 import { View, type LayoutChangeEvent } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 
-import { ArcadeDawn } from '@/components/game/arcade-dawn'
-import { ArcadeOver } from '@/components/game/arcade-over'
-import { ArcadePaused } from '@/components/game/arcade-paused'
-import { ArcadeSheet } from '@/components/game/arcade-sheet'
-import { ArcadeVitals } from '@/components/game/arcade-vitals'
+import { AdventureDawn } from '@/components/game/adventure-dawn'
+import { AdventureOver } from '@/components/game/adventure-over'
+import { AdventurePaused } from '@/components/game/adventure-paused'
+import { AdventureSheet } from '@/components/game/adventure-sheet'
+import { AdventureVitals } from '@/components/game/adventure-vitals'
 import { CompassRose } from '@/components/game/compass-rose'
 import { Dial } from '@/components/game/dial'
 import { RunTopBar } from '@/components/game/run-top-bar'
 import { ScoreDigit } from '@/components/game/score-digit'
 import { ScreenLayer } from '@/components/screen'
-import { ANCHOR, STEM_BOX } from '@/constants/arcade'
-import { ARCADE_INK, MAP_INK, SURFACE } from '@/constants/colors'
-import { useArcadeCamera } from '@/hooks/use-arcade-camera'
-import { useArcadeLand } from '@/hooks/use-arcade-land'
-import { useArcadeRun, type ArcadePhase } from '@/hooks/use-arcade-run'
+import { ANCHOR, STEM_BOX } from '@/constants/adventure'
+import { ADVENTURE_INK, MAP_INK, SURFACE } from '@/constants/colors'
+import { useAdventureCamera } from '@/hooks/use-adventure-camera'
+import { useAdventureLand } from '@/hooks/use-adventure-land'
+import { useAdventureRun, type AdventurePhase } from '@/hooks/use-adventure-run'
 import { SUM_ROW_HEIGHT } from '@/hooks/use-dial-metrics'
 import { useScoreDirection } from '@/hooks/use-score-direction'
-import { canvasOf } from '@/lib/arcade-canvas'
-import { ambushFrame, pitchFor, siegeFrame, type SiegeFrame } from '@/lib/arcade-layout'
+import { canvasOf } from '@/lib/adventure-canvas'
+import {
+  ambushFrame,
+  pitchFor,
+  siegeFrame,
+  type SiegeFrame,
+} from '@/lib/adventure-layout'
 import { valueProgress } from '@/lib/value-progress'
-import { ARCADE_DIAL } from '@/machines/arcade'
+import { ADVENTURE_DIAL } from '@/machines/adventure'
 import type { DialControl } from '@/machines/tutorial-lesson'
 import { cellsOf, darkGradientOf, sumOf } from '@/modes'
 
-// The arcade screen: the way above, the dial below, and nothing between them but the sum.
+// The adventure screen: the way above, the dial below, and nothing between them but the sum.
 //
-// A screen of its own rather than a branch inside the game screen: an arcade run is not the
+// A screen of its own rather than a branch inside the game screen: an adventure run is not the
 // game machine's run — no score, no lives, no board — so there was nothing there for it to
 // join.
 //
@@ -48,7 +53,7 @@ import { cellsOf, darkGradientOf, sumOf } from '@/modes'
 // now, every arrival would have to shift the map and reset the camera by the same vector in
 // the same frame. In one fixed frame an arrival moves nothing that is already drawn.
 
-const ALL_OFF: readonly DialControl[] = cellsOf(ARCADE_DIAL).map(() => 'off')
+const ALL_OFF: readonly DialControl[] = cellsOf(ADVENTURE_DIAL).map(() => 'off')
 
 // The beats the camera is in close for, which is those four less `taken`: the walls coming
 // down is the camera letting go, and it opens out while the hero is still walking in — so
@@ -59,13 +64,18 @@ const ALL_OFF: readonly DialControl[] = cellsOf(ARCADE_DIAL).map(() => 'off')
 // home is a journey across the map rather than a fight on it.
 // The beats the hero is standing on a road rather than at a crossroad or a gate. What they
 // share is the framing: the stop partway along the way, and the camera that put it there.
-const AMBUSH_PHASES: readonly ArcadePhase[] = ['springing', 'ambush', 'cleared', 'driven']
+const AMBUSH_PHASES: readonly AdventurePhase[] = [
+  'springing',
+  'ambush',
+  'cleared',
+  'driven',
+]
 
 // And which framing this beat is looked at under. Both answer the same two questions — how
 // far along the way the hero holds, and what the camera does to put it there — so the screen
 // reads one shape and never asks which fight it is in.
 const frameFor = (
-  phase: ArcadePhase,
+  phase: AdventurePhase,
   width: number,
   height: number,
   reach: number,
@@ -74,7 +84,7 @@ const frameFor = (
     ? ambushFrame(width, height, reach)
     : siegeFrame(height, reach)
 
-export function ArcadeGame({
+export function AdventureGame({
   drag,
   onEnd,
 }: {
@@ -84,7 +94,7 @@ export function ArcadeGame({
   onEnd: () => void
 }) {
   const insets = useSafeAreaInsets()
-  const run = useArcadeRun()
+  const run = useAdventureRun()
   const [canvas, setCanvas] = useState({ width: 0, height: 0 })
 
   const pitch = pitchFor(canvas.height)
@@ -109,7 +119,7 @@ export function ArcadeGame({
   // whether or not the camera is framing one yet.
   const road = ambushFrame(canvas.width, canvas.height, wayIn?.reach ?? 1)
 
-  const camera = useArcadeCamera({ run, pitch, canvasHeight: canvas.height, frame })
+  const camera = useAdventureCamera({ run, pitch, canvasHeight: canvas.height, frame })
   const { camTurn, northUp, setNorthUp } = camera
 
   const onCanvasLayout = (event: LayoutChangeEvent) => {
@@ -121,8 +131,8 @@ export function ArcadeGame({
   const { dawn } = drawn
 
   // What the land is, where the hero is standing. A pure function of the world and the run's
-  // seed — see hooks/use-arcade-land.ts for why the answers are kept.
-  const land = useArcadeLand({
+  // seed — see hooks/use-adventure-land.ts for why the answers are kept.
+  const land = useAdventureLand({
     seed: run.seed,
     pitch,
     canvas,
@@ -130,7 +140,7 @@ export function ArcadeGame({
     sight: run.sight,
   })
 
-  const sum = sumOf(ARCADE_DIAL, run.grid)
+  const sum = sumOf(ADVENTURE_DIAL, run.grid)
   const direction = useScoreDirection(sum)
   // What every mark on the map fills itself with before it is inked: the theme's own ground,
   // so the knockout is invisible except where it covers something.
@@ -151,13 +161,13 @@ export function ArcadeGame({
             already finished without it. */}
         <View className="px-4 py-2">
           <RunTopBar
-            accent={ARCADE_INK}
+            accent={ADVENTURE_INK}
             title={<Trans>ADVENTURE</Trans>}
             subtitle={here?.name.toUpperCase() ?? ''}
-            wordmark={ARCADE_INK}
+            wordmark={ADVENTURE_INK}
             onPause={run.dialable ? run.pause : null}
           />
-          <ArcadeVitals
+          <AdventureVitals
             hearts={run.hearts}
             satiety={run.satiety}
             starving={run.starving}
@@ -170,7 +180,7 @@ export function ArcadeGame({
         <View className="flex-1 overflow-hidden" onLayout={onCanvasLayout}>
           {/* The sheet. Mounted when the card leaves, and fading up over exactly as long as
             the card takes to go, so the two are one handover rather than a swap. */}
-          <ArcadeSheet
+          <AdventureSheet
             run={run}
             drawn={drawn}
             camera={camera}
@@ -199,9 +209,9 @@ export function ArcadeGame({
           />
 
           {/* The words the run opens on, over the canvas and nothing else: the dial stays
-              where it is, dimmed, so the first thing a player sees of arcade is the place
+              where it is, dimmed, so the first thing a player sees of adventure is the place
               being set out rather than a board already dealt. */}
-          {dawn && <ArcadeDawn ink={ARCADE_INK} />}
+          {dawn && <AdventureDawn ink={ADVENTURE_INK} />}
         </View>
 
         {/* ── The sum ── */}
@@ -215,7 +225,7 @@ export function ArcadeGame({
                   key={all.length - 1 - i}
                   digit={digit}
                   direction={direction}
-                  progress={valueProgress(sum, ARCADE_DIAL.maxSum)}
+                  progress={valueProgress(sum, ADVENTURE_DIAL.maxSum)}
                 />
               ))}
           </View>
@@ -225,14 +235,14 @@ export function ArcadeGame({
         {/* Every key shut while the hero is moving: the answer has been given, and a key
           pressed mid-walk would be answering a crossroad nobody is standing on. */}
         <Dial
-          dial={ARCADE_DIAL}
+          dial={ADVENTURE_DIAL}
           values={run.grid.flat()}
           showSum={false}
           trainee={false}
           drag={drag}
           controls={run.dialable ? undefined : ALL_OFF}
-          peakFrom={darkGradientOf('arcade')[0]}
-          peakTo={darkGradientOf('arcade')[1]}
+          peakFrom={darkGradientOf('adventure')[0]}
+          peakTo={darkGradientOf('adventure')[1]}
           onDelta={run.press}
           onSet={run.set}
         />
@@ -241,7 +251,7 @@ export function ArcadeGame({
             behind holds where it got to — so continuing is the screen leaving rather than
             the board being dealt again. */}
         {run.paused && (
-          <ArcadePaused
+          <AdventurePaused
             depth={run.depth}
             strikes={run.strikes}
             taken={run.taken}
@@ -252,7 +262,7 @@ export function ArcadeGame({
         )}
 
         {run.phase === 'over' && (
-          <ArcadeOver
+          <AdventureOver
             // Which of the two ends this was. There is no flag for it and there does not
             // need to be: `falling` is written at exactly one place, under `from == null`,
             // so a hero that fell has no crossroad behind it by construction — and a hero

@@ -1,11 +1,11 @@
 import { useSyncExternalStore } from 'react'
 
-// What the arcade section of the dev sidebar is looking at, and what it can do to it.
+// What the adventure section of the dev sidebar is looking at, and what it can do to it.
 //
 // Kept in the module rather than in a component, for the reason dev/gallery-state.ts
 // already spells out: on desktop the app runs inside a phone frame and the dev column sits
 // on the desk outside it, so the two mount points share no parent. Here the gap is wider still
-// — the run lives in `useArcadeRun`, which is called inside the arcade screen, several
+// — the run lives in `useAdventureRun`, which is called inside the adventure screen, several
 // layers below the frame. A module-level store is what lets the section reach it without
 // threading a provider across the frame and down through the app.
 //
@@ -16,7 +16,7 @@ import { useSyncExternalStore } from 'react'
 // Nothing in a shipped app reaches this: the sidebar is behind `__DEV__` and the publish
 // below is too.
 
-export type ArcadeDevActions = {
+export type AdventureDevActions = {
   siegeNow: () => void
   ambushNow: () => void
   deepenBy: (steps: number) => void
@@ -26,7 +26,7 @@ export type ArcadeDevActions = {
   raze: () => void
 }
 
-export type ArcadeDevState = {
+export type AdventureDevState = {
   phase: string
   depth: number
   hearts: number
@@ -41,10 +41,10 @@ export type ArcadeDevState = {
   // Whether an ambush can be sprung on the way out of where the hero stands. Needs a fan to
   // put the men on rather than a way in, so it is true at the first crossroad too.
   canAmbush: boolean
-  actions: ArcadeDevActions
+  actions: AdventureDevActions
 }
 
-let state: ArcadeDevState | null = null
+let state: AdventureDevState | null = null
 
 const listeners = new Set<() => void>()
 
@@ -57,7 +57,7 @@ const subscribe = (fn: () => void) => {
 
 const snapshot = () => state
 
-export const useArcadeDev = () => useSyncExternalStore(subscribe, snapshot, snapshot)
+export const useAdventureDev = () => useSyncExternalStore(subscribe, snapshot, snapshot)
 
 // Called from the run on every beat, and with null when the screen goes away.
 //
@@ -66,7 +66,7 @@ export const useArcadeDev = () => useSyncExternalStore(subscribe, snapshot, snap
 // section at the pace of the fight for nothing. The actions are rebuilt by the hook on each
 // render, so they are deliberately left out of it — what the section needs to re-read them
 // is a change to one of the four figures, which is the only thing it draws.
-export const publishArcadeDev = (next: ArcadeDevState | null) => {
+export const publishAdventureDev = (next: AdventureDevState | null) => {
   const same =
     (state === null && next === null) ||
     (state !== null &&

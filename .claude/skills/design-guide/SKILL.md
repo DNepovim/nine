@@ -50,7 +50,7 @@ Any time you are about to change an existing visual value rather than add a new 
 - the shape or motion of a dialog, a screen or a row
 
 It does **not** apply to a value that is genuinely local and used once — a one-off
-illustration, a particle, an arcade mark. If you are unsure which it is, the sweep tells
+illustration, a particle, an adventure mark. If you are unsure which it is, the sweep tells
 you: a value used once comes back with one occurrence.
 
 ### The four steps
@@ -133,7 +133,7 @@ GAME_SCALE   #4C7EFF  #7273D2  #c36282  #E5534B  #FF8C00
 ```
 
 `SPECTRUM` is the four playable-mode stops — the arc on the splash and the app icon.
-`GAME_SCALE` carries the arcade amber too, for anything that wants the whole range at
+`GAME_SCALE` carries the adventure amber too, for anything that wants the whole range at
 once, such as the personal-best celebration.
 
 **Use it** when something represents the game as a whole rather than one mode: the
@@ -144,7 +144,7 @@ confetti. Stepping through it by index keeps every colour evenly represented.
 
 A `gradient` on each mode's own definition in `modes/definitions/`, read by
 `gradientOf(id)`. One two-stop pair per mode, and from accuracy on, **each mode's end
-is the next mode's start** — so accuracy, speed and arcade chain into one continuous
+is the next mode's start** — so accuracy, speed and adventure chain into one continuous
 spectrum. Preserve that when editing: it is why moving between those modes feels like
 sliding along a scale rather than jumping between themes.
 
@@ -177,12 +177,12 @@ palette.ts` records it beside each named hue: turquoise is the multiplayer famil
 degree over, and its bright stop is too pale to carry a word, so the edge and the name are
 two shades of it — the same bargain `GOLD_SCALE` and `GOLD_INK` strike.
 
-| Mode     | From      | To        |
-| -------- | --------- | --------- |
-| trainee  | `#4C7EFF` | `#1F3F9A` |
-| accuracy | `#7273D2` | `#c36282` |
-| speed    | `#c36282` | `#E5534B` |
-| arcade   | `#E5534B` | `#FF8C00` |
+| Mode      | From      | To        |
+| --------- | --------- | --------- |
+| trainee   | `#4C7EFF` | `#1F3F9A` |
+| accuracy  | `#7273D2` | `#c36282` |
+| speed     | `#c36282` | `#E5534B` |
+| adventure | `#E5534B` | `#FF8C00` |
 
 **Use it** for anything that says "you are in this mode": the mode label, the NINE
 title, the mode selector, a leaderboard accent. Difficulty is a _position along the
@@ -195,12 +195,12 @@ A `darkGradient` beside each mode's own `gradient`, read by `darkGradientOf(id)`
 same four pairs darkened enough to carry light text — and chaining the same way, with
 trainee the same exception.
 
-| Mode     | From      | To        |
-| -------- | --------- | --------- |
-| trainee  | `#1A3A9C` | `#081438` |
-| accuracy | `#27255a` | `#501b2e` |
-| speed    | `#501b2e` | `#620b0c` |
-| arcade   | `#620b0c` | `#7A3800` |
+| Mode      | From      | To        |
+| --------- | --------- | --------- |
+| trainee   | `#1A3A9C` | `#081438` |
+| accuracy  | `#27255a` | `#501b2e` |
+| speed     | `#501b2e` | `#620b0c` |
+| adventure | `#620b0c` | `#7A3800` |
 
 **Use it** for primary buttons (CONTINUE, PLAY) and for the dial's 9 key — anything
 that should read as pressable and sit _under_ text. Pair with `text-on-strong`.

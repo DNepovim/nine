@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
+import { ANCHOR } from '@/constants/adventure'
 import { AMBUSH_AT, GROUND_MIN } from '@/constants/ambush'
-import { ANCHOR } from '@/constants/arcade'
 import { HERO_AT, SIEGE_ZOOM, SKY, WALL_AT } from '@/constants/siege'
-import { horizonOf, type Sheet } from '@/lib/arcade-tilt'
-import { UP } from '@/machines/arcade'
+import { horizonOf, type Sheet } from '@/lib/adventure-tilt'
+import { UP } from '@/machines/adventure'
 
 import {
   ambushFrame,
@@ -15,7 +15,7 @@ import {
   splineFor,
   splinePath,
   splinePoint,
-} from './arcade-layout'
+} from './adventure-layout'
 
 const way = { to: '1.2', angle: UP + 0.3, reach: 1, value: 120, clockMs: 11000 }
 const pitch = 132

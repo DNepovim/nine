@@ -34,8 +34,8 @@ export function GameOverTitle({
   shadow = false,
   arriving,
 }: {
-  // Arcade too, which the game machine never runs but which has a gradient of its own
-  // and an end worth naming. See components/game/arcade-over.tsx. A challenge id as
+  // Adventure too, which the game machine never runs but which has a gradient of its own
+  // and an end worth naming. See components/game/adventure-over.tsx. A challenge id as
   // well, which is where the dialog's own colours come from.
   gameMode: ModeId
   // One string per row. `TitleWords` is the game-over pair and satisfies this; the

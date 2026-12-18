@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { ANCHOR } from '@/constants/arcade'
+import { ANCHOR } from '@/constants/adventure'
 
-import { horizonOf, tiltedAt, tiltedWindow, type Sheet } from './arcade-tilt'
+import { horizonOf, tiltedAt, tiltedWindow, type Sheet } from './adventure-tilt'
 
 const CANVAS = { width: 390, height: 700 }
 const ANCHOR_Y = CANVAS.height * ANCHOR

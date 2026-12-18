@@ -10,7 +10,7 @@ describe('sectionOrder', () => {
       'targets',
       'modes',
       'challenges',
-      'arcade',
+      'adventure',
       'champions',
       'achievements',
       'multiplayer',
@@ -21,14 +21,14 @@ describe('sectionOrder', () => {
   it('leaves out each gated chapter with the door that leads to it', () => {
     const shown = sectionOrder(false, false, false)
     expect(shown).not.toContain('multiplayer')
-    expect(shown).not.toContain('arcade')
+    expect(shown).not.toContain('adventure')
     expect(shown).not.toContain('challenges')
     expect(shown).toContain('tips')
   })
 
   it('answers each gate on its own', () => {
     expect(sectionOrder(true, false, false)).toContain('multiplayer')
-    expect(sectionOrder(false, true, false)).toContain('arcade')
+    expect(sectionOrder(false, true, false)).toContain('adventure')
     expect(sectionOrder(false, false, true)).toContain('challenges')
   })
 })

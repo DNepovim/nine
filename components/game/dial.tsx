@@ -241,7 +241,7 @@ export function Dial({
   return (
     // The margin is the dial's own, not the screen's: the keys sit at the bottom of every
     // screen that draws them, and the room under the last row is part of the dial being
-    // comfortable to swipe on rather than a decision the game, the room and the arcade
+    // comfortable to swipe on rather than a decision the game, the room and the adventure
     // each make for themselves.
     <View className="mb-6 items-center">
       {/* The keys' own box, so the two things the lesson draws outside them — the

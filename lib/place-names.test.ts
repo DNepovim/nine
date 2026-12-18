@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { seeded } from '@/machines/arcade'
+import { seeded } from '@/machines/adventure'
 
 import { settlementName } from './place-names'
 

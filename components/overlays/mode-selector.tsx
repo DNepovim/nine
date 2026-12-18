@@ -16,7 +16,7 @@ import { TrackedPressable } from '@/components/tracked-pressable'
 import { TYPE } from '@/constants/typography'
 import { cn } from '@/lib/cn'
 import {
-  ARCADE_TEASER,
+  ADVENTURE_TEASER,
   descriptionOf,
   gradientOf,
   labelOf,
@@ -24,7 +24,7 @@ import {
   type ModeId,
 } from '@/modes'
 
-const MODE_ITEMS: ModeId[] = [...MODE_ORDER, 'arcade']
+const MODE_ITEMS: ModeId[] = [...MODE_ORDER, 'adventure']
 
 export function ModeSelector({
   focused,
@@ -41,11 +41,11 @@ export function ModeSelector({
   // the dominant stop borrowed from singleplayer — to keep the tabs distinguishable
   // before either is tapped.
   accentIndex = 0,
-  // What a pill's corner says, by mode. Arcade is the one that has one today — SOON for
+  // What a pill's corner says, by mode. Adventure is the one that has one today — SOON for
   // a player, who cannot press it into anything, and DEV for whoever holds the flag that
   // makes it playable (see constants/features.ts) — and a challenge, which is only on the
   // app for a day, is the obvious next one.
-  badges = { arcade: ARCADE_TEASER.tag },
+  badges = { adventure: ADVENTURE_TEASER.tag },
 }: {
   focused: ModeId
   onSelect: (m: ModeId) => void

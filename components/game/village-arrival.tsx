@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated'
 
 import { mapLabel } from '@/constants/theme'
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
 
 // The name of the place the hero has just reached, under the flame.
 //

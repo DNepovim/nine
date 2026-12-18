@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react'
 import { useAccountEmail } from '@/hooks/use-account-email'
 import type { ScreenAsks } from '@/hooks/use-launch-asks'
 import { useMultiplayerScreens } from '@/hooks/use-multiplayer-screens'
-import { usePersistedArcadeFocus } from '@/hooks/use-persisted-arcade-focus'
+import { usePersistedAdventureFocus } from '@/hooks/use-persisted-adventure-focus'
 import type { ScreenAccount } from '@/hooks/use-player-account'
 import type { ScreenAnnouncements } from '@/hooks/use-run-announcements'
 import type { ScreenControl } from '@/hooks/use-run-control'
@@ -40,7 +40,7 @@ export function useIntroStanding({
   const { isMenu, savedRun } = control
   const {
     applyUpdate,
-    arcadeOpen,
+    adventureOpen,
     challengeCard,
     installPrompt,
     menuOverlay,
@@ -98,12 +98,12 @@ export function useIntroStanding({
 
   const [showMultiMenu, setShowMultiMenu] = useState(false)
   const [menuInitialTab, setMenuInitialTab] = useState<'alone' | 'friends'>('alone')
-  // Whether the start screen was left on the ARCADE pill, across launches as well as
+  // Whether the start screen was left on the ADVENTURE pill, across launches as well as
   // across screens. Only that one bit, rather than the focused pill itself: the three
   // modes are the machine's own `mode` and come back from there, and a second copy of them
   // here would be free to drift from it the moment anything else changed the mode.
-  const { onArcade: menuOnArcade, setOnArcade: setMenuOnArcade } =
-    usePersistedArcadeFocus()
+  const { onAdventure: menuOnAdventure, setOnAdventure: setMenuOnAdventure } =
+    usePersistedAdventureFocus()
 
   // The intro, but for whatever is stacked over it: the machine is idle, the player is not
   // in a room or on the map, and whether this launch owes the tutorial offer has been
@@ -113,7 +113,7 @@ export function useIntroStanding({
   const atIntro =
     isMenu &&
     !isMultiActive &&
-    !arcadeOpen &&
+    !adventureOpen &&
     welcome.decided &&
     // A run the app was closed on is still being asked about, or is on its way into the
     // machine. Either way the player is about to be looking at a pause screen, and the
@@ -225,7 +225,7 @@ export function useIntroStanding({
     isMultiActive,
     markSessionSeen,
     menuInitialTab,
-    menuOnArcade,
+    menuOnAdventure,
     menuScreenOpen,
     multiGame,
     multiRoom,
@@ -233,7 +233,7 @@ export function useIntroStanding({
     pendingMultiAction,
     pushCardClear,
     setMenuInitialTab,
-    setMenuOnArcade,
+    setMenuOnAdventure,
     setPendingMultiAction,
     setShowMultiMenu,
     showMultiGame,

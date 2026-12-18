@@ -94,14 +94,14 @@ Callers that need one pass it — `cn(GLYPH.sm, 'leading-[13px]')`.
 
 Each is a one-off on purpose, and carries a comment saying which:
 
-| Where                                                        | What                  | Why                                                       |
-| ------------------------------------------------------------ | --------------------- | --------------------------------------------------------- |
-| `game/announcement-bar.tsx`                                  | 9px, 0.3px tracking   | Sentence case, so the rival's nickname is the only shout. |
-| `overlays/multiplayer-waiting.tsx`                           | 48px, 8px tracking    | The room code, read aloud off a screen across the room.   |
-| `game/run-top-bar.tsx`                                       | 24px, 8px tracking    | The same code, in the bar.                                |
-| `game/way-bud.tsx`, `village-arrival.tsx`, `arcade-dawn.tsx` | serif, `mapLabel`     | Arcade's map is lettering on a sheet, not a readout.      |
-| `overlays/arcade-teaser.tsx`, `prose-sentence.tsx`           | 13px, serif           | A serif sets smaller than a mono at the same size.        |
-| `markdown-block.tsx`                                         | size by heading level | Depth is data; the size is computed from it.              |
+| Where                                                           | What                  | Why                                                       |
+| --------------------------------------------------------------- | --------------------- | --------------------------------------------------------- |
+| `game/announcement-bar.tsx`                                     | 9px, 0.3px tracking   | Sentence case, so the rival's nickname is the only shout. |
+| `overlays/multiplayer-waiting.tsx`                              | 48px, 8px tracking    | The room code, read aloud off a screen across the room.   |
+| `game/run-top-bar.tsx`                                          | 24px, 8px tracking    | The same code, in the bar.                                |
+| `game/way-bud.tsx`, `village-arrival.tsx`, `adventure-dawn.tsx` | serif, `mapLabel`     | Adventure's map is lettering on a sheet, not a readout.   |
+| `overlays/adventure-teaser.tsx`, `prose-sentence.tsx`           | 13px, serif           | A serif sets smaller than a mono at the same size.        |
+| `markdown-block.tsx`                                            | size by heading level | Depth is data; the size is computed from it.              |
 
 ## Still to do
 

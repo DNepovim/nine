@@ -4,12 +4,12 @@ import { View } from 'react-native'
 import { LinkButton } from '@/components/link-button'
 import { GameOverTitle } from '@/components/overlays/game-over-title'
 import { RunScreen } from '@/components/overlays/run-screen'
-import { ARCADE_INK } from '@/constants/colors'
+import { ADVENTURE_INK } from '@/constants/colors'
 import type { TitleWords } from '@/lib/game-over-title'
-import { arcadeStats } from '@/lib/run-stats'
+import { adventureStats } from '@/lib/run-stats'
 import { darkGradientOf } from '@/modes'
 
-// The end of an arcade run, on the same screen every run in the app ends on.
+// The end of an adventure run, on the same screen every run in the app ends on.
 //
 // Two words, and they say what happened rather than that it happened. Which two depends
 // on *how* it happened, because a run of this now ends two ways and they are not the same
@@ -21,7 +21,7 @@ import { darkGradientOf } from '@/modes'
 // delays are indexed by — a second row longer than four runs off the end of that ramp,
 // and that holds for the Czech as much as for the English.
 
-export function ArcadeOver({
+export function AdventureOver({
   overrun,
   depth,
   strikes,
@@ -31,7 +31,7 @@ export function ArcadeOver({
   onHome,
 }: {
   // Which of the two ends this was. True when the last heart went at the walls, false
-  // when the hero fell — see where it is handed in, in arcade-game.tsx.
+  // when the hero fell — see where it is handed in, in adventure-game.tsx.
   overrun: boolean
   // The deepest crossroad the run reached, which is what it was worth.
   depth: number
@@ -53,20 +53,20 @@ export function ArcadeOver({
         // Wrapped for its gap to the score: on the game machine's screen a badge row
         // supplies one, and there is none here.
         <View className="mb-4">
-          <GameOverTitle gameMode="arcade" words={title} />
+          <GameOverTitle gameMode="adventure" words={title} />
         </View>
       }
       score={{
         value: depth,
-        color: ARCADE_INK,
+        color: ADVENTURE_INK,
         caption: <Trans>CROSSROADS DEEP</Trans>,
       }}
-      stats={arcadeStats(strikes, taken, playedMs)}
-      gradient={darkGradientOf('arcade')}
+      stats={adventureStats(strikes, taken, playedMs)}
+      gradient={darkGradientOf('adventure')}
       cta={{ label: <Trans>PLAY AGAIN</Trans>, onPress: onAgain }}
       exits={
         <LinkButton
-          id="arcade_over.home"
+          id="adventure_over.home"
           onPress={onHome}
           icon="home-outline"
           label={<Trans>HOME</Trans>}

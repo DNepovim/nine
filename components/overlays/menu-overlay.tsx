@@ -61,7 +61,7 @@ export function MenuOverlay({
   initialFocus = gameMode,
   onFocusChange,
   onPlay,
-  onPlayArcade,
+  onPlayAdventure,
   onPlayModeChange,
   onSetMode,
   onSetDifficulty,
@@ -115,17 +115,17 @@ export function MenuOverlay({
   onOpenMedals: () => void
   initialPlayMode?: PlayMode
   // Which pill is focused when this screen arrives, and every change to it. The same shape
-  // and the same reason as `initialPlayMode` above: this screen unmounts for an arcade run,
-  // and ARCADE is the one pill whose choice is committed nowhere — the three modes come
-  // back off `gameMode`, so without this a player leaving an arcade run would find the
+  // and the same reason as `initialPlayMode` above: this screen unmounts for an adventure run,
+  // and ADVENTURE is the one pill whose choice is committed nowhere — the three modes come
+  // back off `gameMode`, so without this a player leaving an adventure run would find the
   // screen focused on whichever mode they played before it.
   initialFocus?: ModeId
   onFocusChange?: (focus: ModeId) => void
   onPlay: () => void
-  // PLAY GAME with ARCADE focused. Its own door rather than a mode passed through
-  // `onPlay`, because arcade is not a `Mode`: it has no board, no lives and no place in
+  // PLAY GAME with ADVENTURE focused. Its own door rather than a mode passed through
+  // `onPlay`, because adventure is not a `Mode`: it has no board, no lives and no place in
   // `MODES`, and the run it starts is not the game machine's.
-  onPlayArcade: () => void
+  onPlayAdventure: () => void
   // Fired on every ALONE / WITH FRIENDS toggle, not just at mount — this screen
   // unmounts under Options and How to Play (they render above it), which drops its
   // local `playMode` state. The caller mirrors this into whatever it feeds back as
@@ -171,14 +171,14 @@ export function MenuOverlay({
   // dead ends with no connection — disabled rather than left to fail after a tap.
   const online = useOnline()
   const showMultiplayer = useFlag('multiplayer')
-  const showArcade = useFlag('arcade')
-  // A stored ARCADE focus is only honoured by a reader who can actually *open* it. The
+  const showAdventure = useFlag('adventure')
+  // A stored ADVENTURE focus is only honoured by a reader who can actually *open* it. The
   // pill is everyone's now, so this is no longer about a tab that is not there — it is
   // about where a launch lands: opening every time on a pill whose PLAY GAME is dead
   // would make the teaser the screen rather than a thing on it. A player without the flag
-  // can still press ARCADE and read it; they just do not start there.
+  // can still press ADVENTURE and read it; they just do not start there.
   const [focused, setFocused] = useState<ModeId>(
-    initialFocus === 'arcade' && !showArcade ? gameMode : initialFocus,
+    initialFocus === 'adventure' && !showAdventure ? gameMode : initialFocus,
   )
   const [playMode, setPlayMode] = useState<PlayMode>(initialPlayMode)
   const {
@@ -200,15 +200,15 @@ export function MenuOverlay({
 
   // Highlight the remembered pill. `focused` is seeded at mount, before either half of
   // what the player was last on has landed — the machine's `mode` hydrates out of storage,
-  // and so does the bit that says they were on ARCADE — so re-sync whenever one of them
-  // arrives. ARCADE wins while it is the stored answer: the mode underneath it is the pill
-  // the player drops back onto when they leave arcade, not a change of focus, and reading
-  // it as one is what used to take them off ARCADE on every launch and on every END.
+  // and so does the bit that says they were on ADVENTURE — so re-sync whenever one of them
+  // arrives. ADVENTURE wins while it is the stored answer: the mode underneath it is the pill
+  // the player drops back onto when they leave adventure, not a change of focus, and reading
+  // it as one is what used to take them off ADVENTURE on every launch and on every END.
   //
   // The first line of it is what stops this fighting the player's own thumb. A press is
   // reported up (`onFocusChange`) and comes straight back down as `initialFocus`, so every
   // tap on a pill arrives here a second time looking exactly like a stored answer — and a
-  // player without the arcade flag who pressed ARCADE was put back on their last mode by
+  // player without the adventure flag who pressed ADVENTURE was put back on their last mode by
   // the branch below before they saw the teaser. One tap did nothing and the second one
   // worked, because by then there was no change left for this to react to.
   //
@@ -219,18 +219,18 @@ export function MenuOverlay({
   useEffect(() => {
     setFocused((current) => {
       if (initialFocus === current) return current
-      return initialFocus === 'arcade' && showArcade ? 'arcade' : gameMode
+      return initialFocus === 'adventure' && showAdventure ? 'adventure' : gameMode
     })
-  }, [gameMode, initialFocus, showArcade])
+  }, [gameMode, initialFocus, showAdventure])
 
   const handleFocus = (m: ModeId) => {
     setFocused(m)
     onFocusChange?.(m)
-    // ARCADE is the one pill whose choice is committed nowhere: it is a
+    // ADVENTURE is the one pill whose choice is committed nowhere: it is a
     // door rather than a mode of this machine's. Everything else — the
     // three, and whichever challenges are open — is a run this machine
     // deals, so it is the mode from here on.
-    if (m !== 'arcade') onSetMode(m)
+    if (m !== 'adventure') onSetMode(m)
   }
 
   const handlePlayModeSelect = (pm: PlayMode) => {
@@ -349,7 +349,7 @@ export function MenuOverlay({
                 focused={focused}
                 onFocus={handleFocus}
                 gradPhase={gradPhase}
-                showArcade={showArcade}
+                showAdventure={showAdventure}
                 gameMode={gameMode}
                 difficulty={difficulty}
                 onSetDifficulty={onSetDifficulty}
@@ -384,11 +384,11 @@ export function MenuOverlay({
           {playMode === 'alone' && (
             <IntroCta
               id="menu.play"
-              onPress={focused === 'arcade' ? onPlayArcade : onPlay}
-              // Arcade is pressable now for whoever can see it, and still dead for
+              onPress={focused === 'adventure' ? onPlayAdventure : onPlay}
+              // Adventure is pressable now for whoever can see it, and still dead for
               // everyone else — the badge on the pill above says SOON, and the button
               // under it has to agree.
-              disabled={focused === 'arcade' && !showArcade}
+              disabled={focused === 'adventure' && !showAdventure}
               colors={darkGradientOf(focused)}
               label={<Trans>PLAY GAME</Trans>}
             />

@@ -140,7 +140,7 @@ function PauseBar({
   )
 }
 
-// Arcade as well as the three modes, and a challenge: none of them is named here, only
+// Adventure as well as the three modes, and a challenge: none of them is named here, only
 // asked for its pair.
 export function PauseMark({ gameMode }: { gameMode: ModeId }) {
   const [from, to] = gradientOf(gameMode)

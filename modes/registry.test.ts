@@ -25,14 +25,14 @@ describe('the registry', () => {
   })
 
   it('keeps `Mode` to the modes the game machine runs', () => {
-    // Arcade is registered and is not one: it is on its own engine, so nothing that
+    // Adventure is registered and is not one: it is on its own engine, so nothing that
     // resolves rules may be handed it.
     for (const mode of MODE_ORDER) {
       expect(isMode(mode), mode).toBe(true)
       expect(modeById(mode)?.engine, mode).toBe('targets')
     }
-    expect(isMode('arcade')).toBe(false)
-    expect(rulesFor('arcade', 'hard')).toBeNull()
+    expect(isMode('adventure')).toBe(false)
+    expect(rulesFor('adventure', 'hard')).toBeNull()
   })
 
   it('holds SCORED_MODES and the `board` capability to the same answer', () => {
@@ -63,8 +63,8 @@ describe('the registry', () => {
   })
 
   it('reads a mode on another engine as having no rules and no traits', () => {
-    expect(traitsOf('arcade').engine).toBe('arcade')
-    expect(traitsOf('arcade').scored).toBe(false)
+    expect(traitsOf('adventure').engine).toBe('adventure')
+    expect(traitsOf('adventure').scored).toBe(false)
   })
 })
 
@@ -73,7 +73,7 @@ describe('which modes are open', () => {
 
   it('always lists the permanent ones', () => {
     const open = openModes(NOW).map((mode) => mode.id)
-    for (const mode of [...MODE_ORDER, 'arcade']) {
+    for (const mode of [...MODE_ORDER, 'adventure']) {
       expect(open, mode).toContain(mode)
     }
   })

@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest'
 // The chrome around a run belongs to the app, not to whichever engine is running it.
 //
 // Asserted rather than described, because this is the thing that had already decayed. The
-// game machine and arcade each had their own top bar, their own pause screen and their own
-// end-of-run screen — four files with the same body — and the copies had drifted: arcade's
-// score sat in a framed card while the other two glowed, and arcade never subscribed to
+// game machine and adventure each had their own top bar, their own pause screen and their own
+// end-of-run screen — four files with the same body — and the copies had drifted: adventure's
+// score sat in a framed card while the other two glowed, and adventure never subscribed to
 // the one hook that stops a run when the app goes away.
 //
 // So the rule is that a mode gets this by being a run, not by somebody remembering to wire
@@ -18,15 +18,15 @@ import { describe, expect, it } from 'vitest'
 const RUN_SCREENS = [
   'components/overlays/paused-overlay.tsx',
   'components/overlays/game-over-overlay.tsx',
-  'components/game/arcade-paused.tsx',
-  'components/game/arcade-over.tsx',
+  'components/game/adventure-paused.tsx',
+  'components/game/adventure-over.tsx',
 ]
 
 // Every screen a live run is played on. The game screen's top bar is drawn by its own band,
 // `RunBar`, inside `GameLayer`.
 const RUN_SCREENS_LIVE = [
   'components/game/run-bar.tsx',
-  'components/game/arcade-game.tsx',
+  'components/game/adventure-game.tsx',
 ]
 
 // Every file a live run is drawn from. The game screen is drawn by several now, and a second
@@ -40,13 +40,13 @@ const RUN_SCREEN_FILES = [
   'components/game/run-dial.tsx',
   'components/game/run-celebrations.tsx',
   'components/game/run-overlays.tsx',
-  'components/game/arcade-game.tsx',
-  'components/game/arcade-sheet.tsx',
+  'components/game/adventure-game.tsx',
+  'components/game/adventure-sheet.tsx',
 ]
 
 // Everything that owns a run's clock, and so has a run to stop. The game machine's run is
 // driven from `useRunControl`, which the game screen calls.
-const ENGINES = ['hooks/use-run-control.ts', 'hooks/use-arcade-run.ts']
+const ENGINES = ['hooks/use-run-control.ts', 'hooks/use-adventure-run.ts']
 
 const read = (path: string): string => readFileSync(path, 'utf8')
 

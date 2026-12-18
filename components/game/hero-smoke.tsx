@@ -1,14 +1,14 @@
 import Animated, { useAnimatedProps, type SharedValue } from 'react-native-reanimated'
 import { Defs, Path, RadialGradient, Stop } from 'react-native-svg'
 
-import { HERO_SIZE } from '@/constants/arcade'
+import { HERO_SIZE } from '@/constants/adventure'
 import { ribbonPath, type Trail } from '@/lib/smoke'
 
 const AnimatedPath = Animated.createAnimatedComponent(Path)
 
 // SVG ids are global in react-native-svg. There is one hero, so one fixed id is safe here —
 // unlike a way's gradient, which has to be keyed on its crossroad.
-const FADE = 'arcade-smoke'
+const FADE = 'adventure-smoke'
 
 // How strong the smoke is where it leaves the wick, and at half its reach. Faint: this is
 // ink on a map, and smoke that could be read as a drawn feature would be a second map.

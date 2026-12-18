@@ -12,13 +12,13 @@ import {
   SPOIL_HEART,
 } from '@/constants/ambush'
 import { HEARTS } from '@/constants/siege'
-import { byStage } from '@/lib/arcade-stage'
-import { parValues, rngFor } from '@/machines/arcade'
+import { byStage } from '@/lib/adventure-stage'
+import { parValues, rngFor } from '@/machines/adventure'
 import { type Grid } from '@/modes'
 
 // An ambush: the bandits standing on a way, and what a press does to them.
 //
-// Pure, like machines/arcade.ts and machines/siege.ts and for the same reason: no pixels,
+// Pure, like machines/adventure.ts and machines/siege.ts and for the same reason: no pixels,
 // no React and no clock. The hook owns the one timer and calls in here for every rule, so a
 // fight can be replayed from a seed and tested without a render.
 //
@@ -73,7 +73,7 @@ export type Ambush = {
   // and it is also what the randomness is keyed on, which is what makes a road the same
   // road every time it is walked.
   at: string
-  // The stage the band was laid out at — see lib/arcade-stage.ts. How many men are on the
+  // The stage the band was laid out at — see lib/adventure-stage.ts. How many men are on the
   // road, how soon the first of them arrives and how far behind the rest are, all come off
   // it, and it is kept here so that a road the hero is driven off is the road it was.
   stage: number

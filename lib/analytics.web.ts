@@ -202,13 +202,13 @@ const RUN_EDGE: Partial<Record<AnalyticsEvent, 'opens' | 'closes'>> = {
   run_started: 'opens',
   run_finished: 'closes',
   run_ended: 'closes',
-  arcade_run_started: 'opens',
-  arcade_run_finished: 'closes',
+  adventure_run_started: 'opens',
+  adventure_run_finished: 'closes',
 }
 
 const RUN_KEYS = ['in_run', 'run_mode', 'run_difficulty'] as const
 
-// `in_run` on its own for a mode that names no board: arcade runs on its own engine and
+// `in_run` on its own for a mode that names no board: adventure runs on its own engine and
 // carries neither a mode nor a difficulty — see analytics-events.ts — and saying so is
 // more honest than inventing one. The board goes on when the event that opened the run
 // has one to give.

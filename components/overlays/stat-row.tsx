@@ -8,7 +8,7 @@ import type { RunStat } from '@/lib/run-stats'
 // The row a run's figures are laid out in, wherever a run ends up being described.
 //
 // The layout rather than the figures: which numbers a run has is the engine's business —
-// a scored run has hits, strikes, time and the factor its mode is judged on, an arcade
+// a scored run has hits, strikes, time and the factor its mode is judged on, an adventure
 // run has strikes and time — and both are the same row of the same cells, so there is
 // one of it. It used to be two components with the same body, and they had already drifted
 // by a margin.

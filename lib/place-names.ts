@@ -1,6 +1,6 @@
 import type { Rng } from '@/lib/rng'
 
-// What the places on an arcade map are called.
+// What the places on an adventure map are called.
 //
 // Curated morphemes, never generated phonotactics. A proper onset-nucleus-coda grammar was
 // tried first and it produces Grarsh, Drirrkhollow and Crorghbridge — sounds rather than

@@ -12,13 +12,13 @@ export type RampTarget = 'clock' | 'spawn' | 'none'
 // How many hits close half the remaining gap to the floor, and how far down that
 // floor sits relative to the run's starting timeout.
 //
-// Shared by everything that ramps — Speed's clock, Accuracy's spawn gap, arcade's
+// Shared by everything that ramps — Speed's clock, Accuracy's spawn gap, adventure's
 // crossroad clock — so tuning one tunes them all, and they stay tightening at the same
 // felt rate.
 export const RAMP_HALF_LIFE_HITS = 12
 export const RAMP_FLOOR_RATIO = 0.55
 
-// The ramp itself, shared by everything that tightens — including arcade, which counts
+// The ramp itself, shared by everything that tightens — including adventure, which counts
 // crossroads where Speed counts hits and is exported to for exactly that. A second copy
 // of the decay would be a second thing to tune.
 //

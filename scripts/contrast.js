@@ -71,7 +71,7 @@ const INKS = {
   factor: '#9a96a8',
   'on-strong': '#d8d2f4',
   'gold-ink': '#6B4E00',
-  'arcade-ink': '#9A4F06',
+  'adventure-ink': '#9A4F06',
 }
 
 // Which pairs are meant to be read, so a pair nothing ever draws is not reported as a

@@ -262,9 +262,9 @@ describe('parseSavedRun', () => {
   })
 
   it('refuses a mode the game machine does not run', () => {
-    // Arcade is a registered mode and is not one of these runs: it keeps its own, and
+    // Adventure is a registered mode and is not one of these runs: it keeps its own, and
     // resolving it here would put the player on somebody else's rules.
-    expect(parseSavedRun({ ...stored(), mode: 'arcade' })).toBeNull()
+    expect(parseSavedRun({ ...stored(), mode: 'adventure' })).toBeNull()
   })
 
   it('refuses a difficulty no longer in the game', () => {

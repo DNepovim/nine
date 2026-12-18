@@ -10,15 +10,15 @@ import {
 
 describe('knownFeatures', () => {
   it('keeps the keys this build has guards for', () => {
-    expect(knownFeatures(['arcade', 'challengeLab'])).toStrictEqual(
-      new Set(['arcade', 'challengeLab']),
+    expect(knownFeatures(['adventure', 'challengeLab'])).toStrictEqual(
+      new Set(['adventure', 'challengeLab']),
     )
   })
 
   it('drops a key the server knows and this build does not', () => {
     // A device older than the server. Dropping is the safe direction: an unknown key
     // can open nothing here, because nothing here asks about it.
-    expect(knownFeatures(['arcade', 'siege'])).toStrictEqual(new Set(['arcade']))
+    expect(knownFeatures(['adventure', 'siege'])).toStrictEqual(new Set(['adventure']))
   })
 
   it('reads an empty answer as nothing rather than everything', () => {
@@ -126,20 +126,20 @@ describe('sameFeatures', () => {
   it('sees two spellings of the same set as the same', () => {
     expect(
       sameFeatures(
-        new Set(['challengeLab', 'arcade']),
-        new Set(['arcade', 'challengeLab']),
+        new Set(['challengeLab', 'adventure']),
+        new Set(['adventure', 'challengeLab']),
       ),
     ).toBe(true)
   })
 
   it('sees a different size as different', () => {
     expect(
-      sameFeatures(new Set(['challengeLab']), new Set(['challengeLab', 'arcade'])),
+      sameFeatures(new Set(['challengeLab']), new Set(['challengeLab', 'adventure'])),
     ).toBe(false)
   })
 
   it('sees the same size with a different member as different', () => {
-    expect(sameFeatures(new Set(['challengeLab']), new Set(['arcade']))).toBe(false)
+    expect(sameFeatures(new Set(['challengeLab']), new Set(['adventure']))).toBe(false)
   })
 
   it('sees two empty sets as the same, which is the common case', () => {

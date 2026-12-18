@@ -10,15 +10,21 @@ import {
   withTiming,
 } from 'react-native-reanimated'
 
+import {
+  FALL_MS,
+  RETREAT_MS,
+  ROCKET_MS,
+  ROCKET_SPLIT,
+  WALK_MS,
+} from '@/constants/adventure'
 import { CLEARED_MS } from '@/constants/ambush'
-import { FALL_MS, RETREAT_MS, ROCKET_MS, ROCKET_SPLIT, WALK_MS } from '@/constants/arcade'
 import { CLOSE_MS, OPEN_MS, SIEGE_ZOOM, TAKEN_MS } from '@/constants/siege'
-import type { ArcadePhase, ArcadeRun } from '@/hooks/use-arcade-run'
+import type { AdventurePhase, AdventureRun } from '@/hooks/use-adventure-run'
 import { usePersistedRose } from '@/hooks/use-persisted-rose'
-import { horizonOf, type Sheet } from '@/lib/arcade-tilt'
-import { UP, type Crossroad } from '@/machines/arcade'
+import { horizonOf, type Sheet } from '@/lib/adventure-tilt'
+import { UP, type Crossroad } from '@/machines/adventure'
 
-const CAMERA_IN: readonly ArcadePhase[] = [
+const CAMERA_IN: readonly AdventurePhase[] = [
   'closing',
   'siege',
   'overrun',
@@ -60,7 +66,7 @@ const DRIFT_MS = {
   driven: RETREAT_MS,
   overrun: 0,
   over: 0,
-} as const satisfies Record<ArcadePhase, number>
+} as const satisfies Record<AdventurePhase, number>
 
 // Where along the way the hero runs, per beat, and how. A walk eases out of one crossroad
 // and into the next; a retreat and a fall only ease in, so both read as being pulled rather
@@ -111,7 +117,7 @@ const TRAVEL = {
   overrun: null,
   over: null,
 } as const satisfies Record<
-  ArcadePhase,
+  AdventurePhase,
   {
     from: number | null
     to: number
@@ -132,14 +138,14 @@ const fightAt = (to: Crossroad | undefined): boolean =>
 // The camera over ADVENTURE's map: the clocks every mark on it reads, the pan that follows
 // the hero, the zoom into a fight, the turn the sheet lies at and its tilt — and how far
 // along its way the hero has got. Everything the sheet is drawn through, in one place, so
-// `ArcadeGame` only says what is on it.
-export function useArcadeCamera({
+// `AdventureGame` only says what is on it.
+export function useAdventureCamera({
   run,
   pitch,
   canvasHeight,
   frame,
 }: {
-  run: ArcadeRun
+  run: AdventureRun
   // How many points one unit of the map is, for this canvas.
   pitch: number
   canvasHeight: number
@@ -188,7 +194,7 @@ export function useArcadeCamera({
   // the player would rather the land turned under them.
   const camTurn = useSharedValue(0)
   // How much of the tilt is on: the sheet lying away from the reader at one, flat on at
-  // nought. One everywhere but a siege, which is a view of its own — see lib/arcade-tilt.ts.
+  // nought. One everywhere but a siege, which is a view of its own — see lib/adventure-tilt.ts.
   const camTilt = useSharedValue(1)
   // Which way up the player reads this map, as they last left it: ahead at the top until they
   // say otherwise. Persisted rather than held here, because the screen goes with the run.

@@ -6,7 +6,7 @@ import {
   type FeatureKind,
   type RegionConfig,
   type RegionKey,
-} from '@/machines/arcade-regions'
+} from '@/machines/adventure-regions'
 
 // The land, as a function of where you are.
 //
@@ -15,7 +15,7 @@ import {
 // free: there are no patches to stitch, no tiles to keep and nothing to prune. Two cells
 // never have to agree about anything, because neither can see the other.
 //
-// Everything in here is in pitches, like machines/arcade.ts and lib/atlas-field.ts.
+// Everything in here is in pitches, like machines/adventure.ts and lib/atlas-field.ts.
 
 // What a feature can be.
 type PeakForm = 'round' | 'crag' | 'flat'

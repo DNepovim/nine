@@ -1,4 +1,4 @@
-import { BUD_SIZE } from '@/constants/arcade'
+import { BUD_SIZE } from '@/constants/adventure'
 import { wobble } from '@/lib/map-marks'
 
 // The hand that draws a settlement at a way's end: an open village, or a walled one.

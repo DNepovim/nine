@@ -8,7 +8,7 @@ The repo has paid for this lesson three times, and each file says so in its own 
 
 - **`ModalCard`** — four screens had grown their own dialog, and the install one rose into
   place while news and feedback simply appeared.
-- **`RunScreen`** — four files with the same body, and arcade's came to show its score in
+- **`RunScreen`** — four files with the same body, and adventure's came to show its score in
   a card while the other two glowed.
 - **`CardSection`** — three dialogs each answered the same heading problem differently.
 

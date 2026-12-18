@@ -1,13 +1,13 @@
 import { accuracyFactor } from '@/machines/scoring'
 
-// Satiety: how fed the hero is on an arcade run, and what walking costs it.
+// Satiety: how fed the hero is on an adventure run, and what walking costs it.
 //
-// Pure, like machines/arcade.ts and machines/siege.ts and for the same reason: no pixels,
+// Pure, like machines/adventure.ts and machines/siege.ts and for the same reason: no pixels,
 // no React and no clock. The hook owns the timer that starves the hero; everything about
 // what a leg costs and what is left afterwards is here, where a test can ask it.
 //
 // No constants/satiety.ts beside this. The reason constants/siege.ts and
-// constants/arcade.ts exist is that the screen and the machine have to agree about
+// constants/adventure.ts exist is that the screen and the machine have to agree about
 // timings — the camera closing and the hero stopping short of the gate are one movement.
 // Nothing on screen needs a number from here: the bar is handed a fraction and a boolean.
 // So the numbers stay with the rules that use them.
@@ -50,7 +50,7 @@ export const STARVE_MS = 5000
 //
 // On `accuracyFactor`, which is the curve a hit is scored by everywhere else in the app:
 // one at par, decaying with every press over it. So "accurate" means the same thing in
-// arcade as it does in a run of Accuracy, and a player who has learned one has learned
+// adventure as it does in a run of Accuracy, and a player who has learned one has learned
 // the other.
 //
 // `par` of nought is what `computePar` answers for a sum no arrangement of the dial

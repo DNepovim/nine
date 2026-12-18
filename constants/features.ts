@@ -17,11 +17,11 @@ export const FLAGS = [
   // Playing with friends: the ALONE / WITH FRIENDS tabs on the intro, and the chapter of
   // How to Play that explains them.
   'multiplayer',
-  // Arcade: the pill on the intro, the screen behind it, and the chapter of How to Play
+  // Adventure: the pill on the intro, the screen behind it, and the chapter of How to Play
   // that explains it. Without the feature the pill is still there, still wearing SOON,
   // still unpressable — the teaser was already a promise to players, and taking it away
   // to build behind it would be answering a promise with an absence.
-  'arcade',
+  'adventure',
   // The challenge lab: every challenge ever written, playable on demand outside its own
   // window, with no board kept for it. What a tester testing a new challenge holds.
   //

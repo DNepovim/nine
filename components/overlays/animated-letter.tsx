@@ -29,7 +29,7 @@ import {
 import { mixHex } from '@/lib/mix-hex'
 import { type ModeId } from '@/modes'
 
-// A letter's colour source: a singleplayer mode, the arcade teaser, or the
+// A letter's colour source: a singleplayer mode, the adventure teaser, or the
 // multiplayer identity — the intro title switches between the last two depending on
 // which of ALONE / WITH FRIENDS is open.
 // A mode id, or the multiplayer tab — which is not a mode but is one of the things the
@@ -43,16 +43,16 @@ type TitleMode = ModeId | 'multiplayer'
 const MID_COLORS: Record<string, string> = {
   'trainee->accuracy': '#00D4FF', // cyan
   'trainee->speed': '#AAFF00', // lime
-  'trainee->arcade': '#FFE000', // vivid yellow — warm, far from blue
+  'trainee->adventure': '#FFE000', // vivid yellow — warm, far from blue
   'accuracy->trainee': '#FF00CC', // hot-pink
   'accuracy->speed': '#FF7700', // orange
-  'accuracy->arcade': '#00BFFF', // sky blue — cool contrast to red-amber
+  'accuracy->adventure': '#00BFFF', // sky blue — cool contrast to red-amber
   'speed->trainee': '#00FFCC', // mint
   'speed->accuracy': '#DD00FF', // violet
-  'speed->arcade': '#8800FF', // electric violet — max contrast to warm
-  'arcade->trainee': '#00FF7F', // spring green — cool from warm end
-  'arcade->accuracy': '#FF3399', // hot pink — saturated bridge to purple
-  'arcade->speed': '#00FFCC', // turquoise — cool contrast to red-orange
+  'speed->adventure': '#8800FF', // electric violet — max contrast to warm
+  'adventure->trainee': '#00FF7F', // spring green — cool from warm end
+  'adventure->accuracy': '#FF3399', // hot pink — saturated bridge to purple
+  'adventure->speed': '#00FFCC', // turquoise — cool contrast to red-orange
 }
 
 function getMidColor(from: TitleMode, to: TitleMode): string {

@@ -4,7 +4,7 @@ import { msg } from '@lingui/core/macro'
 import { CHALLENGES } from './challenges/catalog'
 import { isOpenMode } from './challenges/define'
 import { ACCURACY } from './definitions/accuracy'
-import { ARCADE } from './definitions/arcade'
+import { ADVENTURE } from './definitions/adventure'
 import { SPEED } from './definitions/speed'
 import { TRAINEE } from './definitions/trainee'
 import { TUTORIAL } from './definitions/tutorial'
@@ -44,7 +44,7 @@ export type Mode = (typeof TARGET_MODES)[number]['id']
 
 export const MODE_ORDER: Mode[] = TARGET_MODES.map((mode) => mode.id)
 
-// Any mode at all, by name — including arcade, which is on another engine, and a
+// Any mode at all, by name — including adventure, which is on another engine, and a
 // challenge, whose id nobody wrote down at build time. Anything that merely *carries* a
 // mode (a stored run, a stat row, an analytics event) takes this; anything that has to
 // have an answer for each of them takes `Mode`.
@@ -64,7 +64,7 @@ export const SCORED_MODES = ['accuracy', 'speed'] as const satisfies readonly Mo
 export type ScoredMode = (typeof SCORED_MODES)[number]
 
 // Every permanent mode, whichever engine runs it.
-const PERMANENT = [...TARGET_MODES, ARCADE] as const
+const PERMANENT = [...TARGET_MODES, ADVENTURE] as const
 
 // A mode that is always on the app — what `ModeId` lists by name before widening to any
 // string, so an editor offers the four that are always there.

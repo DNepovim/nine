@@ -47,7 +47,7 @@ export function BanditMark({
   // The wall clock, sampled every frame. The one clock a bandit can be measured against:
   // `spawnedAt` is a `Date.now()` and a pause moves it by a `Date.now()` difference, so
   // anything counting frames would have to be rebased onto this one — and a rebase taken
-  // once goes wrong the first time the phone sleeps. See arcade-game.tsx.
+  // once goes wrong the first time the phone sleeps. See adventure-game.tsx.
   now: SharedValue<number>
   // How far the furthest man of this band stands, in map points. Each one stands at his own
   // share of it — see `from` on a bandit, which is his arrival read backwards.

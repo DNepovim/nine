@@ -1,7 +1,7 @@
 import { StatusBar } from 'expo-status-bar'
 import { lazy, Suspense } from 'react'
 
-import { ArcadeGame } from '@/components/game/arcade-game'
+import { AdventureGame } from '@/components/game/adventure-game'
 import { GameLayer } from '@/components/game/game-layer'
 import { MultiplayerScreens } from '@/components/game/multiplayer-screens'
 import { RunCelebrations } from '@/components/game/run-celebrations'
@@ -77,7 +77,7 @@ export default function GameScreen() {
   const { board, champions } = boards
   const { accountEmail } = intro
   const { drag, opening } = control
-  const { arcadeOpen, setArcadeOpen } = dialogs
+  const { adventureOpen, setAdventureOpen } = dialogs
 
   return (
     // Outermost, because what a player may be shown decides whether a door is drawn at
@@ -177,16 +177,16 @@ export default function GameScreen() {
 
             <MultiplayerScreens control={control} account={account} intro={intro} />
 
-            {/* ── An arcade run. Over the intro rather than inside the game screen: the
+            {/* ── An adventure run. Over the intro rather than inside the game screen: the
                 dial is the same dial, but what it is answering is a crossroad on a map,
                 and none of the run above — the score, the lives, the board, the saved run
                 — has anything to say about one. END takes it down, and taking it down
                 ends the run. ── */}
-            {arcadeOpen && (
-              <ArcadeGame
+            {adventureOpen && (
+              <AdventureGame
                 drag={drag}
                 onEnd={() => {
-                  setArcadeOpen(false)
+                  setAdventureOpen(false)
                 }}
               />
             )}

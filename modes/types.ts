@@ -17,10 +17,10 @@ import type { StreakTrigger } from './streak'
 // which modes exist. Adding the twentieth costs one file.
 
 // Which engine runs a mode. `targets` is the game machine — a dial, targets arriving on
-// a clock, a score. `arcade` is the way: one choice at a time, a depth instead of a
-// score, and its own loop (hooks/use-arcade-run.ts). A mode names its engine so the
+// a clock, a score. `adventure` is the way: one choice at a time, a depth instead of a
+// score, and its own loop (hooks/use-adventure-run.ts). A mode names its engine so the
 // intro can list every mode together while each still starts the run it means.
-export type ModeEngine = 'targets' | 'arcade'
+export type ModeEngine = 'targets' | 'adventure'
 
 // When a mode exists. Null for everything permanent; a window for a **challenge**, which
 // is a mode on the app for a day. See modes/challenges.
@@ -426,7 +426,7 @@ type ModeIdentity = {
 }
 
 export type ModeDefinition = ModeIdentity &
-  ({ engine: 'targets'; rules: TargetRules } | { engine: 'arcade' })
+  ({ engine: 'targets'; rules: TargetRules } | { engine: 'adventure' })
 
 // Keeps each definition's `id` a literal rather than widening it to `string`, which is
 // what gives `Mode` its union — see modes/registry.ts.

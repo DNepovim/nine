@@ -6,7 +6,7 @@ import { cn } from '@/lib/cn'
 //
 // Shared by every kind of thing in there: a screen, which stays lit for as long as it is
 // the one on show, a moment — an announcement, a toast, a hit — which fires and is done,
-// and an arcade action, which reaches into the run behind the frame. Same dress for all
+// and an adventure action, which reaches into the run behind the frame. Same dress for all
 // three; what differs is only whether anything stays selected afterwards.
 export function GalleryButton({
   label,
@@ -21,7 +21,7 @@ export function GalleryButton({
   // `TWO` or `short · three` is two of.
   hint?: string
   selected?: boolean
-  // Nothing in the picker's own list can be pressed to no effect, so this is the arcade
+  // Nothing in the picker's own list can be pressed to no effect, so this is the adventure
   // section's alone: a siege cannot be opened from a standing start, and razing needs one
   // to be under way. Dimmed rather than hidden: which of the two is off is the thing worth
   // reading off the section.

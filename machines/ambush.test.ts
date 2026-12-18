@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 
 import { BANDITS_FULL, BANDITS_ONE, SPOIL_FOOD, SPOIL_HEART } from '@/constants/ambush'
 import { HEARTS } from '@/constants/siege'
-import { FIRST_STAGE, STAGE_FULL } from '@/lib/arcade-stage'
-import { ARCADE_DIAL } from '@/machines/arcade'
+import { FIRST_STAGE, STAGE_FULL } from '@/lib/adventure-stage'
+import { ADVENTURE_DIAL } from '@/machines/adventure'
 import { computePar } from '@/machines/scoring'
 import type { Grid } from '@/modes'
 
@@ -61,7 +61,7 @@ describe('newAmbush', () => {
 
   it('deals numbers the dial can actually reach from the grid handed in', () => {
     for (const bandit of road('3.1', 6, 41).bandits) {
-      expect(computePar(ARCADE_DIAL, busy, bandit.value)).toBeGreaterThan(0)
+      expect(computePar(ADVENTURE_DIAL, busy, bandit.value)).toBeGreaterThan(0)
     }
   })
 

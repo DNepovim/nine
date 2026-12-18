@@ -5,17 +5,17 @@ import { HowToPlayBullet } from '@/components/overlays/how-to-play-bullet'
 import { HowToPlayCard } from '@/components/overlays/how-to-play-card'
 import { HowToPlaySectionHeader } from '@/components/overlays/how-to-play-section-header'
 import { GAME_SCALE } from '@/constants/colors'
-import { FIRST_STAGE } from '@/lib/arcade-stage'
+import { FIRST_STAGE } from '@/lib/adventure-stage'
 import type { SectionKey } from '@/lib/how-to-play-sections'
-import { ambushChance } from '@/machines/arcade'
+import { ambushChance } from '@/machines/adventure'
 
 // Whether a run can meet bandits today. The first stage holds no road, and it is the only
 // stage there is, so the guide says nothing of them until a stage that holds one arrives —
 // the copy is kept rather than cut, and comes back the day the chance does.
 const BANDITS = ambushChance(FIRST_STAGE) > 0
 
-// The guide's ARCADE section — see `HowToPlayOverlay`, which lays the sections out in order.
-export function HowToPlayArcade({
+// The guide's ADVENTURE section — see `HowToPlayOverlay`, which lays the sections out in order.
+export function HowToPlayAdventure({
   onMeasure,
 }: {
   // Where this section's header sits in the guide's scroll, for the contents list to jump to.
@@ -24,7 +24,7 @@ export function HowToPlayArcade({
   const { t } = useLingui()
   return (
     <>
-      <HowToPlaySectionHeader section="arcade" onMeasure={onMeasure} />
+      <HowToPlaySectionHeader section="adventure" onMeasure={onMeasure} />
       <HowToPlayBody>
         {t`Pick ADVENTURE on the start screen. The dial is the same dial — but the targets are not scattered any more. Two to four of them hang at the ends of ways out of the crossroad you are standing on, and the one you dial is the one you walk.`}
       </HowToPlayBody>

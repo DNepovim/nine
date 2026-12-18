@@ -1,4 +1,4 @@
-// The regions an arcade run crosses, and which one a depth is in.
+// The regions an adventure run crosses, and which one a depth is in.
 //
 // Depth chooses the region, so a run crosses a world rather than wandering one. The change
 // is meant to be felt rather than announced: you notice the trees closing in, and then you

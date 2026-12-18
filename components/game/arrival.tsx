@@ -67,7 +67,7 @@ export function ArrivalStage({
 }
 
 // One piece of the entrance. `from` is the side it comes in from: the top of the screen
-// drops into place, the dial rises into it. Outside a stage — the arcade, the room — it is
+// drops into place, the dial rises into it. Outside a stage — the adventure, the room — it is
 // a plain view.
 export function Arrival({
   order,

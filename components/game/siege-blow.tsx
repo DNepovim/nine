@@ -20,7 +20,7 @@ import type { Blow } from '@/machines/siege'
 //
 // Everything is drawn in the map's own hand and the map's own inks — dust is the wall's own
 // stone in the air, so it is the sheet's grey rather than a colour of its own. Blood is the
-// one exception and is arcade's own red, the mode's first gradient stop: the screen has one
+// one exception and is adventure's own red, the mode's first gradient stop: the screen has one
 // red already and a siege does not get a second.
 
 // Where the shot comes from, and how high the stone is thrown. A catapult lobs, so the

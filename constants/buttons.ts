@@ -167,9 +167,9 @@ export type ButtonId =
   | 'multiplayer_results.ready'
   | 'multiplayer_results.leave'
 
-  // ── Arcade ──
-  | 'arcade_paused.end_run'
-  | 'arcade_over.home'
+  // ── Adventure ──
+  | 'adventure_paused.end_run'
+  | 'adventure_over.home'
 
   // ── Feedback ──
   | 'feedback.send'

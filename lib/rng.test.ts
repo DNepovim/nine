@@ -3,13 +3,13 @@ import { describe, expect, it } from 'vitest'
 import { idSeed, pickFrom, seeded } from '@/lib/rng'
 
 // The numbers below are not chosen, they are recorded — what the generator produced on the
-// day it moved out of machines/arcade.ts. That is the whole point of this file: every
-// arcade map ever grown is a function of these two, so a tidier implementation that returns
+// day it moved out of machines/adventure.ts. That is the whole point of this file: every
+// adventure map ever grown is a function of these two, so a tidier implementation that returns
 // different numbers is not a tidier implementation, it is a different game. If one of these
 // fails, the fix is to put the old arithmetic back.
 
 describe('seeded', () => {
-  it('gives the sequence the arcade maps were grown from', () => {
+  it('gives the sequence the adventure maps were grown from', () => {
     const rng = seeded(42)
     expect([rng(), rng(), rng()]).toEqual([
       0.2523451747838408, 0.08812504541128874, 0.5772811982315034,

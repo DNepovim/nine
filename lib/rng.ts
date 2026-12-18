@@ -1,12 +1,12 @@
 // Deterministic randomness, for the two things in the app that need the same answer twice.
 //
-// An arcade run is a seed and nothing else: the same seed walks the same map, which is
+// An adventure run is a seed and nothing else: the same seed walks the same map, which is
 // what makes a bug report reproducible and a test possible. A **recap** needs it for a
 // different reason — the paragraph is seeded on the week it describes, so a player who
 // dismisses the dialog and opens it again is told the week in the same words. Both want
 // one generator, and this is it.
 //
-// Lived in machines/arcade.ts until the recap arrived. Moved rather than copied: a second
+// Lived in machines/adventure.ts until the recap arrived. Moved rather than copied: a second
 // generator would have been a second answer to "what does seed 42 give", and the maps
 // already grown under this one have to keep growing the same way.
 
@@ -23,7 +23,7 @@ export function seeded(seed: number): Rng {
 
 // A string as a number — FNV-1a over its characters.
 //
-// Three things need one. The arcade map needs a crossroad's randomness to depend on
+// Three things need one. The adventure map needs a crossroad's randomness to depend on
 // *which* crossroad it is rather than on how many were grown before it, so that growing
 // one twice gives the same answer and React may call an updater as often as it likes. The
 // drawing needs a village to be the same village on every render, hand and all, or a fan

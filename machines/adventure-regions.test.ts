@@ -6,7 +6,7 @@ import {
   regionAt,
   regionAtPosition,
   REGIONS,
-} from './arcade-regions'
+} from './adventure-regions'
 
 describe('regionAt', () => {
   it('opens on farmland and holds each region for its span', () => {

@@ -40,7 +40,7 @@ export function useCurrentScreen({
     menuOverlay: dialogs.menuOverlay,
     titleDialog: dialogs.titleDialog,
     feedbackOpen: dialogs.feedbackOpen,
-    arcadeOpen: dialogs.arcadeOpen,
+    adventureOpen: dialogs.adventureOpen,
     multi: {
       waiting: intro.showMultiWaiting,
       game: intro.showMultiGame,

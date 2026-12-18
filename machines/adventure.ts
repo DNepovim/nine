@@ -1,22 +1,22 @@
 import { AMBUSH_CHANCE_FULL, AMBUSH_CHANCE_ONE } from '@/constants/ambush'
-import { byStage, FIRST_STAGE } from '@/lib/arcade-stage'
+import { byStage, FIRST_STAGE } from '@/lib/adventure-stage'
 import { settlementName } from '@/lib/place-names'
 import { idSeed, seeded, type Rng } from '@/lib/rng'
 import { parTable, speedFactor } from '@/machines/scoring'
 import { decayed, FAST_HIT_THRESHOLD, NINE_DIAL, sumOf, type Grid } from '@/modes'
 
-// The dial an arcade run is played on. The same nine keys as everywhere else: the mode
+// The dial an adventure run is played on. The same nine keys as everywhere else: the mode
 // changes where a run goes, not what is pressed to get there. Named rather than reached
 // for directly so the one place it would have to change is one place.
-export const ARCADE_DIAL = NINE_DIAL
+export const ADVENTURE_DIAL = NINE_DIAL
 
-// Arcade's rules, with no pixels and no React in them: the map, what a crossroad offers,
+// Adventure's rules, with no pixels and no React in them: the map, what a crossroad offers,
 // and how long the hero has to answer it.
 //
 // Not an XState machine and not a `Mode`. A run of this keeps no board, no lives and no
 // streak, so it has nothing to say to machines/game.ts — and a fourth entry in `MODES`
 // would have reached `Board`, the leaderboards, the saved run, the career and the
-// achievements, none of which arcade is ready to be part of. The beats a run moves through
+// achievements, none of which adventure is ready to be part of. The beats a run moves through
 // are small enough to live in the hook that owns the clock; what needed testing is here.
 
 // Straight up. Every angle in here is in radians, measured the way a screen measures them
@@ -79,7 +79,7 @@ const VILLAGE_SHORTEST = 0.62
 
 // The clock at the first crossroad, before depth tightens it.
 //
-// One pace, and no difficulty on top of it. Arcade already tightens as a run climbs, which
+// One pace, and no difficulty on top of it. Adventure already tightens as a run climbs, which
 // is a difficulty that moves rather than one picked up front — and a three-way choice on
 // the intro was asking the player to set a dial before they had any idea what the mode
 // was. A run of this is the run of this.
@@ -89,7 +89,7 @@ const VILLAGE_SHORTEST = 0.62
 // what Speed's Hard clock gives for one target, spent on a decision instead.
 const BASE_CLOCK = 11000
 
-export type ArcadeWay = {
+export type AdventureWay = {
   // The crossroad this way leads to, which is also its id.
   to: string
   angle: number
@@ -143,22 +143,22 @@ export type Crossroad = {
   heading: number
   // Where this crossroad sits, in pitches from the start. Unitless on purpose: a pitch is
   // a fraction of the canvas, which this module cannot see and which differs between
-  // phones. lib/arcade-layout.ts is what turns these into points.
+  // phones. lib/adventure-layout.ts is what turns these into points.
   pos: { x: number; y: number }
   // Empty until the crossroad is opened, and kept from then on — a crossroad reached a
   // second time offers the same ways with the same numbers.
-  ways: readonly ArcadeWay[]
+  ways: readonly AdventureWay[]
 }
 
-export type ArcadeMap = Readonly<Record<string, Crossroad>>
+export type AdventureMap = Readonly<Record<string, Crossroad>>
 
 // A run's own source of randomness, so a map can be replayed — a seed is all a bug report
 // needs — and so a test gets the same crossroad twice.
 //
 // The generator itself now lives in lib/rng.ts, because the recap is seeded the same way
 // and a second one would be a second answer to the same question. Re-exported rather than
-// left for every caller to find: a crossroad's randomness is arcade's business, and the
-// screens and the layout that ask for it should keep asking arcade.
+// left for every caller to find: a crossroad's randomness is adventure's business, and the
+// screens and the layout that ask for it should keep asking adventure.
 export { idSeed, seeded, type Rng }
 
 // The randomness one crossroad of one run is grown from. Pure in both its arguments, so a
@@ -171,7 +171,7 @@ export const rngFor = (seed: number, id: string): Rng => seeded((seed ^ idSeed(i
 // A one-crossroad map: where the hero stands when a run begins, with the fan out of it not
 // yet grown. `openCrossroad` is what fills it, once the grid it should be measured against
 // is known.
-export function newMap(seed: number): ArcadeMap {
+export function newMap(seed: number): AdventureMap {
   return {
     [START]: {
       id: START,
@@ -212,11 +212,11 @@ export function parValues(
   rng: Rng,
   band: ParBand,
 ): readonly number[] {
-  const table = parTable(ARCADE_DIAL, grid)
+  const table = parTable(ADVENTURE_DIAL, grid)
   const barred = new Set(band.exclude ?? [])
   for (let stretch = 0; stretch <= PAR_STRETCH; stretch++) {
     const candidates: number[] = []
-    for (let value = 1; value <= ARCADE_DIAL.maxSum; value++) {
+    for (let value = 1; value <= ADVENTURE_DIAL.maxSum; value++) {
       if (barred.has(value)) continue
       const par = table[value]
       if (par === undefined || !Number.isFinite(par)) continue
@@ -259,14 +259,14 @@ export function wayValues(
 // fan or the crossroad behind it already uses. Ways that do not clash are left alone, so a
 // crossroad changes only where it had to.
 export function clearWays(
-  map: ArcadeMap,
+  map: AdventureMap,
   id: string,
   grid: Grid,
   seed: number,
-): ArcadeMap {
+): AdventureMap {
   const at = map[id]
   if (at === undefined) return map
-  const sum = sumOf(ARCADE_DIAL, grid)
+  const sum = sumOf(ADVENTURE_DIAL, grid)
   if (!at.ways.some((way) => way.value === sum)) return map
 
   const behind =
@@ -304,7 +304,7 @@ export const ambushChance = (stage: number): number =>
 // whole: every way has a crossroad at its end, with an empty fan of its own until the hero
 // gets there and this is called again.
 export function openCrossroad(
-  map: ArcadeMap,
+  map: AdventureMap,
   id: string,
   grid: Grid,
   // The run's seed rather than a prepared generator: a crossroad needs two streams of
@@ -315,7 +315,7 @@ export function openCrossroad(
   // test passes another: the first stage holds no road at all, so the guards below could
   // only be asked of a chance that is not the one a run plays at today.
   chance = ambushChance(FIRST_STAGE),
-): ArcadeMap {
+): AdventureMap {
   const rng = rngFor(seed, id)
   const at = map[id]
   if (at === undefined) return map
@@ -365,7 +365,7 @@ export function openCrossroad(
   const full = crossroadClock(at.depth)
   const longest = Math.floor(clockRng() * values.length)
 
-  const ways: ArcadeWay[] = values.map((value, i) => {
+  const ways: AdventureWay[] = values.map((value, i) => {
     const fanned = at.heading + (i / Math.max(1, values.length - 1) - 0.5) * 2 * SPREAD
     const crooked = fanned + (rng() - 0.5) * JITTER
     return {
@@ -406,18 +406,22 @@ export function openCrossroad(
 
 // The way that was taken to reach `id`, or null at the start — the way the clock cools
 // along, and the way a retreat travels back down.
-export function wayInto(map: ArcadeMap, id: string): ArcadeWay | null {
+export function wayInto(map: AdventureMap, id: string): AdventureWay | null {
   const at = map[id]
   if (at?.from == null) return null
   return map[at.from]?.ways.find((way) => way.to === id) ?? null
 }
 
-export type TrailStep = { from: Crossroad; way: ArcadeWay }
+export type TrailStep = { from: Crossroad; way: AdventureWay }
 
 // The last `depth` ways the hero walked, most recent first. What is drawn behind it: enough
 // to say where the run came from, not so much that the canvas fills with history nobody can
 // reach any more.
-export function trail(map: ArcadeMap, id: string, depth: number): readonly TrailStep[] {
+export function trail(
+  map: AdventureMap,
+  id: string,
+  depth: number,
+): readonly TrailStep[] {
   const steps: TrailStep[] = []
   let at = map[id]
   while (at !== undefined && at.from !== null && steps.length < depth) {
@@ -448,9 +452,9 @@ export function isStrike(leftMs: number, clockMs: number): boolean {
 // Momentum, in other words — and the only answer that needs no explaining on screen. A
 // random pick would read as the game choosing for you; the straightest reads as carrying
 // straight on, which is what the player just did.
-export function straightestWay(at: Crossroad | undefined): ArcadeWay | null {
+export function straightestWay(at: Crossroad | undefined): AdventureWay | null {
   if (at === undefined) return null
-  let best: ArcadeWay | null = null
+  let best: AdventureWay | null = null
   let bend = Infinity
   for (const way of at.ways) {
     // Both angles are absolute, and either may have wrapped past π, so the difference is
@@ -469,7 +473,7 @@ export function straightestWay(at: Crossroad | undefined): ArcadeWay | null {
 // How long the hero has at a crossroad before it is pulled back down the way it came.
 //
 // Depth is the only thing that moves it, on the curve everything in the app that tightens
-// already uses — so arcade gets the same decelerating squeeze Speed's clock does, counting
+// already uses — so adventure gets the same decelerating squeeze Speed's clock does, counting
 // crossroads where Speed counts hits. Deep enough and the clock is at 55% of where it
 // started, which is the difficulty a run sets for itself.
 export function crossroadClock(depth: number): number {
@@ -478,7 +482,7 @@ export function crossroadClock(depth: number): number {
 
 // Walk the hero forward `steps` crossroads, growing each fan on the way.
 //
-// Only the dev tools call this — see the ARCADE section of components/overlays/dev-overlay.tsx.
+// Only the dev tools call this — see the ADVENTURE section of components/overlays/dev-overlay.tsx.
 // Reaching a six-tower siege means climbing a couple of dozen crossroads, and climbing them
 // by hand to look at one thing is how a check stops being made.
 //
@@ -491,12 +495,12 @@ export function crossroadClock(depth: number): number {
 // back the map untouched when the grid cannot fill one, and a crossroad with no ways has
 // nowhere to go.
 export function deepen(
-  map: ArcadeMap,
+  map: AdventureMap,
   at: string,
   grid: Grid,
   seed: number,
   steps: number,
-): { map: ArcadeMap; at: string } {
+): { map: AdventureMap; at: string } {
   let walked = map
   let here = at
   for (let step = 0; step < steps; step++) {

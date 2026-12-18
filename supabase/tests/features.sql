@@ -28,13 +28,13 @@ begin
     'challenges should be hidden';
   assert (select count(*) from role_features where feature_key = 'challenges') = 3,
     'challenges should be seeded into every stack';
-  -- `arcade` was floored at developer.
-  assert exists (select 1 from role_features where role_key = 'developer' and feature_key = 'arcade'),
-    'developer should hold arcade';
-  assert exists (select 1 from role_features where role_key = 'admin' and feature_key = 'arcade'),
-    'admin should hold arcade';
-  assert not exists (select 1 from role_features where role_key = 'tester' and feature_key = 'arcade'),
-    'tester should not hold arcade';
+  -- `adventure` was floored at developer.
+  assert exists (select 1 from role_features where role_key = 'developer' and feature_key = 'adventure'),
+    'developer should hold adventure';
+  assert exists (select 1 from role_features where role_key = 'admin' and feature_key = 'adventure'),
+    'admin should hold adventure';
+  assert not exists (select 1 from role_features where role_key = 'tester' and feature_key = 'adventure'),
+    'tester should not hold adventure';
   -- `admin` was floored at admin, and only admin.
   assert (select count(*) from role_features where feature_key = 'admin') = 1,
     'only one stack should hold admin';
@@ -112,8 +112,8 @@ begin
     'tester should reach challengeLab and czech and no more (multiplayer and challenges are hidden)';
 
   -- ── An override adds ────────────────────────────────────────────────────────
-  insert into user_features (user_id, feature_key, granted) values (v_test, 'arcade', true);
-  assert has_feature(v_test, 'arcade'), 'a true override should add a feature';
+  insert into user_features (user_id, feature_key, granted) values (v_test, 'adventure', true);
+  assert has_feature(v_test, 'adventure'), 'a true override should add a feature';
 
   -- ── An override subtracts ───────────────────────────────────────────────────
   insert into user_features (user_id, feature_key, granted) values (v_test, 'challengeLab', false);
@@ -131,24 +131,24 @@ begin
     'deleting an override should fall back to the role';
 
   -- ── Public reaches past the stack ───────────────────────────────────────────
-  -- `arcade` is in no stack this profile can reach — v_plain holds no role at all — so
+  -- `adventure` is in no stack this profile can reach — v_plain holds no role at all — so
   -- it is the key that proves public is doing the work rather than something else.
-  update features set visibility = 'public' where key = 'arcade';
-  assert has_feature(v_plain, 'arcade'),
+  update features set visibility = 'public' where key = 'adventure';
+  assert has_feature(v_plain, 'adventure'),
     'a public feature should reach a profile with no role';
 
   -- ── And an override still beats it ──────────────────────────────────────────
   -- The one case worth a test of its own: a feature taken away from one person by hand
   -- stays taken away when it goes out to everybody. "Regardless of roles" is what public
   -- promises, and an override is not a role.
-  insert into user_features (user_id, feature_key, granted) values (v_plain, 'arcade', false);
-  assert not has_feature(v_plain, 'arcade'),
+  insert into user_features (user_id, feature_key, granted) values (v_plain, 'adventure', false);
+  assert not has_feature(v_plain, 'adventure'),
     'a revoked override should take away a public feature';
-  delete from user_features where user_id = v_plain and feature_key = 'arcade';
+  delete from user_features where user_id = v_plain and feature_key = 'adventure';
 
   -- ── Hidden still beats public ───────────────────────────────────────────────
-  update features set visibility = 'hidden' where key = 'arcade';
-  assert not has_feature(v_plain, 'arcade'),
+  update features set visibility = 'hidden' where key = 'adventure';
+  assert not has_feature(v_plain, 'adventure'),
     'hiding a feature should take it back from everybody';
 
   -- ── Review Focus 2: no caller at all ────────────────────────────────────────
@@ -159,10 +159,10 @@ begin
   -- That answer is the public features and nothing else: a player who has not signed in
   -- yet is still everybody, and nothing private can come through, because the override
   -- subselect and the stack `exists` both answer false for a null id.
-  update features set visibility = 'public' where key = 'arcade';
-  assert (select array_agg(k) from effective_features(null) k) = array['arcade'],
+  update features set visibility = 'public' where key = 'adventure';
+  assert (select array_agg(k) from effective_features(null) k) = array['adventure'],
     'a null user should reach the public features and only those';
-  update features set visibility = 'private' where key = 'arcade';
+  update features set visibility = 'private' where key = 'adventure';
   assert not exists (select 1 from effective_features(null)),
     'with nothing public, a null user should reach nothing, not raise';
 
@@ -188,7 +188,7 @@ begin
   -- with the two rungs below it. `multiplayer` and `challenges` are hidden and so are in
   -- nobody's answer however many stacks name them.
   assert (select array_agg(k order by k) from features_as_role('admin') k)
-         = array['admin', 'arcade', 'challengeLab', 'czech', 'rolePreview'],
+         = array['admin', 'adventure', 'challengeLab', 'czech', 'rolePreview'],
     'the admin role should open five features';
 
   -- A tester opens two, which is what the resolve says for a profile holding the role.
@@ -214,11 +214,11 @@ begin
   update features set visibility = 'hidden' where key = 'challenges';
 
   -- ── An override is not a role ───────────────────────────────────────────────
-  -- A preview wears a stack and nobody's exceptions. The row below would take `arcade`
+  -- A preview wears a stack and nobody's exceptions. The row below would take `adventure`
   -- away from this person; it says nothing about what the role opens, and the preview
   -- must not read it.
-  insert into user_features (user_id, feature_key, granted) values (v_plain, 'arcade', false);
-  assert exists (select 1 from features_as_role('admin') k where k = 'arcade'),
+  insert into user_features (user_id, feature_key, granted) values (v_plain, 'adventure', false);
+  assert exists (select 1 from features_as_role('admin') k where k = 'adventure'),
     'a person''s override must not change what a role opens';
   delete from user_features where user_id = v_plain;
 
@@ -244,11 +244,11 @@ begin
   assert (select role from profiles where id = v_other) = 'tester',
     'an admin should be able to set a role';
 
-  perform set_user_feature(v_other, 'arcade', true);
-  assert has_feature(v_other, 'arcade'), 'an admin should be able to grant a feature';
+  perform set_user_feature(v_other, 'adventure', true);
+  assert has_feature(v_other, 'adventure'), 'an admin should be able to grant a feature';
 
   perform reset_user_features(v_other);
-  assert not has_feature(v_other, 'arcade'), 'reset should drop every override';
+  assert not has_feature(v_other, 'adventure'), 'reset should drop every override';
 
   -- ── Review Focus 4: the override route out of admin ─────────────────────────
   -- A guard watching only set_user_role would let both of these through.
@@ -261,7 +261,7 @@ begin
 
   -- Resetting is fine while admin comes from the role: the overrides go, the role
   -- still answers.
-  perform set_user_feature(v_admin, 'arcade', true);
+  perform set_user_feature(v_admin, 'adventure', true);
   perform reset_user_features(v_admin);
   assert has_feature(v_admin, 'admin'), 'reset should not have touched a role-given admin';
 
@@ -300,7 +300,7 @@ begin
   perform create_role('streamer', 'STREAMER');
   perform rename_role('streamer', 'STREAMERS');
   assert (select label from roles where key = 'streamer') = 'STREAMERS', 'rename failed';
-  perform set_role_feature('streamer', 'arcade', true);
+  perform set_role_feature('streamer', 'adventure', true);
   perform delete_role('streamer');
   assert not exists (select 1 from roles where key = 'streamer'), 'delete failed';
   assert not exists (select 1 from role_features where role_key = 'streamer'),
@@ -320,38 +320,38 @@ begin
   -- 20261218000000_public_refuses_grants.sql. Public beats every stack and override, so
   -- a row written while it is public would only come back the day it went private again.
   -- Deleting stays allowed: it leaves nothing behind.
-  update features set visibility = 'public' where key = 'arcade';
+  update features set visibility = 'public' where key = 'adventure';
   begin
-    perform set_user_feature(v_other, 'arcade', true);
+    perform set_user_feature(v_other, 'adventure', true);
     assert false, 'a grant on a public feature should have been refused';
   exception when others then
     assert sqlerrm like '%is public%', 'wrong error: ' || sqlerrm;
   end;
   begin
-    perform set_user_feature(v_other, 'arcade', false);
+    perform set_user_feature(v_other, 'adventure', false);
     assert false, 'a revoke on a public feature should have been refused';
   exception when others then
     assert sqlerrm like '%is public%', 'wrong error: ' || sqlerrm;
   end;
   begin
-    perform set_role_feature('tester', 'arcade', true);
+    perform set_role_feature('tester', 'adventure', true);
     assert false, 'a tick on a public feature should have been refused';
   exception when others then
     assert sqlerrm like '%is public%', 'wrong error: ' || sqlerrm;
   end;
   -- Taking away is still a write the functions accept, public or not.
-  perform set_user_feature(v_other, 'arcade', null);
-  perform set_role_feature('tester', 'arcade', false);
-  assert not exists (select 1 from user_features where feature_key = 'arcade'),
+  perform set_user_feature(v_other, 'adventure', null);
+  perform set_role_feature('tester', 'adventure', false);
+  assert not exists (select 1 from user_features where feature_key = 'adventure'),
     'no override should name a public feature';
   assert not exists (select 1 from role_features
-                      where role_key = 'tester' and feature_key = 'arcade'),
+                      where role_key = 'tester' and feature_key = 'adventure'),
     'no tick should name a public feature';
-  update features set visibility = 'private' where key = 'arcade';
+  update features set visibility = 'private' where key = 'adventure';
 
   -- ── Review Focus 3: overrides without a role still appear ───────────────────
   perform set_user_role(v_other, null);
-  perform set_user_feature(v_other, 'arcade', true);
+  perform set_user_feature(v_other, 'adventure', true);
   assert exists (select 1 from admin_people() p where p.id = v_other),
     'a person with overrides but no role must still be listed';
   assert (select p.has_overrides from admin_people() p where p.id = v_other),

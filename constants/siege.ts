@@ -1,14 +1,14 @@
 // A siege's own timings, counts and sizes, in one table for the same reason
-// constants/arcade.ts is one: the camera closing, the hero stopping short of the gate and
+// constants/adventure.ts is one: the camera closing, the hero stopping short of the gate and
 // the first warrior leaving it are one movement, and a beat tuned in one place and not the
 // others would read as three things happening at once.
 
 // Hearts a run carries. The same three every scored mode gives, and the same three hearts
-// the player already knows — a siege is the only thing in arcade that spends them.
+// the player already knows — a siege is the only thing in adventure that spends them.
 export const HEARTS = 3
 
 // The walls: how many towers a siege has and how many hits each takes, at the first stage
-// and at the stage the ramp tops out on. See lib/arcade-stage.ts — every pair in this file
+// and at the stage the ramp tops out on. See lib/adventure-stage.ts — every pair in this file
 // is read off a **stage** rather than off how deep the run has got, which is what lets the
 // first wall a player ever meets be two towers of two hits while a late one is six of four.
 //
@@ -82,7 +82,7 @@ export const SIEGE_ZOOM = 2
 // `WALL_AT` is how far down the canvas the wall's foot line stands and `HERO_AT` is how far
 // down the hero does. The ground between them is whatever the two leave over, and the
 // stand-off is worked backwards from it rather than named — see `siegeFrame` in
-// lib/arcade-layout.ts. Shares of the canvas rather than points, so the same fight fills a
+// lib/adventure-layout.ts. Shares of the canvas rather than points, so the same fight fills a
 // tall phone and a short one the same way.
 //
 // The wall is lifted as near the top of the canvas as the towers' own sky allows, and the
@@ -93,7 +93,7 @@ export const SIEGE_ZOOM = 2
 //
 // How far apart they can be pulled is not a free choice. The hero stands *on the way in*,
 // so the ground it leaves in front of the gate can never be longer than the way it walked
-// up — see `HELD` in lib/arcade-layout.ts, which is the margin that keeps it from being
+// up — see `HELD` in lib/adventure-layout.ts, which is the margin that keeps it from being
 // asked to stand behind the crossroad it came from. These two figures and that one are
 // within a hair of each other on purpose: the field is as deep as the map can pay for.
 export const WALL_AT = 0.2

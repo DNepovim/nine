@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
-import { featureIn, type LandFeature } from '@/machines/arcade-land'
-import type { RegionKey } from '@/machines/arcade-regions'
+import { featureIn, type LandFeature } from '@/machines/adventure-land'
+import type { RegionKey } from '@/machines/adventure-regions'
 
 import { drawFeature } from './map-marks'
 

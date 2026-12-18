@@ -34,7 +34,7 @@ function useArrival(overRun: boolean) {
   //
   // `overRun` is the answer being overridden: a screen that arrives over a *live run* has
   // nothing to replace and should fade in, which is what the game's pause screen does by
-  // simply not finding another screen present. Arcade's run is itself drawn in a
+  // simply not finding another screen present. Adventure's run is itself drawn in a
   // `ScreenLayer`, so its pause screen finds one and would take the replacement path —
   // arriving without a fade over a board that is not going anywhere.
   const [replacing] = useState(() => !overRun && screenPresent())

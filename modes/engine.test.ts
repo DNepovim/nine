@@ -44,7 +44,7 @@ const code = (path: string): string =>
 describe('the engine names no mode', () => {
   it('compares nothing against a mode name', () => {
     for (const path of ENGINE) {
-      for (const mode of [...MODE_ORDER, 'arcade']) {
+      for (const mode of [...MODE_ORDER, 'adventure']) {
         expect(code(path), `${path} compares against '${mode}'`).not.toMatch(
           new RegExp(`[=!]==\\s*'${mode}'`),
         )

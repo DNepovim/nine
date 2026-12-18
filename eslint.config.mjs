@@ -99,7 +99,7 @@ export default defineConfig(
   // waiting on the snap pass that decides which role each belongs to — see the
   // `design-guide` skill. Erroring today would only mean 215 disable comments. Once that
   // pass lands this becomes `error`, and the handful of genuine exceptions — the
-  // announcement bar's 0.3px, the room code's 8px, arcade's map labels — carry a disable
+  // announcement bar's 0.3px, the room code's 8px, adventure's map labels — carry a disable
   // comment saying which one they are and why.
   {
     files: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}'],

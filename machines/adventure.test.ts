@@ -20,7 +20,7 @@ import {
   wayInto,
   wayValues,
   type Crossroad,
-} from './arcade'
+} from './adventure'
 
 const zeros: Grid = [0, 0, 0, 0, 0, 0, 0, 0, 0]
 

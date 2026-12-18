@@ -11,20 +11,20 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated'
 
-import { DAWN_MS, DAWN_OUT_MS } from '@/constants/arcade'
+import { DAWN_MS, DAWN_OUT_MS } from '@/constants/adventure'
 import { mapLabel } from '@/constants/theme'
 
-// The words an arcade run opens on, over the part of the screen the map will fill.
+// The words an adventure run opens on, over the part of the screen the map will fill.
 //
 // The dial is already there underneath — dimmed, because there is nothing to answer yet —
 // so the run does not arrive as a dealt board with a clock on it. It arrives as a sentence,
 // and the map draws itself in as the sentence leaves. That handover is the whole point of
-// the card: a player's first frame of arcade is a place being set out rather than a
+// the card: a player's first frame of adventure is a place being set out rather than a
 // countdown already running.
 //
 // It covers the canvas rather than the viewport, and it is opaque: nothing is drawn behind
 // it, so there is nothing to see through to. The beat it is up for is `dawn` — see
-// hooks/use-arcade-run.ts, where the fan is held back until this has had its say.
+// hooks/use-adventure-run.ts, where the fan is held back until this has had its say.
 
 // The words, then the rule under them, then the question. Staggered so the card builds
 // rather than arriving in one piece, and slow enough to be read at a glance rather than
@@ -50,7 +50,7 @@ const DRIFT_MS = Math.max(0, DAWN_MS - SETTLED_MS)
 // The card is set in the map's own lettering rather than in the app's mono.
 //
 // Everywhere else a player looks they are reading a readout, and mono is that voice. This
-// card is the one screen in arcade that is neither a readout nor a map — it is the title
+// card is the one screen in adventure that is neither a readout nor a map — it is the title
 // page of the sheet about to be drawn. Setting it in the same serif the villages and the
 // hills are labelled in makes it read as the first mark on that sheet, so the map does not
 // arrive as a change of medium.
@@ -59,7 +59,7 @@ const DRIFT_MS = Math.max(0, DAWN_MS - SETTLED_MS)
 // iOS, Noto Serif on Android and Georgia on the web, and which costs nothing to load.
 const CARD_FONT = { fontFamily: mapLabel } as const
 
-export function ArcadeDawn({ ink }: { ink: string }) {
+export function AdventureDawn({ ink }: { ink: string }) {
   const words = useSharedValue(0)
   const lift = useSharedValue(RISE)
   const rule = useSharedValue(0)

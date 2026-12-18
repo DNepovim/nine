@@ -10,8 +10,8 @@ import Animated, {
   type SharedValue,
 } from 'react-native-reanimated'
 
-import { STRIKE_MS } from '@/constants/arcade'
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
+import { STRIKE_MS } from '@/constants/adventure'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
 
 // The word, over the crossroad that earned it. Rises and fades as the hero leaves.
 //
@@ -22,7 +22,7 @@ import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
 // Mounted per strike — the screen keys it on the run's beat — so it plays once and goes.
 const RISE = 26
 
-export function ArcadeStrike({
+export function AdventureStrike({
   x,
   y,
   sheet,

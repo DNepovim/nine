@@ -1,11 +1,11 @@
-// The ground the arcade map is drawn on, as a function of where you are.
+// The ground the adventure map is drawn on, as a function of where you are.
 //
 // Elevation is a hash of the world position at three octaves — so it is the same answer for
 // the same place whoever asks, in whatever order, however many times. Nothing is kept
 // between patches and nothing has to be: the land is not state, it is arithmetic.
 //
 // Coordinates are the map's own — pitches from where the run began, the same space
-// `Crossroad.pos` is in (see machines/arcade.ts). That is what makes the field
+// `Crossroad.pos` is in (see machines/adventure.ts). That is what makes the field
 // resolution-independent: a phone with a taller canvas has a longer pitch and gets the same
 // country drawn bigger, rather than a different country.
 

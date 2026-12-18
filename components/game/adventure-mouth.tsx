@@ -1,7 +1,7 @@
 import { View } from 'react-native'
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated'
 
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
 
 // The mouth: the ring hanging below the crossroad a run began on, at the foot of the stub.
 // What the hero falls into when the clock wins there — one of the two ways a run ends, the
@@ -17,7 +17,7 @@ import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
 const SIZE = 24
 const EYE = 7
 
-export function ArcadeMouth({
+export function AdventureMouth({
   x,
   y,
   sheet,

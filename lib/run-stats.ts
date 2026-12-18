@@ -7,7 +7,7 @@ import { headlineOf, measureOf, traitsOf, type Measure, type ModeId } from '@/mo
 // The figures a run leaves behind, named.
 //
 // Which numbers a run has is the engine's business — a scored run has hits, strikes, time
-// and the factor its mode is judged on; an arcade run has strikes and time, with its depth
+// and the factor its mode is judged on; an adventure run has strikes and time, with its depth
 // standing above them as the score. How they are laid out is not: both are the same row of
 // the same cells, drawn by `StatRow`. This file is the first half, that component is the
 // second, and the pause screen and the game-over screen of either engine read both.
@@ -83,9 +83,9 @@ export function runStats(run: {
   ].filter((stat) => stat.key !== led)
 }
 
-// An arcade run. Depth is not here: it is the score, so it stands above this in the
+// An adventure run. Depth is not here: it is the score, so it stands above this in the
 // readout the game puts its score in.
-export const arcadeStats = (
+export const adventureStats = (
   strikes: number,
   taken: number,
   playedMs: number,

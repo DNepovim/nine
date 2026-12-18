@@ -31,7 +31,7 @@ export {
 export { challengeId, isOpenMode } from './challenges/define'
 export { DIFFICULTIES, DIFFICULTY_ORDER, type Difficulty } from './difficulty'
 export { CHALLENGE_WORD } from './challenges/define'
-export { ARCADE_TEASER } from './definitions/arcade'
+export { ADVENTURE_TEASER } from './definitions/adventure'
 export { TUTORIAL } from './definitions/tutorial'
 export {
   DARK_MULTIPLAYER_GRADIENT,

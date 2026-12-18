@@ -11,7 +11,7 @@ import {
   WARRIORS_LIVE_FULL,
   WARRIORS_LIVE_ONE,
 } from '@/constants/siege'
-import { FIRST_STAGE, STAGE_FULL } from '@/lib/arcade-stage'
+import { FIRST_STAGE, STAGE_FULL } from '@/lib/adventure-stage'
 import { computePar, parTable } from '@/machines/scoring'
 import { NINE_DIAL, sumOf, type Grid } from '@/modes'
 

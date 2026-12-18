@@ -136,8 +136,8 @@ export type AnalyticsEvents = {
   multiplayer_room: { action: 'created' | 'joined' | 'finished'; players: number }
   // The way, which runs on its own engine and so has no mode or difficulty to carry —
   // every other field in `run_started`/`run_finished` describes a board this has none of.
-  arcade_run_started: Record<string, never>
-  arcade_run_finished: {
+  adventure_run_started: Record<string, never>
+  adventure_run_finished: {
     // The deepest crossroad reached — what the end-of-run screen shows as the score.
     depth: number
     strikes: number

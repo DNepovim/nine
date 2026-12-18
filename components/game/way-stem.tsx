@@ -11,9 +11,9 @@ import Animated, {
 } from 'react-native-reanimated'
 import Svg, { Defs, LinearGradient, Path, Stop } from 'react-native-svg'
 
-import { GROW_MS, WITHER_MS } from '@/constants/arcade'
-import { splinePath, type Spline } from '@/lib/arcade-layout'
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
+import { GROW_MS, WITHER_MS } from '@/constants/adventure'
+import { splinePath, type Spline } from '@/lib/adventure-layout'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
 
 const AnimatedPath = Animated.createAnimatedComponent(Path)
 

@@ -2,8 +2,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 
 import {
   ACHIEVEMENTS_KEY,
-  ARCADE_FOCUS_KEY,
-  ARCADE_ROSE_KEY,
+  ADVENTURE_FOCUS_KEY,
+  ADVENTURE_ROSE_KEY,
   ASKED_WINNINGS_KEY,
   CAREER_KEY,
   DIFFICULTY_KEY,
@@ -102,8 +102,8 @@ export const KEPT_KEYS = [
   DIFFICULTY_KEY,
   MODE_KEY,
   OPTIONS_KEY,
-  ARCADE_FOCUS_KEY,
-  ARCADE_ROSE_KEY,
+  ADVENTURE_FOCUS_KEY,
+  ADVENTURE_ROSE_KEY,
   LOCALE_KEY,
   REPLAY_CONSENT_KEY,
   // The same kind of answer: the device's, not a profile's. The subscription follows the

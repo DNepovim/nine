@@ -1,4 +1,4 @@
-import { ANCHOR } from '@/constants/arcade'
+import { ANCHOR } from '@/constants/adventure'
 
 // The sheet, lying away from the reader.
 //

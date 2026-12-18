@@ -5,7 +5,7 @@ import { EMPTY_LOAF, SatietyLoaves } from '@/components/game/satiety-loaves'
 import { HEARTS } from '@/constants/siege'
 
 // ADVENTURE's row under the top bar: the hearts the hero has left, and how fed it is.
-export function ArcadeVitals({
+export function AdventureVitals({
   hearts,
   satiety,
   starving,

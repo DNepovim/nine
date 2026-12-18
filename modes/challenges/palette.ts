@@ -4,7 +4,7 @@ import { contrastRatio } from '@/lib/contrast'
 // What a challenge is painted in.
 //
 // Every mode carries its own two stops (see `modes/palette.ts`), and the four permanent
-// ones are a chain: accuracy's end is speed's start, speed's is arcade's. A challenge
+// ones are a chain: accuracy's end is speed's start, speed's is adventure's. A challenge
 // cannot join that chain. There are twenty-odd of them, each on the app for a day, and a
 // hue handed out along a spectrum of four would either repeat a mode's colour or run out
 // of spectrum — so a challenge is built the other way about, and the result is a third

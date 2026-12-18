@@ -26,7 +26,7 @@ import { isDesktopViewport } from '@/lib/desktop'
 import { isRestDay } from '@/lib/rest-day'
 import { purgeRetiredStorage } from '@/lib/retired-storage'
 
-// The dev column — the screen gallery's picker, the arcade tools one section of its list —
+// The dev column — the screen gallery's picker, the adventure tools one section of its list —
 // in development only. Folded away in a production export exactly as the stage is: see the
 // note in app/(tabs)/index.tsx.
 const GallerySwitcher = __DEV__

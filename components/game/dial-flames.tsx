@@ -20,8 +20,8 @@ import { cellsOf, type DialSpec } from '@/modes'
 // The `flame` shot: every key on the dial catching fire at once when a strike lands, the
 // fire burning up from behind the pill and dying back under it. See `ShotKind`.
 //
-// The arcade hero's own flame (`FlameCoat`, `tonguePath`), drawn out upwards rather than
-// behind a walk, in the strike palette rather than arcade's amber — so it is the same fire
+// The adventure hero's own flame (`FlameCoat`, `tonguePath`), drawn out upwards rather than
+// behind a walk, in the strike palette rather than adventure's amber — so it is the same fire
 // the app already has, and the same colours every other strike is drawn in.
 //
 // One layer under the whole dial rather than a flame inside each key: a bottom-row flame

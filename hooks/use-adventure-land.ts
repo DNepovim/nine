@@ -1,13 +1,13 @@
 import { useRef } from 'react'
 
-import { tiltedWindow } from '@/lib/arcade-tilt'
+import { tiltedWindow } from '@/lib/adventure-tilt'
 import {
   featureIn,
   featuresIn,
   type Blocked,
   type LandFeature,
-} from '@/machines/arcade-land'
-import type { RegionKey } from '@/machines/arcade-regions'
+} from '@/machines/adventure-land'
+import type { RegionKey } from '@/machines/adventure-regions'
 
 // The land in sight, kept.
 //
@@ -37,7 +37,7 @@ export type LandSight = {
   places: readonly { x: number; y: number }[]
 }
 
-export function useArcadeLand({
+export function useAdventureLand({
   seed,
   pitch,
   canvas,
@@ -84,7 +84,7 @@ export function useArcadeLand({
   // What the canvas sees, which is not what it measures: the sheet lies away from the
   // reader, so the top edge of it is country well past where a flat sheet would have put
   // it, and the bottom edge is country nearer than that. Asked of the tilt rather than
-  // worked out here — see lib/arcade-tilt.ts.
+  // worked out here — see lib/adventure-tilt.ts.
   const seen = tiltedWindow(canvas)
   const halfWide = seen.wide / pitch + MARGIN
 

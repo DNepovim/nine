@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
-import { REGION_SPAN, REGIONS, type RegionKey } from '@/machines/arcade-regions'
+import { REGION_SPAN, REGIONS, type RegionKey } from '@/machines/adventure-regions'
 
-import { cellKey, featureIn, featuresIn, type LandFeature } from './arcade-land'
+import { cellKey, featureIn, featuresIn, type LandFeature } from './adventure-land'
 
 const nothing = () => false
 const everything = () => true

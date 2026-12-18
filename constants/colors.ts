@@ -130,7 +130,7 @@ export const NAME_INK = ['#5859a2', '#b0403a'] as const satisfies readonly [
 // faint violet cast.
 export const GRAYSCALE = ['#5F5C6E', '#7A7688', '#95919F', '#B0ACB8'] as const
 
-// The map an arcade run is drawn on: three weights of one ink.
+// The map an adventure run is drawn on: three weights of one ink.
 //
 // Its own named palette and deliberately *not* `GRAYSCALE` — those four greys mean a record
 // that was taken off you, and a map drawn in the colour of loss would be saying something it
@@ -152,20 +152,20 @@ export const MAP_INK = { line: '#6A655C', hatch: '#8E8A80', faint: '#BDB8AC' } a
 // mistaken for it.
 export const WAY_INK = '#7A5A3A'
 
-// Arcade's amber as *text*, which `gradientOf('arcade')` cannot be — same reason and same
+// Adventure's amber as *text*, which `gradientOf('adventure')` cannot be — same reason and same
 // shape as GOLD_INK. #FF8C00 on the parchment surface is about 2:1: a fine stroke, a fine
-// fill, and an invisible label. So the one place arcade's colour has to *be* the text —
-// the ARCADE label on its own screen, and the depth under it — carries its own ink, the
+// fill, and an invisible label. So the one place adventure's colour has to *be* the text —
+// the ADVENTURE label on its own screen, and the depth under it — carries its own ink, the
 // amber taken down toward brown: about 5.3:1 on #F3EFE9. That is as yellow as this
 // surface allows before a label stops being a colour and starts being a smudge.
-export const ARCADE_INK = '#9A4F06'
+export const ADVENTURE_INK = '#9A4F06'
 
-// The three readings of an arcade run's satiety bar: fed, low, and about to go. The bands
+// The three readings of an adventure run's satiety bar: fed, low, and about to go. The bands
 // themselves are `SATIETY_LOW` and `SATIETY_DIRE` in machines/satiety.ts, which owns what a
 // satiety figure means; this is only what each one is drawn in.
 //
 // A palette of its own rather than three stops of the game scale, because the thing it says
-// is not "which mode" — it is one bar getting worse. It begins on arcade's own ink and ends
+// is not "which mode" — it is one bar getting worse. It begins on adventure's own ink and ends
 // on the app red every other alarm in the app uses, so the ladder is two colours the player
 // has already been taught plus one between them.
 //
@@ -178,7 +178,7 @@ export const ARCADE_INK = '#9A4F06'
 // colour is emphasis on top of it. See rule 1 in the design guide's accessibility notes —
 // hue is never the only carrier here, and the one state hue could not carry on its own, an
 // empty bar, is the one that pulses.
-export const SATIETY_INK = { fed: ARCADE_INK, low: '#CC6410', spent: APP_RED } as const
+export const SATIETY_INK = { fed: ADVENTURE_INK, low: '#CC6410', spent: APP_RED } as const
 
 // What every strike is drawn in, whichever mode fired it — the sniper's beam, the burst's
 // rounds, a drilled run's chain and a challenge's flames under the dial. One palette rather
@@ -211,7 +211,7 @@ export const PLANNED_INK = VISIBILITY_INK.public
 // The label on a filled visibility chip.
 export const VISIBILITY_ON_INK = '#FDFCFA'
 
-// The game's whole scale, blue through to the arcade amber — every mode's colour at
+// The game's whole scale, blue through to the adventure amber — every mode's colour at
 // once.
 export const GAME_SCALE = ['#4C7EFF', '#7273D2', '#c36282', '#E5534B', '#FF8C00'] as const
 
@@ -225,7 +225,7 @@ export const GAME_SCALE = ['#4C7EFF', '#7273D2', '#c36282', '#E5534B', '#FF8C00'
 export const PIE_INK = '#171421'
 
 // Bands 1 to 3 are the game's own arc at tint strength — accuracy's violet, speed's
-// pink, arcade's amber, each taken to around 85% lightness. Bands 4 to 9 carry that walk
+// pink, adventure's amber, each taken to around 85% lightness. Bands 4 to 9 carry that walk
 // on round the wheel, through lime, green, teal and sky to a blue that stops short of
 // coming back to band 1.
 //

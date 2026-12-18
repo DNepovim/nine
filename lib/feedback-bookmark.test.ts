@@ -7,7 +7,7 @@ const AT_INTRO = {
   isPlaying: false,
   resuming: false,
   showMultiGame: false,
-  inArcade: false,
+  inAdventure: false,
   feedbackOpen: false,
   isGameOver: false,
   gameOverBookmarkReady: false,
@@ -23,7 +23,7 @@ describe('showFeedbackBookmark', () => {
     ['a live run', { isPlaying: true }],
     ['the beat after CONTINUE', { resuming: true }],
     ['a multiplayer game', { showMultiGame: true }],
-    ['an arcade run', { inArcade: true }],
+    ['an adventure run', { inAdventure: true }],
     ['its own dialog', { feedbackOpen: true }],
     ['the news archive', { inArchive: true }],
   ])('hides during %s', (_, over) => {

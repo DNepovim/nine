@@ -1,7 +1,6 @@
 import { isOneOf } from 'narrowland'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { CLEARED_MS, SPOIL_BITE_BACK } from '@/constants/ambush'
 import {
   BLOOM_MS,
   DAWN_MS,
@@ -10,12 +9,29 @@ import {
   ROCKET_MS,
   TRAIL_DEPTH,
   WALK_MS,
-} from '@/constants/arcade'
+} from '@/constants/adventure'
+import { CLEARED_MS, SPOIL_BITE_BACK } from '@/constants/ambush'
 import { CLOSE_MS, HEARTS, OVERRUN_MS, TAKEN_MS } from '@/constants/siege'
-import { publishArcadeDev, type ArcadeDevActions } from '@/dev/arcade-dev-state'
+import { publishAdventureDev, type AdventureDevActions } from '@/dev/adventure-dev-state'
 import { usePauseOnBlur } from '@/hooks/use-pause-on-blur'
+import { FIRST_STAGE } from '@/lib/adventure-stage'
 import { track } from '@/lib/analytics'
-import { FIRST_STAGE } from '@/lib/arcade-stage'
+import {
+  ADVENTURE_DIAL,
+  clearWays,
+  crossroadClock,
+  deepen,
+  isStrike,
+  newMap,
+  openCrossroad,
+  START,
+  straightestWay,
+  trail,
+  wayInto,
+  type AdventureMap,
+  type AdventureWay,
+  type Crossroad,
+} from '@/machines/adventure'
 import {
   advance as advanceAmbush,
   land as landAmbush,
@@ -28,22 +44,6 @@ import {
   type Ambush,
   type Spoil,
 } from '@/machines/ambush'
-import {
-  ARCADE_DIAL,
-  clearWays,
-  crossroadClock,
-  deepen,
-  isStrike,
-  newMap,
-  openCrossroad,
-  START,
-  straightestWay,
-  trail,
-  wayInto,
-  type ArcadeMap,
-  type ArcadeWay,
-  type Crossroad,
-} from '@/machines/arcade'
 import {
   biteFor,
   FULL,
@@ -64,8 +64,8 @@ import {
 } from '@/machines/siege'
 import { emptyGrid, pressGrid, setGrid, sumOf, type Grid } from '@/modes'
 
-// One arcade run: where the hero stands, what the crossroad offers, and the clock that
-// drags it back down. The rules it leans on are in machines/arcade.ts; what is here is the
+// One adventure run: where the hero stands, what the crossroad offers, and the clock that
+// drags it back down. The rules it leans on are in machines/adventure.ts; what is here is the
 // part that needs a clock and a render.
 //
 // Not the game machine. A run of this scores no points, keeps no lives and writes to no
@@ -81,7 +81,7 @@ import { emptyGrid, pressGrid, setGrid, sumOf, type Grid } from '@/modes'
 //
 // The four in the middle are a siege. `closing` is the camera coming down on the walls, with
 // the hero stopped short of the gate; `siege` is the fight and is dialable; `taken` is the
-// last tower falling; `overrun` is the last heart going, which is the one end arcade has
+// last tower falling; `overrun` is the last heart going, which is the one end adventure has
 // that is not the mouth.
 //
 // And the four after them are an ambush, which is the same four beats on a road rather than
@@ -90,7 +90,7 @@ import { emptyGrid, pressGrid, setGrid, sumOf, type Grid } from '@/modes'
 // down, the spoil, and the rest of the walk; `driven` is a bandit having reached the hero,
 // which costs a heart and ends with the hero back where it set off. `overrun` is shared —
 // the last heart is the last heart, however it went.
-export type ArcadePhase =
+export type AdventurePhase =
   | 'dawn'
   | 'bloom'
   | 'open'
@@ -108,7 +108,7 @@ export type ArcadePhase =
   | 'overrun'
   | 'over'
 
-const DIALABLE: readonly ArcadePhase[] = ['bloom', 'open', 'siege', 'ambush']
+const DIALABLE: readonly AdventurePhase[] = ['bloom', 'open', 'siege', 'ambush']
 
 // How long each beat lasts, for the beats that end on a clock of their own rather than on
 // the crossroad's. `open` is missing because its length is the crossroad's clock, and the
@@ -128,30 +128,30 @@ const BEAT_MS = {
   cleared: CLEARED_MS,
   driven: RETREAT_MS,
   overrun: OVERRUN_MS,
-} as const satisfies Partial<Record<ArcadePhase, number>>
+} as const satisfies Partial<Record<AdventurePhase, number>>
 
-const INITIAL_GRID: Grid = emptyGrid(ARCADE_DIAL)
+const INITIAL_GRID: Grid = emptyGrid(ADVENTURE_DIAL)
 
 type Run = {
   // The whole run is this number: the map is grown from it, so the same seed walks the same
   // way every time and a run can be replayed from one figure.
   seed: number
-  map: ArcadeMap
+  map: AdventureMap
   at: string
-  phase: ArcadePhase
+  phase: AdventurePhase
   grid: Grid
   // The deepest crossroad this run reached, which is the score. A high-water mark, so a
   // retreat costs the depth the hero stands at and not the run.
   best: number
   // The way being travelled, and nothing while the hero stands. On a retreat it is the way
   // *in* rather than a way out — the same curve, walked the other way.
-  moving: ArcadeWay | null
+  moving: AdventureWay | null
   // On a strike, the second way of the same movement: the one out of the crossroad the
   // hero is about to pass through without stopping. Null on every other beat.
-  through: ArcadeWay | null
+  through: AdventureWay | null
   // How many strikes this run has called. A run stat, like the game's own.
   strikes: number
-  // Hearts. The one thing in arcade a siege can spend and nothing else can: a retreat at
+  // Hearts. The one thing in adventure a siege can spend and nothing else can: a retreat at
   // an ordinary crossroad still costs only depth, as it always has.
   hearts: number
   // The fight the hero is in, and nothing at every other moment.
@@ -264,7 +264,7 @@ const beat = (run: Run, now: number): Pick<Run, 'beatAt' | 'heldMs' | 'seq'> => 
 // The beats a run is finishing on. Hunger stops biting here: the hearts are spent, the
 // card is on its way, and a heart taken off a run that has already ended would be a fourth
 // way to die arriving after the other three.
-const ENDING: readonly ArcadePhase[] = ['overrun', 'falling', 'over']
+const ENDING: readonly AdventurePhase[] = ['overrun', 'falling', 'over']
 
 // Everything a fresh leg is measured from. Stamped wherever the hero arrives somewhere
 // with a fan to answer — after a walk, a rocket, a retreat, and a village taken — so no
@@ -286,7 +286,7 @@ const arrival = (
 //
 // One place, so neither end of a fight can forget it. The band is dealt again from the
 // road's own seed the next time it is walked, minus exactly these.
-const fought = (map: ArcadeMap, ambush: Ambush): ArcadeMap => {
+const fought = (map: AdventureMap, ambush: Ambush): AdventureMap => {
   const road = map[ambush.at]
   if (road === undefined) return map
   return { ...map, [ambush.at]: { ...road, cutDown: ambush.fallen } }
@@ -412,7 +412,7 @@ const nextToGo = (run: Run): number | null => {
 
 const freshSeed = (): number => Math.floor(Math.random() * 0x7fffffff)
 
-export function useArcadeRun() {
+export function useAdventureRun() {
   const [run, setRun] = useState<Run>(() => startRun(freshSeed(), Date.now()))
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
   // The fight on a road runs on a timer of its own rather than on the beats' one, which is
@@ -478,7 +478,7 @@ export function useArcadeRun() {
   // `startRun` — so a run of this has one seed for its whole life and the effect fires
   // once per run, the first included.
   useEffect(() => {
-    track('arcade_run_started', {})
+    track('adventure_run_started', {})
   }, [run.seed])
 
   // Latched on the rising edge into `over`, the same way the step-up toast's own offer
@@ -491,7 +491,7 @@ export function useArcadeRun() {
       // `best` rather than `depth`: it is the deepest crossroad the run ever reached,
       // which is what the end-of-run screen shows as the score — `depth` alone would
       // read as a run worth less than the one the player just watched end.
-      track('arcade_run_finished', {
+      track('adventure_run_finished', {
         depth: run.best,
         strikes: run.strikes,
         playedMs: run.playedMs,
@@ -967,7 +967,7 @@ export function useArcadeRun() {
             // during whichever beat is already running.
             return { ...r, hearts, starvingAt: now + STARVE_MS }
           }
-          // The last heart, and the end arcade already has. The siege field, if there is
+          // The last heart, and the end adventure already has. The siege field, if there is
           // one, is left where it stands: `overrun` is a beat the player watches, and
           // clearing it would empty the screen the run ends on.
           return {
@@ -1001,11 +1001,11 @@ export function useArcadeRun() {
     setRun((r) => {
       if (r.paused || !isOneOf(r.phase, DIALABLE)) return r
       const next = build(r.grid)
-      const sum = sumOf(ARCADE_DIAL, next)
+      const sum = sumOf(ADVENTURE_DIAL, next)
 
       // In a siege the sum answers to the walls rather than to a fan.
       if (r.phase === 'siege' && r.siege !== null) {
-        const hit = land(r.siege, sumOf(ARCADE_DIAL, r.grid), sum, next, now)
+        const hit = land(r.siege, sumOf(ADVENTURE_DIAL, r.grid), sum, next, now)
         if (!hit.taken) return { ...r, grid: next, siege: hit.siege }
         return {
           ...r,
@@ -1032,7 +1032,7 @@ export function useArcadeRun() {
       // walls at a village. Above the leg's press count for the same reason the siege is:
       // a press that cut a bandit is not a press spent answering the next crossroad.
       if (r.phase === 'ambush' && r.ambush !== null) {
-        const hit = landAmbush(r.ambush, sumOf(ARCADE_DIAL, r.grid), sum, now)
+        const hit = landAmbush(r.ambush, sumOf(ADVENTURE_DIAL, r.grid), sum, now)
         // Every cut stamps a beat, and that is load-bearing: the one timer in the fight is
         // armed to the soonest arrival, and cutting that man down is what changes it.
         if (!hit.cleared) {
@@ -1080,7 +1080,7 @@ export function useArcadeRun() {
       //
       // A strike is charged this once and no more. The crossroad a rocket passes through
       // was never answered, and the free leg is part of what being fast already buys.
-      const bite = biteFor(computePar(ARCADE_DIAL, r.legGrid, taken.value), presses)
+      const bite = biteFor(computePar(ADVENTURE_DIAL, r.legGrid, taken.value), presses)
       const fed = eat(r, spent(r.satiety, bite), now)
 
       // Fast enough to be a strike? The clock this crossroad was given, less what has run
@@ -1165,7 +1165,7 @@ export function useArcadeRun() {
   const parentId = standing?.from ?? null
 
   // What the land has to keep clear of: the ways in sight and the settlements on them.
-  // Asked of the run because only this hook holds the map — see hooks/use-arcade-land.ts.
+  // Asked of the run because only this hook holds the map — see hooks/use-adventure-land.ts.
   const sightOf = () => {
     const ways: { ax: number; ay: number; bx: number; by: number }[] = []
     const places: { x: number; y: number }[] = []
@@ -1213,7 +1213,7 @@ export function useArcadeRun() {
   // so a forced siege is dealt by the machinery a dialled one is — which is the whole point
   // of having them. A tool that took a shortcut past the beats would be testing itself
   // rather than the mode.
-  const dev: ArcadeDevActions = {
+  const dev: AdventureDevActions = {
     // A siege at the village the hero is standing on, whatever that village is.
     //
     // Marks it walled first, because everything downstream reads that flag rather than the
@@ -1348,10 +1348,10 @@ export function useArcadeRun() {
   // build drops both the effect and the import.
   //
   // No dependency array: every beat should republish, and the store does its own comparison
-  // rather than making this one guess at which figures matter — see publishArcadeDev.
+  // rather than making this one guess at which figures matter — see publishAdventureDev.
   useEffect(() => {
     if (!__DEV__) return
-    publishArcadeDev({
+    publishAdventureDev({
       phase: run.phase,
       depth,
       hearts: run.hearts,
@@ -1371,7 +1371,7 @@ export function useArcadeRun() {
   // is nothing to drive rather than driving a run that has gone.
   useEffect(
     () => () => {
-      if (__DEV__) publishArcadeDev(null)
+      if (__DEV__) publishAdventureDev(null)
     },
     [],
   )
@@ -1436,7 +1436,7 @@ export function useArcadeRun() {
     // given, and a key pressed mid-walk would be answering a crossroad nobody is on.
     dialable: !run.paused && isOneOf(run.phase, DIALABLE),
     press: (index: number, delta: 1 | -1) => {
-      applyMove((grid) => pressGrid(ARCADE_DIAL, grid, index, delta), Date.now())
+      applyMove((grid) => pressGrid(ADVENTURE_DIAL, grid, index, delta), Date.now())
     },
     set: (index: number, value: number) => {
       applyMove((grid) => setGrid(grid, index, value), Date.now())
@@ -1477,4 +1477,4 @@ export function useArcadeRun() {
 }
 
 // The run as every part of ADVENTURE's screen reads it.
-export type ArcadeRun = ReturnType<typeof useArcadeRun>
+export type AdventureRun = ReturnType<typeof useAdventureRun>

@@ -1,10 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from 'react'
 
-import { ARCADE_ROSE_KEY } from '@/constants/storage'
+import { ADVENTURE_ROSE_KEY } from '@/constants/storage'
 import { readPersisted } from '@/lib/hydration'
 
-// Which way up the arcade map is read, across runs and across launches.
+// Which way up the adventure map is read, across runs and across launches.
 //
 // The rose is a reading rather than a setting — see components/game/compass-rose.tsx — but
 // which reading a player prefers is theirs, and the screen is torn down at the end of every
@@ -32,7 +32,7 @@ export function usePersistedRose(): {
     void (async () => {
       const { value, mayPersist: allowed } = await readPersisted<StoredRose>(
         AsyncStorage.getItem.bind(AsyncStorage),
-        ARCADE_ROSE_KEY,
+        ADVENTURE_ROSE_KEY,
       )
       if (typeof value?.northUp === 'boolean') setNorthUp(value.northUp)
       mayPersist.current = allowed
@@ -41,7 +41,7 @@ export function usePersistedRose(): {
 
   useEffect(() => {
     if (!mayPersist.current) return
-    AsyncStorage.setItem(ARCADE_ROSE_KEY, JSON.stringify({ northUp })).catch(() => {})
+    AsyncStorage.setItem(ADVENTURE_ROSE_KEY, JSON.stringify({ northUp })).catch(() => {})
   }, [northUp])
 
   return { northUp, setNorthUp }

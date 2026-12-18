@@ -152,7 +152,7 @@ import { isNonEmptyArray, isNonEmptyString, isNotNull, isOneOf } from 'narrowlan
 
 ```ts
 // ❌ Manual narrowing
-if (mode !== 'trainee' && mode !== 'arcade') { ... }
+if (mode !== 'trainee' && mode !== 'adventure') { ... }
 const hasItems = items.length > 0
 if (nickname !== null && nickname.length > 0) { ... }
 

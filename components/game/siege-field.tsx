@@ -14,19 +14,19 @@ import {
   WALL_BOW,
   WALL_OVER,
 } from '@/constants/siege'
-import { idSeed } from '@/machines/arcade'
+import { idSeed } from '@/machines/adventure'
 import type { Blow, Siege, Tower } from '@/machines/siege'
 
 // Everything a siege puts on the sheet: the wall above, the towers standing on it, the gate
 // in the middle of it, and whatever is crossing the ground between that and the hero.
 //
-// A component of its own because arcade-game.tsx is already the longest file in the app, and
+// A component of its own because adventure-game.tsx is already the longest file in the app, and
 // because this is the one part of the screen that is a *place* rather than the map.
 //
 // The place is a field in front of a wall, and the whole of this file is that one decision.
 // The village is not drawn from above and the wall is not a ring around it: what the camera
 // holds is a stretch of its near side, lifted to the top of the canvas, with everything
-// under it left empty for the men coming out. See `siegeFrame` in lib/arcade-layout.ts for
+// under it left empty for the men coming out. See `siegeFrame` in lib/adventure-layout.ts for
 // the camera's half of it — the lift that puts the wall up there and the stand-off that
 // keeps the hero at the bottom.
 //
@@ -122,7 +122,7 @@ export function SiegeField({
 }: {
   siege: Siege
   // The wall clock, sampled on every frame — the clock a warrior's `spawnedAt` is stamped
-  // on. See the note where it is taken, in arcade-game.tsx.
+  // on. See the note where it is taken, in adventure-game.tsx.
   now: SharedValue<number>
   // The sheet's own turn, taken back out: a wall is drawn standing up, so the whole fight is
   // turned back for the same reason town-mark is on a bud. One rotation for the lot of it —
@@ -142,7 +142,7 @@ export function SiegeField({
   // The hand the sheet draws its detail in: the courses on the wall, the shade on a tower,
   // and the dust a stone brings off one.
   hatch: string
-  // Arcade's own red, which is the only red on this screen. What a man bleeds.
+  // Adventure's own red, which is the only red on this screen. What a man bleeds.
   blood: string
   face: string
 }) {

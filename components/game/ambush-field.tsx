@@ -9,7 +9,7 @@ import type { Ambush, Cut } from '@/machines/ambush'
 // Everything an ambush puts on the sheet: the men standing round the hero, and whichever of
 // them are still going down.
 //
-// A component of its own for the reason siege-field.tsx is one — arcade-game.tsx is already
+// A component of its own for the reason siege-field.tsx is one — adventure-game.tsx is already
 // the longest file in the app — and laid out the same way, inside a single view that takes
 // the sheet's turn back out. Inside it, up the screen is the way the hero was walking, which
 // is what lets a man's place be a bearing and a distance and nothing else.
@@ -62,7 +62,7 @@ export function AmbushField({
 }: {
   ambush: Ambush
   // The wall clock, sampled on every frame — the clock a bandit's `spawnedAt` is stamped on.
-  // See the note where it is taken, in arcade-game.tsx.
+  // See the note where it is taken, in adventure-game.tsx.
   now: SharedValue<number>
   // The sheet's own turn, taken back out. One rotation for the whole band rather than one
   // per man: they are a ring round one point, and turning each about its own feet would

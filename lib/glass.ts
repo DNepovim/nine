@@ -12,7 +12,7 @@ import { lerpColor } from '@/modes'
 //
 // Nothing here picks a colour. The pane is the colour it was handed with the surface
 // coming through it, and the two edges are that same colour lifted towards white or
-// pushed towards black — so the mode gradient, its cycling and the arcade amber all keep
+// pushed towards black — so the mode gradient, its cycling and the adventure amber all keep
 // their hue, and only the value and the alpha move.
 
 // How much of its own colour the pane keeps. The rest is whatever is behind it, which on

@@ -31,7 +31,7 @@ const Fonts = Platform.select({
 // Monospace family used across the game's numeric UI.
 export const mono = Fonts.mono
 
-// The lettering on arcade's map, and nowhere else in the app.
+// The lettering on adventure's map, and nowhere else in the app.
 //
 // Everything else the player reads is mono — that is the app's voice, and a screen of
 // digits wants a face whose digits line up. A drawn map is the one thing in here that is

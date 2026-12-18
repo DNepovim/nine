@@ -12,15 +12,15 @@ import Animated, {
 
 import { TownMark } from '@/components/game/town-mark'
 import { VillageClock } from '@/components/game/village-clock'
-import { WALK_MS, WITHER_MS } from '@/constants/arcade'
+import { WALK_MS, WITHER_MS } from '@/constants/adventure'
 import { mapLabel } from '@/constants/theme'
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
 import { NAME_BELOW, TOWN_BOX } from '@/lib/town-marks'
 
 // The target at a way's end.
 //
 // A disc on the card colour with the numeral in the countdown's own ink, rather than in the
-// amber the way is drawn in: amber on the parchment surface is about 2:1, so arcade's colour
+// amber the way is drawn in: amber on the parchment surface is about 2:1, so adventure's colour
 // may be the line and the edge but never the number. It is the same pairing every target in
 // the game is read off, which is the point — the dial answers this the way it answers any
 // other target.

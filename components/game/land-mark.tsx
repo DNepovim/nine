@@ -10,9 +10,9 @@ import Animated, {
 } from 'react-native-reanimated'
 import Svg, { G, Path } from 'react-native-svg'
 
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
 import { drawFeature } from '@/lib/map-marks'
-import type { LandFeature } from '@/machines/arcade-land'
+import type { LandFeature } from '@/machines/adventure-land'
 
 // One feature of the land, drawn and inked.
 //

@@ -19,7 +19,7 @@ export const TRAINEE = defineMode({
   // enough down to still read as a gradient on the focused pill.
   //
   // It is the one mode that does not hand its end stop to the next one — accuracy still
-  // chains into speed and speed into arcade. `rules.test.ts` holds both halves of that.
+  // chains into speed and speed into adventure. `rules.test.ts` holds both halves of that.
   gradient: ['#4C7EFF', '#1F3F9A'],
   darkGradient: ['#1A3A9C', '#081438'],
   // Nothing is fired. Practice's streak is the legacy board-clear rule rather than a

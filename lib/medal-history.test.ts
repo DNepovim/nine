@@ -119,7 +119,7 @@ describe('toMedalHistory', () => {
     const rows = [
       taken('2026-09-23', 'ever', 1),
       {
-        mode: 'arcade',
+        mode: 'adventure',
         difficulty: 'hard',
         period: 'ever',
         had: 1,

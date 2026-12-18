@@ -1,13 +1,13 @@
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated'
 import Svg, { Circle, Path } from 'react-native-svg'
 
-import { tiltedAt, type Sheet } from '@/lib/arcade-tilt'
+import { tiltedAt, type Sheet } from '@/lib/adventure-tilt'
 
 // The mark on a road the hero has already met bandits on: crossed sabres, at the point along
 // it where they are waiting.
 //
 // It exists because an ambush may only be a surprise once. The first time, nothing on the
-// fan says a road is held — that is what an ambush *is*, and it is the one place arcade
+// fan says a road is held — that is what an ambush *is*, and it is the one place adventure
 // bends its own rule that a crossroad says everything before it is dialled. But a player
 // driven back off a road and offered it again is being asked a question, not shown the same
 // trap twice: this is the toll written on the map so that walking it again is a decision.

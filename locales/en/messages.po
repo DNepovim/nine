@@ -61,7 +61,7 @@ msgstr ""
 "\n"
 "Every so often a challenge appears at the top of the start screen, with a clock running down beside it. It is a game of Nine with something changed — and what has changed is different every time."
 
-#: components/overlays/how-to-play-arcade.tsx:223
+#: components/overlays/how-to-play-adventure.tsx:223
 msgid ""
 "\n"
 "How deep you got is the whole score: every way costs about the same number of moves, so what you are choosing is where to go, not what is cheaper. Villages taken is counted beside it on the cards, but it is a tally rather than points. There is no difficulty to pick — the clock tightens the deeper you climb, which is the only one the mode has."
@@ -77,7 +77,7 @@ msgstr ""
 "\n"
 "So the bottom-right button (row 3 × column 3 = 9) moves the total in big leaps, while the top-left (1 × 1 = 1) nudges it by exactly its digit — perfect for fine-tuning the last few points."
 
-#: components/overlays/how-to-play-arcade.tsx:117
+#: components/overlays/how-to-play-adventure.tsx:117
 msgid ""
 "\n"
 "Some villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back."
@@ -101,7 +101,7 @@ msgstr ""
 "\n"
 "The space above the dial, where targets appear, has two shortcuts of its own: tap it twice to pause, or hold it for three seconds to restart the run on the same board."
 
-#: components/overlays/how-to-play-arcade.tsx:176
+#: components/overlays/how-to-play-adventure.tsx:176
 msgid ""
 "\n"
 "The hero eats. The five loaves beside the hearts are the stores, and every way you walk eats into them — half a loaf when you dialled the target in the fewest moves there are, a whole one when you wasted most of them, so the tidy route is the one that keeps you fed. Getting dragged back costs a whole loaf too."
@@ -113,7 +113,7 @@ msgstr ""
 msgid " and [B] with [S]"
 msgstr " and [B] with [S]"
 
-#: components/overlays/how-to-play-arcade.tsx:118
+#: components/overlays/how-to-play-adventure.tsx:118
 msgid " Clearing a road of bandits sometimes does too."
 msgstr " Clearing a road of bandits sometimes does too."
 
@@ -379,7 +379,7 @@ msgstr "{count, plural, one {# hr ago} other {# hrs ago}}"
 msgid "{count, plural, one {# mth ago} other {# mths ago}}"
 msgstr "{count, plural, one {# mth ago} other {# mths ago}}"
 
-#: components/overlays/admin-challenges.tsx:264
+#: components/overlays/admin-challenges.tsx:268
 msgid "{count, plural, one {# session} other {# sessions}}"
 msgstr "{count, plural, one {# session} other {# sessions}}"
 
@@ -427,7 +427,7 @@ msgstr "{lastRunDays, plural, other {last played # days ago}}"
 msgid "{nameless, plural, one {+ # without a nickname} other {+ # without a nickname}}"
 msgstr "{nameless, plural, one {+ # without a nickname} other {+ # without a nickname}}"
 
-#: components/overlays/admin-overlay.tsx:304
+#: components/overlays/admin-overlay.tsx:318
 msgid "{owed} owed an answer"
 msgstr "{owed} owed an answer"
 
@@ -580,7 +580,7 @@ msgstr "A record is only ever lent — someone takes it back eventually. Achieve
 msgid "A REPLY"
 msgstr "A REPLY"
 
-#: components/overlays/how-to-play-arcade.tsx:52
+#: components/overlays/how-to-play-adventure.tsx:52
 msgid "A road you were driven off is marked with crossed sabres from then on, so you can see the toll before you choose it again. The men you cut down stay down, so the second run at it is a shorter fight — and a road cleared is clear for the rest of the run."
 msgstr "A road you were driven off is marked with crossed sabres from then on, so you can see the toll before you choose it again. The men you cut down stay down, so the second run at it is a shorter fight — and a road cleared is clear for the rest of the run."
 
@@ -620,15 +620,15 @@ msgstr "A thin line above the game now shows your best on this board next to tod
 msgid "A tie, which is the one result neither of you wanted."
 msgstr "A tie, which is the one result neither of you wanted."
 
-#: components/overlays/how-to-play-arcade.tsx:129
+#: components/overlays/how-to-play-adventure.tsx:129
 msgid "A tower takes a few hits, and a hit means arriving at its number. Every hit it survives it takes a new number, so a tower is several journeys across the dial rather than one answer found and then repeated."
 msgstr "A tower takes a few hits, and a hit means arriving at its number. Every hit it survives it takes a new number, so a tower is several journeys across the dial rather than one answer found and then repeated."
 
-#: components/overlays/how-to-play-arcade.tsx:69
+#: components/overlays/how-to-play-adventure.tsx:69
 msgid "A village whose ring runs out withers off the fan, taking the way to it with it, and stops answering the dial. The others stay — you are only dragged back when the last of them gives up, which is what the red creeping along the way behind you is counting down to."
 msgstr "A village whose ring runs out withers off the fan, taking the way to it with it, and stops answering the dial. The others stay — you are only dragged back when the last of them gives up, which is what the red creeping along the way behind you is counting down to."
 
-#: components/overlays/how-to-play-arcade.tsx:180
+#: components/overlays/how-to-play-adventure.tsx:180
 msgid "A walled village is the only full meal on the map. Take one and all five loaves come back — which is why a hungry run has to go looking for a fight rather than away from one."
 msgstr "A walled village is the only full meal on the map. Take one and all five loaves come back — which is why a hungry run has to go looking for a fight rather than away from one."
 
@@ -747,13 +747,13 @@ msgstr "Address confirmed."
 msgid "ADMIN"
 msgstr "ADMIN"
 
-#: modes/definitions/arcade.ts:16
+#: modes/definitions/adventure.ts:16
 msgid "ADV"
 msgstr "ADV"
 
-#: components/game/arcade-game.tsx:155
+#: components/game/adventure-game.tsx:165
 #: lib/how-to-play-sections.ts:26
-#: modes/definitions/arcade.ts:15
+#: modes/definitions/adventure.ts:15
 msgid "ADVENTURE"
 msgstr "ADVENTURE"
 
@@ -769,7 +769,7 @@ msgstr "Ahead by a hair — do not breathe out."
 msgid "Ahead on points, and holding."
 msgstr "Ahead on points, and holding."
 
-#: components/overlays/admin-overlay.tsx:302
+#: components/overlays/admin-overlay.tsx:316
 msgid "All answered"
 msgstr "All answered"
 
@@ -817,7 +817,7 @@ msgstr "An owl can hear a mouse under half a metre of snow. This player is the m
 msgid "An owl can hear a mouse under half a metre of snow. You are the more exact one — Extreme Accuracy's all-time record is yours."
 msgstr "An owl can hear a mouse under half a metre of snow. You are the more exact one — Extreme Accuracy's all-time record is yours."
 
-#: components/overlays/admin-overlay.tsx:234
+#: components/overlays/admin-overlay.tsx:248
 #: components/overlays/admin-stats.tsx:38
 msgid "ANALYTICS"
 msgstr "ANALYTICS"
@@ -827,7 +827,7 @@ msgstr "ANALYTICS"
 msgid "ANSWER"
 msgstr "ANSWER"
 
-#: components/overlays/how-to-play-arcade.tsx:77
+#: components/overlays/how-to-play-adventure.tsx:77
 msgid "Answer while most of that clock is still full and you strike: the hero does not stop at the next crossroad, it rockets through and lands one deeper."
 msgstr "Answer while most of that clock is still full and you strike: the hero does not stop at the next crossroad, it rockets through and lands one deeper."
 
@@ -843,7 +843,7 @@ msgstr "Anything at all — what broke, what annoyed you, what you wish it did. 
 msgid "Anything at all — what broke, what annoyed you, what you wish it did. The mode, difficulty and score you are on go with it."
 msgstr "Anything at all — what broke, what annoyed you, what you wish it did. The mode, difficulty and score you are on go with it."
 
-#: components/overlays/rating-overlay.tsx:145
+#: components/overlays/rating-overlay.tsx:146
 msgid "ANYTHING TO ADD?"
 msgstr "ANYTHING TO ADD?"
 
@@ -899,9 +899,9 @@ msgstr "AVG ACC"
 msgid "AVG SPD"
 msgstr "AVG SPD"
 
-#: components/game/arcade-over.tsx:47
+#: components/game/adventure-over.tsx:47
 #: components/overlays/admin-access.tsx:117
-#: components/overlays/admin-challenges.tsx:288
+#: components/overlays/admin-challenges.tsx:292
 #: components/overlays/admin-knowledge.tsx:50
 #: components/overlays/admin-messages.tsx:290
 #: components/overlays/admin-session-live.tsx:151
@@ -917,7 +917,7 @@ msgstr "BACK"
 msgid "Back a step"
 msgstr "Back a step"
 
-#: components/overlays/how-to-play-arcade.tsx:188
+#: components/overlays/how-to-play-adventure.tsx:188
 msgid "Bandits carry stores rather than a granary: clearing a road sometimes pays a loaf and a half, which is worth having and is never worth walking past a village for."
 msgstr "Bandits carry stores rather than a granary: clearing a road sometimes pays a loaf and a half, which is worth having and is never worth walking past a village for."
 
@@ -1070,7 +1070,7 @@ msgid "CHALLENGE CLOSES IN"
 msgstr "CHALLENGE CLOSES IN"
 
 #: components/overlays/admin-challenges.tsx:55
-#: components/overlays/admin-overlay.tsx:243
+#: components/overlays/admin-overlay.tsx:257
 #: components/overlays/admin-sessions.tsx:57
 #: components/overlays/player-profile-overlay.tsx:309
 #: lib/how-to-play-sections.ts:33
@@ -1119,7 +1119,7 @@ msgstr "CLAIM"
 msgid "CLEAR"
 msgstr "CLEAR"
 
-#: modes/definitions/arcade.ts:20
+#: modes/definitions/adventure.ts:20
 msgid "Climb the way, or fall back."
 msgstr "Climb the way, or fall back."
 
@@ -1132,10 +1132,10 @@ msgstr "clock = time left ÷ ring"
 #: components/overlays/compare-overlay.tsx:318
 #: components/overlays/email-code-modal.tsx:193
 #: components/overlays/modal-card.tsx:305
-#: components/overlays/next-vote-dialog.tsx:47
 #: components/overlays/next-vote-results-dialog.tsx:81
-#: components/overlays/rating-overlay.tsx:180
 #: components/overlays/share-modal.tsx:125
+#: components/overlays/vote-finish.tsx:35
+#: components/overlays/vote-finish.tsx:46
 msgid "CLOSE"
 msgstr "CLOSE"
 
@@ -1164,7 +1164,7 @@ msgstr "Comfortable. Comfort is how boards change hands."
 msgid "COMPARE WITH ME"
 msgstr "COMPARE WITH ME"
 
-#: components/overlays/admin-visibility-picker.tsx:167
+#: components/overlays/admin-visibility-picker.tsx:171
 #: components/overlays/email-code-modal.tsx:27
 msgid "CONFIRM"
 msgstr "CONFIRM"
@@ -1194,7 +1194,7 @@ msgstr "CONNECT TO THE INTERNET TO PLAY WITH FRIENDS"
 msgid "CONNOISSEUR"
 msgstr "CONNOISSEUR"
 
-#: components/game/arcade-paused.tsx:54
+#: components/game/adventure-paused.tsx:54
 #: components/overlays/multiplayer-menu.tsx:44
 #: components/overlays/paused-overlay.tsx:244
 msgid "CONTINUE"
@@ -1216,8 +1216,8 @@ msgstr "CREATE"
 msgid "CREATE ROOM"
 msgstr "CREATE ROOM"
 
-#: components/game/arcade-over.tsx:62
-#: components/game/arcade-paused.tsx:50
+#: components/game/adventure-over.tsx:62
+#: components/game/adventure-paused.tsx:50
 msgid "CROSSROADS DEEP"
 msgstr "CROSSROADS DEEP"
 
@@ -1237,7 +1237,7 @@ msgstr "Dec"
 msgid "DECEMBER"
 msgstr "DECEMBER"
 
-#: components/overlays/how-to-play-arcade.tsx:33
+#: components/overlays/how-to-play-adventure.tsx:33
 msgid "Dial any target at the crossroad and you take that way. The ways you refused wither behind you."
 msgstr "Dial any target at the crossroad and you take that way. The ways you refused wither behind you."
 
@@ -1257,8 +1257,8 @@ msgstr "Display value × row × column"
 msgid "Do something nobody thought to ask for."
 msgstr "Do something nobody thought to ask for."
 
-#: components/overlays/admin-feature.tsx:122
-#: components/overlays/admin-overlay.tsx:213
+#: components/overlays/admin-feature.tsx:171
+#: components/overlays/admin-overlay.tsx:227
 #: components/overlays/admin-person.tsx:187
 #: components/overlays/admin-role.tsx:123
 #: components/overlays/news-archive-overlay.tsx:43
@@ -1293,7 +1293,7 @@ msgstr "EARLY BIRD"
 msgid "EASY"
 msgstr "EASY"
 
-#: components/overlays/how-to-play-arcade.tsx:209
+#: components/overlays/how-to-play-adventure.tsx:209
 msgid "Eat the last of them and the empty row starts to pulse: you are starving, and a heart goes every five seconds until you eat."
 msgstr "Eat the last of them and the empty row starts to pulse: you are starving, and a heart goes every five seconds until you eat."
 
@@ -1314,7 +1314,7 @@ msgstr "EMPTY THE ROW IN ONE DRAG"
 msgid "ENABLE"
 msgstr "ENABLE"
 
-#: components/game/arcade-paused.tsx:63
+#: components/game/adventure-paused.tsx:63
 #: components/overlays/paused-overlay.tsx:280
 msgid "END RUN"
 msgstr "END RUN"
@@ -1377,15 +1377,15 @@ msgstr "Every row you lose here, you lost first on a board."
 msgid "Every so often a challenge appears at the top of the start screen: a game of Nine with the rules changed, on for a while and then gone. Everyone plays the same one, and finishing in the top three wins a medal nothing can take back."
 msgstr "Every so often a challenge appears at the top of the start screen: a game of Nine with the rules changed, on for a while and then gone. Everyone plays the same one, and finishing in the top three wins a medal nothing can take back."
 
-#: components/overlays/how-to-play-arcade.tsx:95
+#: components/overlays/how-to-play-adventure.tsx:95
 msgid "Every target is a village with a name, and the country between them is drawn as you climb: farmland, then forest, then hills, then mountains."
 msgstr "Every target is a village with a name, and the country between them is drawn as you climb: farmland, then forest, then hills, then mountains."
 
-#: components/overlays/how-to-play-arcade.tsx:62
+#: components/overlays/how-to-play-adventure.tsx:62
 msgid "Every village holds out for its own length of time, and the ring drawn around its number is what is left of it. They are not the same: the one you want may be the one about to go."
 msgstr "Every village holds out for its own length of time, and the ring drawn around its number is what is left of it. They are not the same: the one you want may be the one about to go."
 
-#: components/overlays/admin-feature.tsx:211
+#: components/overlays/admin-feature.tsx:262
 msgid "Everybody sees this feature, whatever a role or an override says."
 msgstr "Everybody sees this feature, whatever a role or an override says."
 
@@ -1430,7 +1430,7 @@ msgid "FAST START"
 msgstr "FAST START"
 
 #: components/overlays/admin-access.tsx:44
-#: components/overlays/admin-overlay.tsx:225
+#: components/overlays/admin-overlay.tsx:239
 #: components/overlays/admin-person.tsx:192
 msgid "FEATURES"
 msgstr "FEATURES"
@@ -1451,7 +1451,7 @@ msgstr "FEBRUARY"
 msgid "FEEDBACK"
 msgstr "FEEDBACK"
 
-#: components/game/arcade-over.tsx:47
+#: components/game/adventure-over.tsx:47
 msgid "FELL"
 msgstr "FELL"
 
@@ -1548,7 +1548,7 @@ msgstr "FIRST HIT"
 msgid "FIRST RUN"
 msgstr "FIRST RUN"
 
-#: components/overlays/how-to-play-arcade.tsx:151
+#: components/overlays/how-to-play-adventure.tsx:151
 msgid "Flatten every tower and the village is yours — the walls come down, a heart comes back, up to three again, and you eat your fill."
 msgstr "Flatten every tower and the village is yours — the walls come down, a heart comes back, up to three again, and you eat your fill."
 
@@ -1560,7 +1560,7 @@ msgstr "FLAWLESS TEN"
 msgid "FLOOR"
 msgstr "FLOOR"
 
-#: components/overlays/admin-overlay.tsx:320
+#: components/overlays/admin-overlay.tsx:334
 msgid "Fortune"
 msgstr "Fortune"
 
@@ -1618,7 +1618,7 @@ msgstr "GAP"
 msgid "Get a notification when a rival takes your record or your lead."
 msgstr "Get a notification when a rival takes your record or your lead."
 
-#: components/overlays/how-to-play-arcade.tsx:89
+#: components/overlays/how-to-play-adventure.tsx:89
 msgid "Get dragged back off the first crossroad and you fall into the mouth, and the run is over."
 msgstr "Get dragged back off the first crossroad and you fall into the mouth, and the run is over."
 
@@ -1675,7 +1675,7 @@ msgstr "HEADLINER"
 msgid "HEARD BACK"
 msgstr "HEARD BACK"
 
-#: components/game/arcade-over.tsx:47
+#: components/game/adventure-over.tsx:47
 msgid "HELD"
 msgstr "HELD"
 
@@ -1695,7 +1695,7 @@ msgstr "HELP US SEE THE ROUGH EDGES"
 msgid "Hi <0/>, let's multiply"
 msgstr "Hi <0/>, let's multiply"
 
-#: components/overlays/admin-overlay.tsx:138
+#: components/overlays/admin-overlay.tsx:145
 msgid "hidden"
 msgstr "hidden"
 
@@ -1744,17 +1744,17 @@ msgstr "holding"
 msgid "HOLDING"
 msgstr "HOLDING"
 
-#: components/game/arcade-over.tsx:72
+#: components/game/adventure-over.tsx:72
 #: components/overlays/game-over-home.tsx:37
 msgid "HOME"
 msgstr "HOME"
 
-#: components/overlays/rating-overlay.tsx:141
+#: components/overlays/rating-overlay.tsx:142
 msgid "HOW DID IT END?"
 msgstr "HOW DID IT END?"
 
-#: components/game/arcade-dawn.tsx:127
-#: components/overlays/arcade-teaser.tsx:147
+#: components/game/adventure-dawn.tsx:127
+#: components/overlays/adventure-teaser.tsx:147
 msgid "How far can you go?"
 msgstr "How far can you go?"
 
@@ -1763,7 +1763,7 @@ msgstr "How far can you go?"
 msgid "HOW TO PLAY"
 msgstr "HOW TO PLAY"
 
-#: components/overlays/rating-overlay.tsx:143
+#: components/overlays/rating-overlay.tsx:144
 msgid "HOW WAS IT?"
 msgstr "HOW WAS IT?"
 
@@ -1857,7 +1857,7 @@ msgstr "JOIN ROOM"
 msgid "JOIN WITH CODE"
 msgstr "JOIN WITH CODE"
 
-#: components/overlays/admin-overlay.tsx:177
+#: components/overlays/admin-overlay.tsx:184
 msgid "joined"
 msgstr "joined"
 
@@ -1918,7 +1918,7 @@ msgid "KEY = ROW × COLUMN × DIGIT"
 msgstr "KEY = ROW × COLUMN × DIGIT"
 
 #: components/overlays/admin-knowledge.tsx:33
-#: components/overlays/admin-overlay.tsx:316
+#: components/overlays/admin-overlay.tsx:330
 msgid "KNOWLEDGE"
 msgstr "KNOWLEDGE"
 
@@ -1962,7 +1962,7 @@ msgstr "LANGUAGE"
 msgid "LAST"
 msgstr "LAST"
 
-#: components/overlays/admin-challenges.tsx:262
+#: components/overlays/admin-challenges.tsx:266
 msgid "Last {ago}"
 msgstr "Last {ago}"
 
@@ -2002,7 +2002,7 @@ msgstr "LEAVE GAME"
 msgid "Leave the board empty — clear every target standing on it."
 msgstr "Leave the board empty — clear every target standing on it."
 
-#: components/overlays/admin-overlay.tsx:282
+#: components/overlays/admin-overlay.tsx:296
 msgid "left"
 msgstr "left"
 
@@ -2010,7 +2010,7 @@ msgstr "left"
 msgid "Let a target’s ring run out and you lose one too — precision still has a clock."
 msgstr "Let a target’s ring run out and you lose one too — precision still has a clock."
 
-#: components/game/arcade-dawn.tsx:112
+#: components/game/adventure-dawn.tsx:112
 msgid "LET THE ADVENTURE BEGIN"
 msgstr "LET THE ADVENTURE BEGIN"
 
@@ -2091,7 +2091,7 @@ msgstr "May"
 msgid "MAY"
 msgstr "MAY"
 
-#: components/overlays/admin-overlay.tsx:322
+#: components/overlays/admin-overlay.tsx:336
 msgid "Mechanics"
 msgstr "Mechanics"
 
@@ -2108,7 +2108,7 @@ msgid "MENU"
 msgstr "MENU"
 
 #: components/overlays/admin-messages.tsx:43
-#: components/overlays/admin-overlay.tsx:296
+#: components/overlays/admin-overlay.tsx:310
 msgid "MESSAGES"
 msgstr "MESSAGES"
 
@@ -2189,7 +2189,7 @@ msgstr "Never lose your scores"
 msgid "Never miss an update"
 msgstr "Never miss an update"
 
-#: components/overlays/admin-challenges.tsx:260
+#: components/overlays/admin-challenges.tsx:264
 msgid "Never run"
 msgstr "Never run"
 
@@ -2211,7 +2211,7 @@ msgstr "NEW ROLE"
 msgid "NEXT"
 msgstr "NEXT"
 
-#: components/overlays/admin-challenges.tsx:258
+#: components/overlays/admin-challenges.tsx:262
 msgid "Next {opens}"
 msgstr "Next {opens}"
 
@@ -2269,7 +2269,7 @@ msgstr "No features in the database."
 msgid "No figures. See the error above."
 msgstr "No figures. See the error above."
 
-#: components/overlays/admin-challenges.tsx:318
+#: components/overlays/admin-challenges.tsx:322
 #: components/overlays/admin-sessions.tsx:356
 msgid "No filters are on."
 msgstr "No filters are on."
@@ -2302,7 +2302,7 @@ msgstr "No remarks yet."
 msgid "NO ROLE"
 msgstr "NO ROLE"
 
-#: components/overlays/admin-feature.tsx:232
+#: components/overlays/admin-feature.tsx:283
 msgid "No role's stack holds this feature."
 msgstr "No role's stack holds this feature."
 
@@ -2395,11 +2395,11 @@ msgstr "NOBODY PLAYED"
 msgid "Nobody played last week. The boards are exactly where you left them."
 msgstr "Nobody played last week. The boards are exactly where you left them."
 
-#: components/overlays/admin-feature.tsx:257
+#: components/overlays/admin-feature.tsx:308
 msgid "Nobody reaches this feature."
 msgstr "Nobody reaches this feature."
 
-#: components/overlays/admin-feature.tsx:209
+#: components/overlays/admin-feature.tsx:260
 msgid "Nobody sees this feature, whatever a role or an override says."
 msgstr "Nobody sees this feature, whatever a role or an override says."
 
@@ -2419,7 +2419,7 @@ msgstr "Not close, not nearly. Go and play."
 msgid "Not everywhere, though. [W] held [BOARD] every day of the week."
 msgstr "Not everywhere, though. [W] held [BOARD] every day of the week."
 
-#: components/overlays/admin-feature.tsx:135
+#: components/overlays/admin-feature.tsx:184
 msgid "not in this build"
 msgstr "not in this build"
 
@@ -2432,9 +2432,9 @@ msgid "Not much happened. [A] took [N] of the [P] days anyone turned up for."
 msgstr "Not much happened. [A] took [N] of the [P] days anyone turned up for."
 
 #: components/game/step-up-toast.tsx:115
-#: components/overlays/rating-overlay.tsx:180
 #: components/overlays/tutorial-done-modal.tsx:114
 #: components/overlays/tutorial-offer-modal.tsx:95
+#: components/overlays/vote-finish.tsx:46
 msgid "NOT NOW"
 msgstr "NOT NOW"
 
@@ -2446,7 +2446,7 @@ msgstr "Not planned."
 msgid "NOT PUBLISHED"
 msgstr "NOT PUBLISHED"
 
-#: components/overlays/admin-challenges.tsx:266
+#: components/overlays/admin-challenges.tsx:270
 msgid "Not rated"
 msgstr "Not rated"
 
@@ -2470,7 +2470,7 @@ msgstr "Not the same weight class. They are still finding the dial."
 msgid "Not your fault. The error has been reported — try again, and if it keeps happening, reload the page."
 msgstr "Not your fault. The error has been reported — try again, and if it keeps happening, reload the page."
 
-#: components/overlays/admin-feature.tsx:161
+#: components/overlays/admin-feature.tsx:213
 msgid "NOTE"
 msgstr "NOTE"
 
@@ -2486,7 +2486,7 @@ msgstr "Nothing all-time moved. Every record standing on Monday was still standi
 msgid "Nothing announced yet."
 msgstr "Nothing announced yet."
 
-#: components/overlays/admin-challenges.tsx:320
+#: components/overlays/admin-challenges.tsx:324
 #: components/overlays/admin-sessions.tsx:360
 msgid "Nothing in these states."
 msgstr "Nothing in these states."
@@ -2495,7 +2495,7 @@ msgstr "Nothing in these states."
 msgid "Nothing is waiting for an answer."
 msgstr "Nothing is waiting for an answer."
 
-#: components/overlays/admin-overlay.tsx:151
+#: components/overlays/admin-overlay.tsx:158
 msgid "Nothing on now"
 msgstr "Nothing on now"
 
@@ -2722,7 +2722,7 @@ msgstr "OPTIONS"
 msgid "OR RESTORE YOUR PROFILE"
 msgstr "OR RESTORE YOUR PROFILE"
 
-#: components/overlays/how-to-play-arcade.tsx:157
+#: components/overlays/how-to-play-adventure.tsx:157
 msgid "Out of hearts and the run is over. That and the mouth are the only two ways one ends."
 msgstr "Out of hearts and the run is over. That and the mouth are the only two ways one ends."
 
@@ -2747,7 +2747,7 @@ msgstr "Pause without reaching"
 msgid "peak"
 msgstr "peak"
 
-#: components/overlays/admin-feature.tsx:236
+#: components/overlays/admin-feature.tsx:287
 msgid "PEOPLE"
 msgstr "PEOPLE"
 
@@ -2780,7 +2780,7 @@ msgstr "Pick “With friends” on the start screen. Create a game and share the
 "\n"
 "Everyone dials the same ten targets, one at a time, on their own grid. There are no lives — every target scores, and how it scores is the mode the host picked:"
 
-#: components/overlays/how-to-play-arcade.tsx:29
+#: components/overlays/how-to-play-adventure.tsx:29
 msgid "Pick ADVENTURE on the start screen. The dial is the same dial — but the targets are not scattered any more. Two to four of them hang at the ends of ways out of the crossroad you are standing on, and the one you dial is the one you walk."
 msgstr "Pick ADVENTURE on the start screen. The dial is the same dial — but the targets are not scattered any more. Two to four of them hang at the ends of ways out of the crossroad you are standing on, and the one you dial is the one you walk."
 
@@ -2797,8 +2797,8 @@ msgstr "PLACED"
 msgid "PLAN SESSION"
 msgstr "PLAN SESSION"
 
-#: components/overlays/admin-overlay.tsx:153
-#: components/overlays/admin-overlay.tsx:161
+#: components/overlays/admin-overlay.tsx:160
+#: components/overlays/admin-overlay.tsx:168
 msgid "planned"
 msgstr "planned"
 
@@ -2818,7 +2818,7 @@ msgstr "Play a full room — four players, the most one holds."
 msgid "Play a Hard board."
 msgstr "Play a Hard board."
 
-#: components/game/arcade-over.tsx:66
+#: components/game/adventure-over.tsx:66
 #: components/overlays/game-over-overlay.tsx:358
 #: components/overlays/multiplayer-game-over.tsx:188
 msgid "PLAY AGAIN"
@@ -2856,7 +2856,7 @@ msgstr "Play Trainee, Accuracy and Speed."
 msgid "Play with two hands, a thumb to each side of the grid. Reaching across for every button is time the ring is already spending."
 msgstr "Play with two hands, a thumb to each side of the grid. Reaching across for every button is time the ring is already spending."
 
-#: components/overlays/admin-overlay.tsx:174
+#: components/overlays/admin-overlay.tsx:181
 msgid "played"
 msgstr "played"
 
@@ -2892,7 +2892,7 @@ msgstr "PREVIEW"
 msgid "PREVIEW AS"
 msgstr "PREVIEW AS"
 
-#: components/overlays/admin-overlay.tsx:135
+#: components/overlays/admin-overlay.tsx:142
 msgid "private"
 msgstr "private"
 
@@ -2908,7 +2908,7 @@ msgstr "profiles"
 msgid "Profiles, all time"
 msgstr "Profiles, all time"
 
-#: components/overlays/admin-overlay.tsx:132
+#: components/overlays/admin-overlay.tsx:139
 msgid "public"
 msgstr "public"
 
@@ -2933,7 +2933,7 @@ msgstr "ramp(x) = x × ({floor} + {slack} × 0.5 ^ (hits ÷ {halfLife}))"
 msgid "RATED {0}/9"
 msgstr "RATED {0}/9"
 
-#: components/overlays/admin-challenges.tsx:268
+#: components/overlays/admin-challenges.tsx:272
 msgid "Rated {average}"
 msgstr "Rated {average}"
 
@@ -2945,7 +2945,7 @@ msgstr "RATED {average}"
 msgid "Reach 25 hits in one run before losing a life."
 msgstr "Reach 25 hits in one run before losing a life."
 
-#: components/overlays/how-to-play-arcade.tsx:136
+#: components/overlays/how-to-play-adventure.tsx:136
 msgid "Reach a tower’s number by the shortest route there is and the whole tower comes down at once, however many hits it had left. Waste a move getting there and you only chip it. Reading the wall is worth more than hurrying at it."
 msgstr "Reach a tower’s number by the shortest route there is and the whole tower comes down at once, however many hits it had left. Waste a move getting there and you only chip it. Reading the wall is worth more than hurrying at it."
 
@@ -3049,7 +3049,7 @@ msgstr "RLS"
 msgid "ROLE"
 msgstr "ROLE"
 
-#: components/overlays/admin-feature.tsx:220
+#: components/overlays/admin-feature.tsx:271
 msgid "ROLES"
 msgstr "ROLES"
 
@@ -3094,7 +3094,7 @@ msgstr "Run finished 02:00–03:59, phone clock"
 msgid "Run finished on 1 April, phone calendar"
 msgstr "Run finished on 1 April, phone calendar"
 
-#: components/overlays/admin-overlay.tsx:171
+#: components/overlays/admin-overlay.tsx:178
 msgid "runs"
 msgstr "runs"
 
@@ -3114,7 +3114,7 @@ msgstr "RUNS A DAY"
 msgid "RUNS BY MODE"
 msgstr "RUNS BY MODE"
 
-#: components/overlays/arcade-teaser.tsx:136
+#: components/overlays/adventure-teaser.tsx:136
 msgid "Same dial, new adventures. Set out on the path of multiplication and conquest."
 msgstr "Same dial, new adventures. Set out on the path of multiplication and conquest."
 
@@ -3217,7 +3217,7 @@ msgstr "SECOND CANDIDATE"
 msgid "Second, for now."
 msgstr "Second, for now."
 
-#: components/overlays/admin-overlay.tsx:321
+#: components/overlays/admin-overlay.tsx:335
 msgid "Secrets"
 msgstr "Secrets"
 
@@ -3230,7 +3230,7 @@ msgid "See the better way"
 msgstr "See the better way"
 
 #: components/overlays/admin-answer-dialog.tsx:97
-#: components/overlays/rating-overlay.tsx:210
+#: components/overlays/rating-overlay.tsx:204
 msgid "SEND"
 msgstr "SEND"
 
@@ -3343,8 +3343,8 @@ msgid "Skill inside a single run: a long streak, the top multiplier, a stretch w
 msgstr "Skill inside a single run: a long streak, the top multiplier, a stretch without losing a life."
 
 #: components/overlays/nickname-modal.tsx:142
-#: components/overlays/rating-overlay.tsx:217
-#: components/overlays/rating-overlay.tsx:249
+#: components/overlays/rating-overlay.tsx:211
+#: components/overlays/rating-overlay.tsx:243
 msgid "SKIP"
 msgstr "SKIP"
 
@@ -3360,7 +3360,7 @@ msgstr "SLIPSTREAM"
 msgid "So you can get your profile back on another phone."
 msgstr "So you can get your profile back on another phone."
 
-#: components/overlays/how-to-play-arcade.tsx:41
+#: components/overlays/how-to-play-adventure.tsx:41
 msgid "Some roads have bandits on them, and nothing says so the first time. The hero is stopped partway along and a band of them closes in from every side, each carrying a number — dial one to cut that man down. They come in off the edges of the screen, so the whole band can be read before the nearest of them arrives. Let one reach you and it costs a heart, and you are driven back to the crossroad you set off from. Clear the road and you walk on, and it may be carrying food or a heart for you."
 msgstr "Some roads have bandits on them, and nothing says so the first time. The hero is stopped partway along and a band of them closes in from every side, each carrying a number — dial one to cut that man down. They come in off the edges of the screen, so the whole band can be read before the nearest of them arrives. Let one reach you and it costs a heart, and you are driven back to the crossroad you set off from. Clear the road and you walk on, and it may be carrying food or a heart for you."
 
@@ -3443,7 +3443,7 @@ msgstr "START GAME"
 msgid "START TUTORIAL"
 msgstr "START TUTORIAL"
 
-#: components/overlays/how-to-play-arcade.tsx:215
+#: components/overlays/how-to-play-adventure.tsx:215
 msgid "Starving stops nothing else. The clock still runs, the dial still listens and the ways are still there — so an empty row is a reason to hurry toward walls, not a reason the run is over."
 msgstr "Starving stops nothing else. The clock still runs, the dial still listens and the ways are still there — so an empty row is a reason to hurry toward walls, not a reason the run is over."
 
@@ -3488,7 +3488,7 @@ msgstr "STORM"
 msgid "Streak — consecutive perfect plays multiply your points ×2 → ×4 → ×8. One imperfect hit and you start again."
 msgstr "Streak — consecutive perfect plays multiply your points ×2 → ×4 → ×8. One imperfect hit and you start again."
 
-#: components/game/arcade-strike.tsx:77
+#: components/game/adventure-strike.tsx:77
 #: components/overlays/challenge-modal.tsx:221
 #: components/overlays/knowledge-mechanics.tsx:118
 msgid "STRIKE"
@@ -3728,7 +3728,7 @@ msgstr "The dial tells you more at a glance.\n"
 msgid "THE EAGLE"
 msgstr "THE EAGLE"
 
-#: components/overlays/how-to-play-arcade.tsx:196
+#: components/overlays/how-to-play-adventure.tsx:196
 msgid "The fight itself costs nothing to stand in. Dialling at towers and warriors leaves the loaves exactly as they were when the walls closed."
 msgstr "The fight itself costs nothing to stand in. Dialling at towers and warriors leaves the loaves exactly as they were when the walls closed."
 
@@ -3740,7 +3740,7 @@ msgstr "The gap is not a gap. It is a floor and a ceiling."
 msgid "THE GOAL"
 msgstr "THE GOAL"
 
-#: components/overlays/how-to-play-arcade.tsx:122
+#: components/overlays/how-to-play-adventure.tsx:122
 msgid "The hero halts well short of the gate, with the walls across the top of the screen and open ground between. Every tower still standing carries a number, and so does every warrior who comes out of the gate."
 msgstr "The hero halts well short of the gate, with the walls across the top of the screen and open ground between. Every tower still standing carries a number, and so does every warrior who comes out of the gate."
 
@@ -3752,7 +3752,7 @@ msgstr "The hit that leaves the board empty counts double."
 msgid "The keys go dark. Count in your head."
 msgstr "The keys go dark. Count in your head."
 
-#: components/overlays/how-to-play-arcade.tsx:202
+#: components/overlays/how-to-play-adventure.tsx:202
 msgid "The loaves tell you before they run out. Down to one and it turns orange; down to half of one and it turns red, which is one more careful walk and no careless ones."
 msgstr "The loaves tell you before they run out. Down to one and it turns orange; down to half of one and it turns red, which is one more careful walk and no careless ones."
 
@@ -3760,7 +3760,7 @@ msgstr "The loaves tell you before they run out. Down to one and it turns orange
 msgid "THE LONG WAY"
 msgstr "THE LONG WAY"
 
-#: components/overlays/how-to-play-arcade.tsx:101
+#: components/overlays/how-to-play-adventure.tsx:101
 msgid "The map turns as you walk, to keep you pointed forward. Tap the compass in the corner if you would rather north stayed at the top of the screen — it remembers whichever you chose."
 msgstr "The map turns as you walk, to keep you pointed forward. Tap the compass in the corner if you would rather north stayed at the top of the screen — it remembers whichever you chose."
 
@@ -3938,7 +3938,7 @@ msgstr "This profile could not be loaded."
 msgid "THIS PROFILE MOVED TO ANOTHER PHONE"
 msgstr "THIS PROFILE MOVED TO ANOTHER PHONE"
 
-#: components/overlays/admin-feature.tsx:154
+#: components/overlays/admin-feature.tsx:206
 msgid "This screen. It stays private: it cannot be hidden or made public."
 msgstr "This screen. It stays private: it cannot be hidden or made public."
 
@@ -4128,7 +4128,7 @@ msgstr "UP A RUNG"
 msgid "VILLAGES"
 msgstr "VILLAGES"
 
-#: components/overlays/admin-feature.tsx:140
+#: components/overlays/admin-feature.tsx:189
 msgid "VISIBILITY"
 msgstr "VISIBILITY"
 
@@ -4160,11 +4160,11 @@ msgstr "WAITING FOR HOST"
 msgid "WAITING FOR OTHERS…"
 msgstr "WAITING FOR OTHERS…"
 
-#: components/game/arcade-over.tsx:47
+#: components/game/adventure-over.tsx:47
 msgid "WALL"
 msgstr "WALL"
 
-#: components/overlays/how-to-play-arcade.tsx:143
+#: components/overlays/how-to-play-adventure.tsx:143
 msgid "Warriors leave the gate one at a time, and faster the longer the fight drags on. Dial a warrior’s number and he is gone. Let one reach you and it costs a heart. There is no way out of a siege but winning it, so look at the walls before you dial that way."
 msgstr "Warriors leave the gate one at a time, and faster the longer the fight drags on. Dial a warrior’s number and he is gone. Let one reach you and it costs a heart. There is no way out of a siege but winning it, so look at the walls before you dial that way."
 
@@ -4200,7 +4200,7 @@ msgstr "WEIGHT = ROW ORDER × COLUMN ORDER"
 msgid "WHAT DID YOU PULL OFF?"
 msgstr "WHAT DID YOU PULL OFF?"
 
-#: components/overlays/rating-overlay.tsx:194
+#: components/overlays/rating-overlay.tsx:188
 msgid "What made it good or bad?"
 msgstr "What made it good or bad?"
 
@@ -4217,7 +4217,7 @@ msgstr "WHAT’S NEW IN THE GAME?"
 msgid "WHAT’S ON YOUR MIND?"
 msgstr "WHAT’S ON YOUR MIND?"
 
-#: components/overlays/how-to-play-arcade.tsx:83
+#: components/overlays/how-to-play-adventure.tsx:83
 msgid "When the red reaches you it drags you back one crossroad — and the ways you find there are the ones you left."
 msgstr "When the red reaches you it drags you back one crossroad — and the ways you find there are the ones you left."
 

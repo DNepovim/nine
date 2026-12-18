@@ -1,23 +1,23 @@
 // What is on ADVENTURE's map this frame: the ways out of where the hero stands, the trail
 // behind, the villages at their ends, the roads with men on them, a strike's far way, and
 // the way the hero is on. Pure — worked out from the run each render, and drawn by
-// `ArcadeSheet`.
+// `AdventureSheet`.
 
 import { isOneOf } from 'narrowland'
 
 import type { BudState } from '@/components/game/way-bud'
 import type { StemState } from '@/components/game/way-stem'
+import { STAGGER_MS, TRAIL_DEPTH } from '@/constants/adventure'
 import { AMBUSH_ALONG } from '@/constants/ambush'
-import { STAGGER_MS, TRAIL_DEPTH } from '@/constants/arcade'
-import type { ArcadePhase, ArcadeRun } from '@/hooks/use-arcade-run'
+import type { AdventurePhase, AdventureRun } from '@/hooks/use-adventure-run'
 import {
   mouthStub,
   pointsOf,
   splineFor,
   splinePoint,
   type Spline,
-} from '@/lib/arcade-layout'
-import { idSeed } from '@/machines/arcade'
+} from '@/lib/adventure-layout'
+import { idSeed } from '@/machines/adventure'
 
 // How much of the sheet a village's name needs to itself before a neighbour's would cross
 // it. The label is a serif at 9pt and at most thirteen characters, which comes to about this.
@@ -32,7 +32,7 @@ const FADES = [1, 0.45, 0.2] as const
 // place it fought from. `over` is in it for that second ending, because a run that died in a
 // siege died there and the card goes up over the ground it died on. A run that ended any
 // other way never matches: there is no way in for it to be drawn on. See `travelling`.
-const AT_THE_GATE: readonly ArcadePhase[] = [
+const AT_THE_GATE: readonly AdventurePhase[] = [
   'closing',
   'siege',
   'taken',
@@ -44,7 +44,7 @@ const AT_THE_GATE: readonly ArcadePhase[] = [
 // is drawn on a spline out of the one behind it. A walk and a strike, and the four beats of
 // an ambush — which is a walk stopped in the middle, fought over, and then either finished
 // or given up.
-const ON_A_WAY: readonly ArcadePhase[] = [
+const ON_A_WAY: readonly AdventurePhase[] = [
   'walk',
   'rocket',
   'springing',
@@ -80,12 +80,12 @@ const CREEP = {
   driven: null,
   overrun: null,
   over: 'held',
-} as const satisfies Record<ArcadePhase, 'running' | 'held' | null>
+} as const satisfies Record<AdventurePhase, 'running' | 'held' | null>
 
 // SVG ids are global in react-native-svg, and a crossroad id carries dots. One place that
 // turns one into the other, so two ways can never share a gradient.
 const gradientFor = (id: string): string =>
-  `arcade-way-${id.replace(/\./g, '-') || 'first'}`
+  `adventure-way-${id.replace(/\./g, '-') || 'first'}`
 
 type StemSpec = {
   key: string
@@ -127,7 +127,7 @@ export function canvasOf({
   pitch,
   standoff,
 }: {
-  run: ArcadeRun
+  run: AdventureRun
   pitch: number
   // Where along its way the hero holds for a fight — see `frameFor`.
   standoff: number
@@ -362,4 +362,4 @@ export function canvasOf({
   }
 }
 
-export type ArcadeCanvas = ReturnType<typeof canvasOf>
+export type AdventureCanvas = ReturnType<typeof canvasOf>

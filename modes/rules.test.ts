@@ -380,7 +380,7 @@ describe('colors and descriptions', () => {
   // accuracy rather than at the first mode.
   it('mode gradient stops chain correctly (end of N = start of N+1)', () => {
     expect(gradientOf('accuracy')[1]).toBe(gradientOf('speed')[0])
-    expect(gradientOf('speed')[1]).toBe(gradientOf('arcade')[0])
+    expect(gradientOf('speed')[1]).toBe(gradientOf('adventure')[0])
     expect(descriptionOf('speed').message?.length ?? 0).toBeGreaterThan(0)
   })
 

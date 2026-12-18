@@ -291,7 +291,7 @@ export function parseSavedRun(value: unknown): SavedRun | null {
   const { mode, difficulty } = value
   // A mode nothing is registered under is a run that cannot be put back: a challenge
   // whose window closed while the app was shut, or a mode a later build removed. Nor can
-  // a mode on another engine — arcade keeps its own run, and this machine would resolve
+  // a mode on another engine — adventure keeps its own run, and this machine would resolve
   // it to somebody else's rules. Either way the player lands on the intro, which is
   // where every launch used to land.
   if (typeof mode !== 'string' || !isModeId(mode)) return null

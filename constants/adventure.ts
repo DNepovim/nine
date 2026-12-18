@@ -1,4 +1,4 @@
-// Arcade's timings and sizes, in one table because the screen, the ways, the buds and the
+// Adventure's timings and sizes, in one table because the screen, the ways, the buds and the
 // hero all have to agree about them: the canvas drifts for exactly as long as the hero
 // walks, and the chosen bud is absorbed in exactly that time too. A beat tuned in one
 // place and not the others would read as three things happening at once rather than as one
@@ -8,10 +8,10 @@
 // takes to leave. The leaving overlaps the first bloom underneath it — the words fade off
 // *into* the opening crossroad rather than clearing the screen and handing it over.
 //
-// The one unhurried beat in arcade, and deliberately so: everything after it is answered
+// The one unhurried beat in adventure, and deliberately so: everything after it is answered
 // against a clock, and a card that was gone before it had been read would be a cut dressed
 // up as an opening. Long enough to be read, to hold, and to drift — see
-// components/game/arcade-dawn.tsx, which spreads its own movement across exactly this.
+// components/game/adventure-dawn.tsx, which spreads its own movement across exactly this.
 export const DAWN_MS = 2400
 export const DAWN_OUT_MS = 560
 

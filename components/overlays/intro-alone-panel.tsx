@@ -3,7 +3,7 @@ import { useMemo } from 'react'
 import { View } from 'react-native'
 import type { SharedValue } from 'react-native-reanimated'
 
-import { ArcadeTeaser } from '@/components/overlays/arcade-teaser'
+import { AdventureTeaser } from '@/components/overlays/adventure-teaser'
 import { ChallengeCard } from '@/components/overlays/challenge-card'
 import { DifficultySelector } from '@/components/overlays/difficulty-selector'
 import { HighScores } from '@/components/overlays/high-scores'
@@ -15,7 +15,7 @@ import type { SessionCard } from '@/lib/challenge-session'
 import type { OpenSession } from '@/lib/session-board'
 import type { VoteOption } from '@/lib/session-ratings'
 import {
-  ARCADE_TEASER,
+  ADVENTURE_TEASER,
   MODE_ORDER,
   SCORED_MODES,
   traitsOf,
@@ -23,11 +23,11 @@ import {
   type ModeId,
 } from '@/modes'
 
-// The mode pills this screen shows, in order: the player's three, then ARCADE.
+// The mode pills this screen shows, in order: the player's three, then ADVENTURE.
 //
-// ARCADE is last and is everyone's. For whoever holds the `arcade` flag it is a door; for
+// ADVENTURE is last and is everyone's. For whoever holds the `adventure` flag it is a door; for
 // everyone else it is a teaser wearing SOON, with PLAY GAME dead under it and a card in
-// the slot below saying what is coming — see ArcadeTeaser. It was hidden from everyone
+// the slot below saying what is coming — see AdventureTeaser. It was hidden from everyone
 // else for a while, on the grounds that a tab which does nothing is the first row to cut.
 // A tab that *says* something is not that tab: the promise was already made the first time
 // a player saw the badge, and answering it is cheaper than withdrawing it.
@@ -39,7 +39,7 @@ import {
 // say about a challenge. It also buys something structural, which is that `openModes`
 // stays a synchronous read of a compiled registry: a session lives on the server, and a
 // pill driven by one would have made this list wait on a request.
-const introModes = (): ModeId[] => [...MODE_ORDER, 'arcade']
+const introModes = (): ModeId[] => [...MODE_ORDER, 'adventure']
 
 // The intro's ALONE panel: a live challenge's card, the mode pills, the difficulty, and
 // whatever the focused pill has under it. See `MenuOverlay`, which pages between this and
@@ -49,7 +49,7 @@ export function IntroAlonePanel({
   focused,
   onFocus,
   gradPhase,
-  showArcade,
+  showAdventure,
   gameMode,
   difficulty,
   onSetDifficulty,
@@ -67,7 +67,7 @@ export function IntroAlonePanel({
   focused: ModeId
   onFocus: (mode: ModeId) => void
   gradPhase: SharedValue<number>
-  showArcade: boolean
+  showAdventure: boolean
   gameMode: ModeId
   difficulty: Difficulty
   onSetDifficulty: (difficulty: Difficulty) => void
@@ -89,15 +89,15 @@ export function IntroAlonePanel({
   const { card: challenge, reckon: reckonChallenge } = useSessionCard()
   const modeItems = useMemo(() => introModes(), [])
   const badges: Partial<Record<string, string>> = useMemo(
-    () => ({ arcade: showArcade ? ARCADE_TEASER.devTag : ARCADE_TEASER.tag }),
-    [showArcade],
+    () => ({ adventure: showAdventure ? ADVENTURE_TEASER.devTag : ADVENTURE_TEASER.tag }),
+    [showAdventure],
   )
 
   return (
     <>
       {/* Panel 0: ALONE */}
       {/* overflow: 'hidden' of its own — the shared row's clip only bounds the
-        two panels together, so ARCADE's SOON badge, which deliberately hangs
+        two panels together, so ADVENTURE's SOON badge, which deliberately hangs
         past its own tab (see CornerBadge), was free to cross from this panel's
         space into WITH FRIENDS' once this one slid off to make room for it. */}
       {/* One gap between every row of this panel, rather than each row
@@ -130,7 +130,7 @@ export function IntroAlonePanel({
           badges={badges}
           onSelect={onFocus}
         />
-        {/* Arcade shows no difficulty. It tightens as a run climbs, which is a
+        {/* Adventure shows no difficulty. It tightens as a run climbs, which is a
           difficulty that moves rather than one picked up front — and asking for
           a three-way choice before the player has any idea what the mode is was
           a dial set in the dark. */}
@@ -143,11 +143,11 @@ export function IntroAlonePanel({
           />
         )}
         {/* Trainee's half of this slot: no board to show, so it teaches
-          instead. Arcade fills the same slot, but only for a player who cannot
+          instead. Adventure fills the same slot, but only for a player who cannot
           open it yet — for whoever holds the flag it stays empty, because a
           crossroad explains itself and they are two taps from one. */}
         {traitsOf(focused).coached && <ModeTips />}
-        {focused === 'arcade' && !showArcade && <ArcadeTeaser />}
+        {focused === 'adventure' && !showAdventure && <AdventureTeaser />}
         {/* Who has been taking this board lately, then where it stands now —
           both about the board the pills above just picked. */}
         {isOneOf(focused, SCORED_MODES) && (
