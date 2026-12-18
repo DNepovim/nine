@@ -54,7 +54,7 @@ jobs:
       # which keeps this on an LTS major rather than following whatever ships next.
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '>=26.15.1'
           cache: pnpm
 
       - name: Install dependencies

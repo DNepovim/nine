@@ -171,7 +171,7 @@ Work is tracked as local ticket files in `.claude/tickets/<id>.md` (gitignored; 
 - **Always write a ticket as `#<id>`** (`#9`, not "ticket 9" or "9"). The `ticket-pane` mod turns every `#<id>` in chat into a link, and pressing it opens that ticket's detail in the cairn sidebar. An id written any other way is not clickable.
 - **Start with `cairn up`** (`~/projects/cairn/bin/cairn up`): it opens the sidebar and starts Claude Code with the mod and this `#<id>` rule already in place.
 - **If a session was started some other way, check that the mod is loaded** (the `/cairn` command exists, and `~/.claude/cairn-nine/state.json` appears once a ticket is mentioned). If not, link it into this session's mod folder, never copy it: `ln -s /Users/dominik/projects/cairn/claude-plugin/ticket-pane ~/.claude-personal/dev-mods/<session id>/ticket-pane` (the session id is in the scratchpad path), or start Claude Code with `--plugin-dir /Users/dominik/projects/cairn/claude-plugin/ticket-pane`.
-- A ticket's `status` is moved by the main chat only (`queued → shaping → spec → ready → building → review → accept → shipping → done`); `accept` means it waits for the user.
+- A ticket's `status` is moved by the main chat only (`queued → shaping → spec → ready → building → review → accept → shipping → done`); `accept` means it waits for the user, and is presented the same turn in the `accept` dialog (cairn skill `accept`, one `AskUserQuestion` question per ticket), never left as a status line.
 
 ## Commands
 

@@ -26,7 +26,7 @@ concurrency:
 # this on an LTS major rather than following `latest` onto whatever ships next.
 defaults:
   tools:
-    node: 22
+    node: 26.15.1
 
 # The static gate — lint, Prettier, types, Knip, tests, i18n — and the dependency
 # audit both live in GitHub Actions, where the minutes are free: checks.yml holds

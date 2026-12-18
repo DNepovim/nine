@@ -24,7 +24,7 @@ on:
 # this on an LTS major rather than following `latest` onto whatever ships next.
 defaults:
   tools:
-    node: 22
+    node: 26.15.1
 
 jobs:
   deploy:

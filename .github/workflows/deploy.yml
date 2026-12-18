@@ -48,7 +48,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '>=26.15.1'
 
       # Reads pnpm-lock.yaml, so no install is needed to answer the question.
       - name: Audit
@@ -69,7 +69,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: '>=26.15.1'
 
       # `--ref` ships the remote branch tip, not this checkout — so if someone
       # pushed while the gate was running, EAS would build a commit nothing here
