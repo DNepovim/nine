@@ -14,11 +14,13 @@
 //
 // Both ends below FORT_CHANCE, and that is the balance between the two fights rather than a
 // guess: a walled village is announced before it is chosen and an ambush is not, so the
-// unannounced one has to be the rarer. The first stage is well below it again — with two to
-// four ways to a fan and the guards in `openCrossroad` on top, a sixth comes to an ambush
-// about every twentieth leg, which is a road that bites often enough to be learned from and
-// seldom enough that an early run is mostly walking.
-export const AMBUSH_CHANCE_ONE = 0.16
+// unannounced one has to be the rarer.
+//
+// The first stage holds no road at all. A first run has the siege to learn, and a fight that
+// comes unannounced on top of it was one thing too many; the ambush is what a later stage
+// adds. Only the first stage exists today, so until stages advance no run meets one —
+// the code and its tests stay, the tests handing `openCrossroad` a chance of their own.
+export const AMBUSH_CHANCE_ONE = 0
 export const AMBUSH_CHANCE_FULL = 0.4
 
 // How many bandits are standing on a road, at the first stage and at the last.

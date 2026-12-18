@@ -61,7 +61,7 @@ msgstr ""
 "\n"
 "Čas od času se nahoře na úvodní obrazovce objeví výzva a vedle ní odpočet. Je to Nine s něčím změněným — a pokaždé s něčím jiným."
 
-#: components/overlays/how-to-play-arcade.tsx:204
+#: components/overlays/how-to-play-arcade.tsx:223
 msgid ""
 "\n"
 "How deep you got is the whole score: every way costs about the same number of moves, so what you are choosing is where to go, not what is cheaper. Villages taken is counted beside it on the cards, but it is a tally rather than points. There is no difficulty to pick — the clock tightens the deeper you climb, which is the only one the mode has."
@@ -77,13 +77,13 @@ msgstr ""
 "\n"
 "Tlačítko vpravo dole (řádek 3 × sloupec 3 = 9) proto hýbe součtem ve velkých skocích, zatímco to vlevo nahoře (1 × 1 = 1) ho posune přesně o svou číslici — ideální na doladění posledních bodů."
 
-#: components/overlays/how-to-play-arcade.tsx:106
+#: components/overlays/how-to-play-arcade.tsx:117
 msgid ""
 "\n"
-"Some villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back; clearing a road of bandits sometimes does."
+"Some villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back."
 msgstr ""
 "\n"
-"Některé vesnice mají hradby a obě jsou nakreslené jako dvě různá místa: otevřená vesnice je hrstka domů, kostel a radnice a nic kolem, opevněná je tmavý kruh hradeb s věží v každém rohu a praporem nad ním. Zamíříš-li k hradbám, dovnitř nevejdeš. Dobudeš ji. Pod nápisem DOBRODRUŽSTVÍ jsou na liště tři srdce a obléhání je nejrychlejší způsob, jak je utratit. Za dobytou vesnici se jedno vždycky vrátí, za cestu vyčištěnou od lupičů někdy."
+"Některé vesnice mají hradby a obě jsou nakreslené jako dvě různá místa: otevřená vesnice je hrstka domů, kostel a radnice a nic kolem, opevněná je tmavý kruh hradeb s věží v každém rohu a praporem nad ním. Zamíříš-li k hradbám, dovnitř nevejdeš. Dobudeš ji. Pod nápisem DOBRODRUŽSTVÍ jsou na liště tři srdce a obléhání je nejrychlejší způsob, jak je utratit. Za dobytou vesnici se jedno vždycky vrátí."
 
 #: components/overlays/how-to-play-controls.tsx:24
 msgid ""
@@ -101,7 +101,7 @@ msgstr ""
 "\n"
 "Plocha nad číselníkem, kde se objevují cíle, má dvě vlastní zkratky: dvojitým klepnutím hru pozastavíš a podržením na tři vteřiny ji začneš znovu na stejném žebříčku."
 
-#: components/overlays/how-to-play-arcade.tsx:164
+#: components/overlays/how-to-play-arcade.tsx:176
 msgid ""
 "\n"
 "The hero eats. The five loaves beside the hearts are the stores, and every way you walk eats into them — half a loaf when you dialled the target in the fewest moves there are, a whole one when you wasted most of them, so the tidy route is the one that keeps you fed. Getting dragged back costs a whole loaf too."
@@ -112,6 +112,10 @@ msgstr ""
 #: lib/winnings-lines.ts:100
 msgid " and [B] with [S]"
 msgstr " a [B] se skóre [S]"
+
+#: components/overlays/how-to-play-arcade.tsx:118
+msgid " Clearing a road of bandits sometimes does too."
+msgstr " Za cestu vyčištěnou od lupičů občas taky."
 
 #: lib/empty-board.ts:43
 msgid "— A QUIET WEEK FOR THE QUICK —"
@@ -576,7 +580,7 @@ msgstr "Rekord je vždycky jen půjčený — dřív nebo později ti ho někdo 
 msgid "A REPLY"
 msgstr "ODPOVĚĎ"
 
-#: components/overlays/how-to-play-arcade.tsx:43
+#: components/overlays/how-to-play-arcade.tsx:52
 msgid "A road you were driven off is marked with crossed sabres from then on, so you can see the toll before you choose it again. The men you cut down stay down, so the second run at it is a shorter fight — and a road cleared is clear for the rest of the run."
 msgstr "Cesta, ze které tě zahnali, je od té chvíle označená zkříženými šavlemi, takže vidíš, kolik si řekne, dřív než ji vybereš znovu. Lupiči, které skolíš, zůstanou ležet, takže druhý pokus je kratší boj — a vyčištěná cesta zůstane čistá do konce hry."
 
@@ -616,17 +620,17 @@ msgstr "Tenká lišta nad hrou teď ukazuje tvoje maximum na tomhle žebříčku
 msgid "A tie, which is the one result neither of you wanted."
 msgstr "Remíza — jediný výsledek, který nechtěl ani jeden z vás."
 
-#: components/overlays/how-to-play-arcade.tsx:117
+#: components/overlays/how-to-play-arcade.tsx:129
 msgid "A tower takes a few hits, and a hit means arriving at its number. Every hit it survives it takes a new number, so a tower is several journeys across the dial rather than one answer found and then repeated."
 msgstr "Věž snese několik zásahů a zásah znamená dojít na její číslo. Po každém zásahu, který přežije, dostane číslo nové, takže věž je několik cest přes číselník, ne jedna odpověď, kterou stačí zopakovat."
 
-#: components/overlays/how-to-play-arcade.tsx:58
+#: components/overlays/how-to-play-arcade.tsx:69
 msgid "A village whose ring runs out withers off the fan, taking the way to it with it, and stops answering the dial. The others stay — you are only dragged back when the last of them gives up, which is what the red creeping along the way behind you is counting down to."
 msgstr "Vesnici, které dojde kruh, to odvane z vějíře i s cestou, která k ní vedla, a přestane odpovídat číselníku. Ostatní zůstávají. Zpátky tě to stáhne, až se vzdá ta poslední, a právě k tomu odpočítává červená, která se plíží po cestě za tebou."
 
-#: components/overlays/how-to-play-arcade.tsx:168
-msgid "A walled village is the only full meal on the map. Take one and all five loaves come back — which is why a hungry run has to go looking for a fight rather than away from one. Bandits carry stores rather than a granary: clearing a road sometimes pays a loaf and a half, which is worth having and is never worth walking past a village for."
-msgstr "Opevněná vesnice je jediné plné jídlo na mapě. Dobudeš ji a všech pět chlebů je zpátky — proto hladová hra musí hledat boj, ne se mu vyhýbat. Lupiči vozí zásoby, ne sýpku: vyčištěná cesta občas vynese chleba a půl, což se hodí, ale nikdy to nestojí za to, abys kvůli tomu minul vesnici."
+#: components/overlays/how-to-play-arcade.tsx:180
+msgid "A walled village is the only full meal on the map. Take one and all five loaves come back — which is why a hungry run has to go looking for a fight rather than away from one."
+msgstr "Opevněná vesnice je jediné plné jídlo na mapě. Dobudeš ji a všech pět chlebů je zpátky — proto hladová hra musí hledat boj, ne se mu vyhýbat."
 
 #: lib/recap-lines.ts:92
 msgid "A week of two. [A] [N], [B] [M], and not much between them."
@@ -823,7 +827,7 @@ msgstr "ANALYTICS"
 msgid "ANSWER"
 msgstr "ANSWER"
 
-#: components/overlays/how-to-play-arcade.tsx:66
+#: components/overlays/how-to-play-arcade.tsx:77
 msgid "Answer while most of that clock is still full and you strike: the hero does not stop at the next crossroad, it rockets through and lands one deeper."
 msgstr "Odpověz, dokud je většina toho času ještě plná, a trefíš sérii: hrdina se na další křižovatce nezastaví, proletí jí a přistane o jednu hlouběji."
 
@@ -895,7 +899,7 @@ msgstr "PRŮM PŘES"
 msgid "AVG SPD"
 msgstr "PRŮM RYCH"
 
-#: components/game/arcade-over.tsx:49
+#: components/game/arcade-over.tsx:47
 #: components/overlays/admin-access.tsx:117
 #: components/overlays/admin-challenges.tsx:288
 #: components/overlays/admin-knowledge.tsx:50
@@ -912,6 +916,10 @@ msgstr "ZPĚT"
 #: components/game/tutorial-stepper.tsx:119
 msgid "Back a step"
 msgstr "O krok zpět"
+
+#: components/overlays/how-to-play-arcade.tsx:188
+msgid "Bandits carry stores rather than a granary: clearing a road sometimes pays a loaf and a half, which is worth having and is never worth walking past a village for."
+msgstr "Lupiči vozí zásoby, ne sýpku: vyčištěná cesta občas vynese chleba a půl, což se hodí, ale nikdy to nestojí za to, abys kvůli tomu minul vesnici."
 
 #: lib/recap-lines.ts:61
 msgid "Barely a week — [P] days played. [A] had [N] of those to themselves."
@@ -1208,7 +1216,7 @@ msgstr "CREATE"
 msgid "CREATE ROOM"
 msgstr "VYTVOŘIT HRU"
 
-#: components/game/arcade-over.tsx:64
+#: components/game/arcade-over.tsx:62
 #: components/game/arcade-paused.tsx:50
 msgid "CROSSROADS DEEP"
 msgstr "DOSAŽENÁ HLOUBKA"
@@ -1229,7 +1237,7 @@ msgstr "12."
 msgid "DECEMBER"
 msgstr "prosince"
 
-#: components/overlays/how-to-play-arcade.tsx:26
+#: components/overlays/how-to-play-arcade.tsx:33
 msgid "Dial any target at the crossroad and you take that way. The ways you refused wither behind you."
 msgstr "Vytoč na křižovatce kterýkoli cíl a vydáš se jeho cestou. Cesty, které nevybereš, za tebou uvadnou."
 
@@ -1285,7 +1293,7 @@ msgstr "RANNÍ PTÁČE"
 msgid "EASY"
 msgstr "LEHKÁ"
 
-#: components/overlays/how-to-play-arcade.tsx:190
+#: components/overlays/how-to-play-arcade.tsx:209
 msgid "Eat the last of them and the empty row starts to pulse: you are starving, and a heart goes every five seconds until you eat."
 msgstr "Sněz poslední z nich a prázdná řada začne pulzovat: hladovíš a každých pět sekund přijdeš o srdce, dokud se nenajíš."
 
@@ -1369,11 +1377,11 @@ msgstr "Každý řádek, který tu ztrácíš, jsi nejdřív ztratil na žebří
 msgid "Every so often a challenge appears at the top of the start screen: a game of Nine with the rules changed, on for a while and then gone. Everyone plays the same one, and finishing in the top three wins a medal nothing can take back."
 msgstr "Čas od času se nahoře na úvodní obrazovce objeví výzva: Nine se změněnými pravidly, na chvíli, a pak je pryč. Hrají ji všichni stejnou a kdo skončí v první trojce, získá medaili, o kterou už nepřijde."
 
-#: components/overlays/how-to-play-arcade.tsx:84
+#: components/overlays/how-to-play-arcade.tsx:95
 msgid "Every target is a village with a name, and the country between them is drawn as you climb: farmland, then forest, then hills, then mountains."
 msgstr "Každý cíl je vesnice se jménem a krajina mezi nimi se kreslí, jak stoupáš: nejdřív pole, pak les, pak kopce a nakonec hory."
 
-#: components/overlays/how-to-play-arcade.tsx:51
+#: components/overlays/how-to-play-arcade.tsx:62
 msgid "Every village holds out for its own length of time, and the ring drawn around its number is what is left of it. They are not the same: the one you want may be the one about to go."
 msgstr "Každá vesnice vydrží jinak dlouho a kruh kolem jejího čísla ukazuje, kolik jí zbývá. Nejsou stejné: ta, kterou chceš, může být právě na odchodu."
 
@@ -1443,7 +1451,7 @@ msgstr "února"
 msgid "FEEDBACK"
 msgstr "ZPĚTNÁ VAZBA"
 
-#: components/game/arcade-over.tsx:49
+#: components/game/arcade-over.tsx:47
 msgid "FELL"
 msgstr "PÁD"
 
@@ -1540,7 +1548,7 @@ msgstr "PRVNÍ ZÁSAH"
 msgid "FIRST RUN"
 msgstr "PRVNÍ HRA"
 
-#: components/overlays/how-to-play-arcade.tsx:139
+#: components/overlays/how-to-play-arcade.tsx:151
 msgid "Flatten every tower and the village is yours — the walls come down, a heart comes back, up to three again, and you eat your fill."
 msgstr "Sraz všechny věže a vesnice je tvoje — hradby padnou, vrátí se ti jedno srdce, zase až na tři, a najíš se do syta."
 
@@ -1610,7 +1618,7 @@ msgstr "GAP"
 msgid "Get a notification when a rival takes your record or your lead."
 msgstr "Dáme ti vědět, když ti soupeř vezme rekord nebo vedení."
 
-#: components/overlays/how-to-play-arcade.tsx:78
+#: components/overlays/how-to-play-arcade.tsx:89
 msgid "Get dragged back off the first crossroad and you fall into the mouth, and the run is over."
 msgstr "Když tě to stáhne z první křižovatky, spadneš do jícnu a hra končí."
 
@@ -1667,7 +1675,7 @@ msgstr "HLAVNÍ HVĚZDA"
 msgid "HEARD BACK"
 msgstr "PŘIŠLA ODPOVĚĎ"
 
-#: components/game/arcade-over.tsx:49
+#: components/game/arcade-over.tsx:47
 msgid "HELD"
 msgstr "DRŽÍ"
 
@@ -2714,7 +2722,7 @@ msgstr "NASTAVENÍ"
 msgid "OR RESTORE YOUR PROFILE"
 msgstr "NEBO OBNOV PROFIL"
 
-#: components/overlays/how-to-play-arcade.tsx:145
+#: components/overlays/how-to-play-arcade.tsx:157
 msgid "Out of hearts and the run is over. That and the mouth are the only two ways one ends."
 msgstr "Dojdou-li srdce, hra končí. Spolu s jícnem jsou to jediné dva konce, které hra má."
 
@@ -2772,7 +2780,7 @@ msgstr "Na úvodní obrazovce zvol „S přáteli“. Vytvoř hru a sdílej čty
 "\n"
 "Všichni vytáčejí stejných deset cílů, jeden po druhém, každý na vlastní mřížce. Životy tu nejsou — body dává každý cíl a jak, to určuje režim, který vybral hostitel:"
 
-#: components/overlays/how-to-play-arcade.tsx:22
+#: components/overlays/how-to-play-arcade.tsx:29
 msgid "Pick ADVENTURE on the start screen. The dial is the same dial — but the targets are not scattered any more. Two to four of them hang at the ends of ways out of the crossroad you are standing on, and the one you dial is the one you walk."
 msgstr "Na úvodní obrazovce zvol DOBRODRUŽSTVÍ. Číselník je pořád stejný — jenže cíle už nejsou rozesety po ploše. Dva až čtyři z nich visí na koncích cest, které vedou z křižovatky, na níž stojíš, a vydáš se tou, kterou vytočíš."
 
@@ -2810,7 +2818,7 @@ msgstr "Zahraj si v plné místnosti — čtyři hráči, víc se jich nevejde."
 msgid "Play a Hard board."
 msgstr "Zahraj si na Těžkém žebříčku."
 
-#: components/game/arcade-over.tsx:68
+#: components/game/arcade-over.tsx:66
 #: components/overlays/game-over-overlay.tsx:358
 #: components/overlays/multiplayer-game-over.tsx:188
 msgid "PLAY AGAIN"
@@ -2937,7 +2945,7 @@ msgstr "PRŮMĚR {average}"
 msgid "Reach 25 hits in one run before losing a life."
 msgstr "Dosáhni v jedné hře 25 zásahů, než přijdeš o život."
 
-#: components/overlays/how-to-play-arcade.tsx:124
+#: components/overlays/how-to-play-arcade.tsx:136
 msgid "Reach a tower’s number by the shortest route there is and the whole tower comes down at once, however many hits it had left. Waste a move getting there and you only chip it. Reading the wall is worth more than hurrying at it."
 msgstr "Dojdi na číslo věže nejkratší možnou cestou a celá věž se zboří naráz, ať jí zbývalo zásahů kolik chtělo. Promarníš po cestě tah a jen ji odštípneš. Číst hradby se vyplatí víc než na ně spěchat."
 
@@ -3352,7 +3360,7 @@ msgstr "ZÁVĚTŘÍ"
 msgid "So you can get your profile back on another phone."
 msgstr "Ať si profil můžeš obnovit i na jiném telefonu."
 
-#: components/overlays/how-to-play-arcade.tsx:32
+#: components/overlays/how-to-play-arcade.tsx:41
 msgid "Some roads have bandits on them, and nothing says so the first time. The hero is stopped partway along and a band of them closes in from every side, each carrying a number — dial one to cut that man down. They come in off the edges of the screen, so the whole band can be read before the nearest of them arrives. Let one reach you and it costs a heart, and you are driven back to the crossroad you set off from. Clear the road and you walk on, and it may be carrying food or a heart for you."
 msgstr "Na některých cestách číhají lupiči a napoprvé to nic neprozradí. Hrdina se zastaví v půli cesty a banda se k němu stahuje ze všech stran, každý s číslem — vytoč ho a lupič padne. Přicházejí od okrajů obrazovky, takže si celou bandu přečteš dřív, než k tobě dorazí ten nejbližší. Když tě některý dostihne, stojí tě to srdce a zažene tě zpátky na křižovatku, ze které jsi vyšel. Vyčisti cestu a půjdeš dál — a možná u sebe měli jídlo nebo srdce pro tebe."
 
@@ -3435,7 +3443,7 @@ msgstr "SPUSTIT HRU"
 msgid "START TUTORIAL"
 msgstr "SPUSTIT TUTORIÁL"
 
-#: components/overlays/how-to-play-arcade.tsx:196
+#: components/overlays/how-to-play-arcade.tsx:215
 msgid "Starving stops nothing else. The clock still runs, the dial still listens and the ways are still there — so an empty row is a reason to hurry toward walls, not a reason the run is over."
 msgstr "Hladovění nezastaví nic jiného. Čas běží, číselník poslouchá a cesty jsou pořád na místě — prázdná řada je tedy důvod, proč pospíšit k hradbám, ne důvod, proč je hra u konce."
 
@@ -3720,7 +3728,7 @@ msgstr "Číselník toho na první pohled řekne víc.\n"
 msgid "THE EAGLE"
 msgstr "OREL"
 
-#: components/overlays/how-to-play-arcade.tsx:177
+#: components/overlays/how-to-play-arcade.tsx:196
 msgid "The fight itself costs nothing to stand in. Dialling at towers and warriors leaves the loaves exactly as they were when the walls closed."
 msgstr "Samotný boj nic nestojí. Volání na věže a válečníky nechá chleby přesně tak, jak byly, když se hradby zavřely."
 
@@ -3732,9 +3740,9 @@ msgstr "Tohle není mezera. Tohle je podlaha a strop."
 msgid "THE GOAL"
 msgstr "CÍL HRY"
 
-#: components/overlays/how-to-play-arcade.tsx:110
-msgid "The hero halts well short of the gate, with the walls across the top of the screen and open ground between. Every tower on them carries a number, and so does every warrior who comes out of the gate."
-msgstr "Hrdina se zastaví hodně před branou, hradby se táhnou přes horní okraj obrazovky a mezi vámi je otevřené pole. Každá věž na nich nese číslo a stejně tak každý válečník, který vyjde z brány."
+#: components/overlays/how-to-play-arcade.tsx:122
+msgid "The hero halts well short of the gate, with the walls across the top of the screen and open ground between. Every tower still standing carries a number, and so does every warrior who comes out of the gate."
+msgstr "Hrdina se zastaví hodně před branou, hradby se táhnou přes horní okraj obrazovky a mezi vámi je otevřené pole. Každá věž, která ještě stojí, nese číslo a stejně tak každý válečník, který vyjde z brány."
 
 #: lib/strike-rule.ts:32
 msgid "The hit that leaves the board empty counts double."
@@ -3744,7 +3752,7 @@ msgstr "Zásah, po kterém zůstane mřížka prázdná, se počítá dvakrát."
 msgid "The keys go dark. Count in your head."
 msgstr "Tlačítka zhasnou. Počítej v hlavě."
 
-#: components/overlays/how-to-play-arcade.tsx:183
+#: components/overlays/how-to-play-arcade.tsx:202
 msgid "The loaves tell you before they run out. Down to one and it turns orange; down to half of one and it turns red, which is one more careful walk and no careless ones."
 msgstr "Chleby ti dají vědět dřív, než dojdou. Při jednom zoranžoví, při půlce zčervenají — to je ještě jedna opatrná cesta a žádná nedbalá."
 
@@ -3752,7 +3760,7 @@ msgstr "Chleby ti dají vědět dřív, než dojdou. Při jednom zoranžoví, p�
 msgid "THE LONG WAY"
 msgstr "OKLIKOU"
 
-#: components/overlays/how-to-play-arcade.tsx:90
+#: components/overlays/how-to-play-arcade.tsx:101
 msgid "The map turns as you walk, to keep you pointed forward. Tap the compass in the corner if you would rather north stayed at the top of the screen — it remembers whichever you chose."
 msgstr "Mapa se otáčí podle toho, kam jdeš, aby tě držela čelem vpřed. Pokud chceš mít sever raději nahoře, klepni na kompas v rohu — pamatuje si tvou volbu."
 
@@ -4152,11 +4160,11 @@ msgstr "ČEKÁ SE NA HOSTITELE"
 msgid "WAITING FOR OTHERS…"
 msgstr "ČEKÁ SE NA OSTATNÍ…"
 
-#: components/game/arcade-over.tsx:49
+#: components/game/arcade-over.tsx:47
 msgid "WALL"
 msgstr "ZEĎ"
 
-#: components/overlays/how-to-play-arcade.tsx:131
+#: components/overlays/how-to-play-arcade.tsx:143
 msgid "Warriors leave the gate one at a time, and faster the longer the fight drags on. Dial a warrior’s number and he is gone. Let one reach you and it costs a heart. There is no way out of a siege but winning it, so look at the walls before you dial that way."
 msgstr "Válečníci vycházejí z brány po jednom, a čím déle boj trvá, tím rychleji. Vytoč číslo válečníka a je pryč. Když tě některý dostihne, stojí tě to srdce. Z obléhání se nedá odejít jinak než vítězstvím, takže si hradby prohlédni dřív, než tou cestou zamíříš."
 
@@ -4209,7 +4217,7 @@ msgstr "CO JE VE HŘE NOVÉHO?"
 msgid "WHAT’S ON YOUR MIND?"
 msgstr "CO MÁŠ NA SRDCI?"
 
-#: components/overlays/how-to-play-arcade.tsx:72
+#: components/overlays/how-to-play-arcade.tsx:83
 msgid "When the red reaches you it drags you back one crossroad — and the ways you find there are the ones you left."
 msgstr "Až k tobě červená dojde, stáhne tě o jednu křižovatku zpět — a čekají tam tytéž cesty jako předtím."
 
