@@ -123,12 +123,16 @@ function Option({
 export function AdminVisibilityPicker({
   visibility,
   disabled = false,
+  confirming = false,
   onConfirm,
 }: {
   // What the server holds now.
   visibility: Visibility
-  // The protected key, or a write still in flight.
+  // The protected key: nothing here may be pressed.
   disabled?: boolean
+  // A confirm still in flight. Shuts CONFIRM only — the options stay live, so a press on
+  // one is never the press that landed on a dimmed control and has to be made again.
+  confirming?: boolean
   // Called with the chosen position once CONFIRM is pressed. The picker does not write —
   // the screen owns the write, the optimistic value and the read-back.
   onConfirm: (next: Visibility) => void
@@ -160,7 +164,7 @@ export function AdminVisibilityPicker({
         // Shut while the answer on screen is the answer the server already holds: there
         // is nothing to confirm, and a live button there would report a write that
         // changed nothing.
-        disabled={disabled || chosen === visibility}
+        disabled={disabled || confirming || chosen === visibility}
         onPress={() => {
           onConfirm(chosen)
         }}

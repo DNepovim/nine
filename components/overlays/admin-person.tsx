@@ -209,12 +209,12 @@ export function AdminPerson({
               key: row.key,
               leads: false,
               faded: locked,
-              onPress:
-                locked || pending.has(row.key)
-                  ? undefined
-                  : () => {
-                      void toggle(row)
-                    },
+              disabled: pending.has(row.key),
+              onPress: locked
+                ? undefined
+                : () => {
+                    void toggle(row)
+                  },
               cells: [
                 <AdminTick on={isOn(source)} />,
                 featureLabel(row.key),

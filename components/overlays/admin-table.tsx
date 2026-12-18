@@ -72,6 +72,10 @@ export type AdminTableRow = {
   // Kept but past — an expired session, a message already answered. Still pressable: a
   // row nobody needs to read is still a row somebody needs to open.
   faded?: boolean
+  // Pressable, but not right now — a write for this row still in flight. Said here rather
+  // than by leaving `onPress` off, which drew a plain `View` in the pressable's place and
+  // remounted the row on the tap and again when the write landed.
+  disabled?: boolean
   // A second line under the row, spanning the whole of it: the warning on a row this
   // build has never heard of, the note under a feature, the text of a message. Inside the
   // row's own press target, so a field living here still takes its own taps first.
@@ -227,7 +231,12 @@ function Row({
   return row.onPress === undefined || rowId === undefined ? (
     <View className={shell}>{body}</View>
   ) : (
-    <TrackedPressable id={rowId} onPress={row.onPress} className={shell}>
+    <TrackedPressable
+      id={rowId}
+      onPress={row.onPress}
+      disabled={row.disabled}
+      className={shell}
+    >
       {body}
     </TrackedPressable>
   )
