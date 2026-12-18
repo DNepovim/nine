@@ -61,7 +61,7 @@ msgstr ""
 "\n"
 "Every so often a challenge appears at the top of the start screen, with a clock running down beside it. It is a game of Nine with something changed — and what has changed is different every time."
 
-#: components/overlays/how-to-play-arcade.tsx:204
+#: components/overlays/how-to-play-arcade.tsx:223
 msgid ""
 "\n"
 "How deep you got is the whole score: every way costs about the same number of moves, so what you are choosing is where to go, not what is cheaper. Villages taken is counted beside it on the cards, but it is a tally rather than points. There is no difficulty to pick — the clock tightens the deeper you climb, which is the only one the mode has."
@@ -77,13 +77,13 @@ msgstr ""
 "\n"
 "So the bottom-right button (row 3 × column 3 = 9) moves the total in big leaps, while the top-left (1 × 1 = 1) nudges it by exactly its digit — perfect for fine-tuning the last few points."
 
-#: components/overlays/how-to-play-arcade.tsx:106
+#: components/overlays/how-to-play-arcade.tsx:117
 msgid ""
 "\n"
-"Some villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back; clearing a road of bandits sometimes does."
+"Some villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back."
 msgstr ""
 "\n"
-"Some villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back; clearing a road of bandits sometimes does."
+"Some villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back."
 
 #: components/overlays/how-to-play-controls.tsx:24
 msgid ""
@@ -101,7 +101,7 @@ msgstr ""
 "\n"
 "The space above the dial, where targets appear, has two shortcuts of its own: tap it twice to pause, or hold it for three seconds to restart the run on the same board."
 
-#: components/overlays/how-to-play-arcade.tsx:164
+#: components/overlays/how-to-play-arcade.tsx:176
 msgid ""
 "\n"
 "The hero eats. The five loaves beside the hearts are the stores, and every way you walk eats into them — half a loaf when you dialled the target in the fewest moves there are, a whole one when you wasted most of them, so the tidy route is the one that keeps you fed. Getting dragged back costs a whole loaf too."
@@ -112,6 +112,10 @@ msgstr ""
 #: lib/winnings-lines.ts:100
 msgid " and [B] with [S]"
 msgstr " and [B] with [S]"
+
+#: components/overlays/how-to-play-arcade.tsx:118
+msgid " Clearing a road of bandits sometimes does too."
+msgstr " Clearing a road of bandits sometimes does too."
 
 #: lib/empty-board.ts:43
 msgid "— A QUIET WEEK FOR THE QUICK —"
@@ -576,7 +580,7 @@ msgstr "A record is only ever lent — someone takes it back eventually. Achieve
 msgid "A REPLY"
 msgstr "A REPLY"
 
-#: components/overlays/how-to-play-arcade.tsx:43
+#: components/overlays/how-to-play-arcade.tsx:52
 msgid "A road you were driven off is marked with crossed sabres from then on, so you can see the toll before you choose it again. The men you cut down stay down, so the second run at it is a shorter fight — and a road cleared is clear for the rest of the run."
 msgstr "A road you were driven off is marked with crossed sabres from then on, so you can see the toll before you choose it again. The men you cut down stay down, so the second run at it is a shorter fight — and a road cleared is clear for the rest of the run."
 
@@ -616,17 +620,17 @@ msgstr "A thin line above the game now shows your best on this board next to tod
 msgid "A tie, which is the one result neither of you wanted."
 msgstr "A tie, which is the one result neither of you wanted."
 
-#: components/overlays/how-to-play-arcade.tsx:117
+#: components/overlays/how-to-play-arcade.tsx:129
 msgid "A tower takes a few hits, and a hit means arriving at its number. Every hit it survives it takes a new number, so a tower is several journeys across the dial rather than one answer found and then repeated."
 msgstr "A tower takes a few hits, and a hit means arriving at its number. Every hit it survives it takes a new number, so a tower is several journeys across the dial rather than one answer found and then repeated."
 
-#: components/overlays/how-to-play-arcade.tsx:58
+#: components/overlays/how-to-play-arcade.tsx:69
 msgid "A village whose ring runs out withers off the fan, taking the way to it with it, and stops answering the dial. The others stay — you are only dragged back when the last of them gives up, which is what the red creeping along the way behind you is counting down to."
 msgstr "A village whose ring runs out withers off the fan, taking the way to it with it, and stops answering the dial. The others stay — you are only dragged back when the last of them gives up, which is what the red creeping along the way behind you is counting down to."
 
-#: components/overlays/how-to-play-arcade.tsx:168
-msgid "A walled village is the only full meal on the map. Take one and all five loaves come back — which is why a hungry run has to go looking for a fight rather than away from one. Bandits carry stores rather than a granary: clearing a road sometimes pays a loaf and a half, which is worth having and is never worth walking past a village for."
-msgstr "A walled village is the only full meal on the map. Take one and all five loaves come back — which is why a hungry run has to go looking for a fight rather than away from one. Bandits carry stores rather than a granary: clearing a road sometimes pays a loaf and a half, which is worth having and is never worth walking past a village for."
+#: components/overlays/how-to-play-arcade.tsx:180
+msgid "A walled village is the only full meal on the map. Take one and all five loaves come back — which is why a hungry run has to go looking for a fight rather than away from one."
+msgstr "A walled village is the only full meal on the map. Take one and all five loaves come back — which is why a hungry run has to go looking for a fight rather than away from one."
 
 #: lib/recap-lines.ts:92
 msgid "A week of two. [A] [N], [B] [M], and not much between them."
@@ -823,7 +827,7 @@ msgstr "ANALYTICS"
 msgid "ANSWER"
 msgstr "ANSWER"
 
-#: components/overlays/how-to-play-arcade.tsx:66
+#: components/overlays/how-to-play-arcade.tsx:77
 msgid "Answer while most of that clock is still full and you strike: the hero does not stop at the next crossroad, it rockets through and lands one deeper."
 msgstr "Answer while most of that clock is still full and you strike: the hero does not stop at the next crossroad, it rockets through and lands one deeper."
 
@@ -895,7 +899,7 @@ msgstr "AVG ACC"
 msgid "AVG SPD"
 msgstr "AVG SPD"
 
-#: components/game/arcade-over.tsx:49
+#: components/game/arcade-over.tsx:47
 #: components/overlays/admin-access.tsx:117
 #: components/overlays/admin-challenges.tsx:288
 #: components/overlays/admin-knowledge.tsx:50
@@ -912,6 +916,10 @@ msgstr "BACK"
 #: components/game/tutorial-stepper.tsx:119
 msgid "Back a step"
 msgstr "Back a step"
+
+#: components/overlays/how-to-play-arcade.tsx:188
+msgid "Bandits carry stores rather than a granary: clearing a road sometimes pays a loaf and a half, which is worth having and is never worth walking past a village for."
+msgstr "Bandits carry stores rather than a granary: clearing a road sometimes pays a loaf and a half, which is worth having and is never worth walking past a village for."
 
 #: lib/recap-lines.ts:61
 msgid "Barely a week — [P] days played. [A] had [N] of those to themselves."
@@ -1188,7 +1196,7 @@ msgstr "CONNOISSEUR"
 msgid "CONTINUE"
 msgstr "CONTINUE"
 
-#: components/game/game-layer.tsx:151
+#: components/game/game-layer.tsx:154
 msgid "Continue the tutorial"
 msgstr "Continue the tutorial"
 
@@ -1204,7 +1212,7 @@ msgstr "CREATE"
 msgid "CREATE ROOM"
 msgstr "CREATE ROOM"
 
-#: components/game/arcade-over.tsx:64
+#: components/game/arcade-over.tsx:62
 #: components/game/arcade-paused.tsx:50
 msgid "CROSSROADS DEEP"
 msgstr "CROSSROADS DEEP"
@@ -1225,7 +1233,7 @@ msgstr "Dec"
 msgid "DECEMBER"
 msgstr "DECEMBER"
 
-#: components/overlays/how-to-play-arcade.tsx:26
+#: components/overlays/how-to-play-arcade.tsx:33
 msgid "Dial any target at the crossroad and you take that way. The ways you refused wither behind you."
 msgstr "Dial any target at the crossroad and you take that way. The ways you refused wither behind you."
 
@@ -1281,7 +1289,7 @@ msgstr "EARLY BIRD"
 msgid "EASY"
 msgstr "EASY"
 
-#: components/overlays/how-to-play-arcade.tsx:190
+#: components/overlays/how-to-play-arcade.tsx:209
 msgid "Eat the last of them and the empty row starts to pulse: you are starving, and a heart goes every five seconds until you eat."
 msgstr "Eat the last of them and the empty row starts to pulse: you are starving, and a heart goes every five seconds until you eat."
 
@@ -1365,11 +1373,11 @@ msgstr "Every row you lose here, you lost first on a board."
 msgid "Every so often a challenge appears at the top of the start screen: a game of Nine with the rules changed, on for a while and then gone. Everyone plays the same one, and finishing in the top three wins a medal nothing can take back."
 msgstr "Every so often a challenge appears at the top of the start screen: a game of Nine with the rules changed, on for a while and then gone. Everyone plays the same one, and finishing in the top three wins a medal nothing can take back."
 
-#: components/overlays/how-to-play-arcade.tsx:84
+#: components/overlays/how-to-play-arcade.tsx:95
 msgid "Every target is a village with a name, and the country between them is drawn as you climb: farmland, then forest, then hills, then mountains."
 msgstr "Every target is a village with a name, and the country between them is drawn as you climb: farmland, then forest, then hills, then mountains."
 
-#: components/overlays/how-to-play-arcade.tsx:51
+#: components/overlays/how-to-play-arcade.tsx:62
 msgid "Every village holds out for its own length of time, and the ring drawn around its number is what is left of it. They are not the same: the one you want may be the one about to go."
 msgstr "Every village holds out for its own length of time, and the ring drawn around its number is what is left of it. They are not the same: the one you want may be the one about to go."
 
@@ -1439,7 +1447,7 @@ msgstr "FEBRUARY"
 msgid "FEEDBACK"
 msgstr "FEEDBACK"
 
-#: components/game/arcade-over.tsx:49
+#: components/game/arcade-over.tsx:47
 msgid "FELL"
 msgstr "FELL"
 
@@ -1536,7 +1544,7 @@ msgstr "FIRST HIT"
 msgid "FIRST RUN"
 msgstr "FIRST RUN"
 
-#: components/overlays/how-to-play-arcade.tsx:139
+#: components/overlays/how-to-play-arcade.tsx:151
 msgid "Flatten every tower and the village is yours — the walls come down, a heart comes back, up to three again, and you eat your fill."
 msgstr "Flatten every tower and the village is yours — the walls come down, a heart comes back, up to three again, and you eat your fill."
 
@@ -1606,7 +1614,7 @@ msgstr "GAP"
 msgid "Get a notification when a rival takes your record or your lead."
 msgstr "Get a notification when a rival takes your record or your lead."
 
-#: components/overlays/how-to-play-arcade.tsx:78
+#: components/overlays/how-to-play-arcade.tsx:89
 msgid "Get dragged back off the first crossroad and you fall into the mouth, and the run is over."
 msgstr "Get dragged back off the first crossroad and you fall into the mouth, and the run is over."
 
@@ -1663,7 +1671,7 @@ msgstr "HEADLINER"
 msgid "HEARD BACK"
 msgstr "HEARD BACK"
 
-#: components/game/arcade-over.tsx:49
+#: components/game/arcade-over.tsx:47
 msgid "HELD"
 msgstr "HELD"
 
@@ -2710,7 +2718,7 @@ msgstr "OPTIONS"
 msgid "OR RESTORE YOUR PROFILE"
 msgstr "OR RESTORE YOUR PROFILE"
 
-#: components/overlays/how-to-play-arcade.tsx:145
+#: components/overlays/how-to-play-arcade.tsx:157
 msgid "Out of hearts and the run is over. That and the mouth are the only two ways one ends."
 msgstr "Out of hearts and the run is over. That and the mouth are the only two ways one ends."
 
@@ -2768,7 +2776,7 @@ msgstr "Pick “With friends” on the start screen. Create a game and share the
 "\n"
 "Everyone dials the same ten targets, one at a time, on their own grid. There are no lives — every target scores, and how it scores is the mode the host picked:"
 
-#: components/overlays/how-to-play-arcade.tsx:22
+#: components/overlays/how-to-play-arcade.tsx:29
 msgid "Pick ADVENTURE on the start screen. The dial is the same dial — but the targets are not scattered any more. Two to four of them hang at the ends of ways out of the crossroad you are standing on, and the one you dial is the one you walk."
 msgstr "Pick ADVENTURE on the start screen. The dial is the same dial — but the targets are not scattered any more. Two to four of them hang at the ends of ways out of the crossroad you are standing on, and the one you dial is the one you walk."
 
@@ -2806,7 +2814,7 @@ msgstr "Play a full room — four players, the most one holds."
 msgid "Play a Hard board."
 msgstr "Play a Hard board."
 
-#: components/game/arcade-over.tsx:68
+#: components/game/arcade-over.tsx:66
 #: components/overlays/game-over-overlay.tsx:358
 #: components/overlays/multiplayer-game-over.tsx:188
 msgid "PLAY AGAIN"
@@ -2933,7 +2941,7 @@ msgstr "RATED {average}"
 msgid "Reach 25 hits in one run before losing a life."
 msgstr "Reach 25 hits in one run before losing a life."
 
-#: components/overlays/how-to-play-arcade.tsx:124
+#: components/overlays/how-to-play-arcade.tsx:136
 msgid "Reach a tower’s number by the shortest route there is and the whole tower comes down at once, however many hits it had left. Waste a move getting there and you only chip it. Reading the wall is worth more than hurrying at it."
 msgstr "Reach a tower’s number by the shortest route there is and the whole tower comes down at once, however many hits it had left. Waste a move getting there and you only chip it. Reading the wall is worth more than hurrying at it."
 
@@ -3348,7 +3356,7 @@ msgstr "SLIPSTREAM"
 msgid "So you can get your profile back on another phone."
 msgstr "So you can get your profile back on another phone."
 
-#: components/overlays/how-to-play-arcade.tsx:32
+#: components/overlays/how-to-play-arcade.tsx:41
 msgid "Some roads have bandits on them, and nothing says so the first time. The hero is stopped partway along and a band of them closes in from every side, each carrying a number — dial one to cut that man down. They come in off the edges of the screen, so the whole band can be read before the nearest of them arrives. Let one reach you and it costs a heart, and you are driven back to the crossroad you set off from. Clear the road and you walk on, and it may be carrying food or a heart for you."
 msgstr "Some roads have bandits on them, and nothing says so the first time. The hero is stopped partway along and a band of them closes in from every side, each carrying a number — dial one to cut that man down. They come in off the edges of the screen, so the whole band can be read before the nearest of them arrives. Let one reach you and it costs a heart, and you are driven back to the crossroad you set off from. Clear the road and you walk on, and it may be carrying food or a heart for you."
 
@@ -3431,7 +3439,7 @@ msgstr "START GAME"
 msgid "START TUTORIAL"
 msgstr "START TUTORIAL"
 
-#: components/overlays/how-to-play-arcade.tsx:196
+#: components/overlays/how-to-play-arcade.tsx:215
 msgid "Starving stops nothing else. The clock still runs, the dial still listens and the ways are still there — so an empty row is a reason to hurry toward walls, not a reason the run is over."
 msgstr "Starving stops nothing else. The clock still runs, the dial still listens and the ways are still there — so an empty row is a reason to hurry toward walls, not a reason the run is over."
 
@@ -3716,7 +3724,7 @@ msgstr "The dial tells you more at a glance.\n"
 msgid "THE EAGLE"
 msgstr "THE EAGLE"
 
-#: components/overlays/how-to-play-arcade.tsx:177
+#: components/overlays/how-to-play-arcade.tsx:196
 msgid "The fight itself costs nothing to stand in. Dialling at towers and warriors leaves the loaves exactly as they were when the walls closed."
 msgstr "The fight itself costs nothing to stand in. Dialling at towers and warriors leaves the loaves exactly as they were when the walls closed."
 
@@ -3728,9 +3736,9 @@ msgstr "The gap is not a gap. It is a floor and a ceiling."
 msgid "THE GOAL"
 msgstr "THE GOAL"
 
-#: components/overlays/how-to-play-arcade.tsx:110
-msgid "The hero halts well short of the gate, with the walls across the top of the screen and open ground between. Every tower on them carries a number, and so does every warrior who comes out of the gate."
-msgstr "The hero halts well short of the gate, with the walls across the top of the screen and open ground between. Every tower on them carries a number, and so does every warrior who comes out of the gate."
+#: components/overlays/how-to-play-arcade.tsx:122
+msgid "The hero halts well short of the gate, with the walls across the top of the screen and open ground between. Every tower still standing carries a number, and so does every warrior who comes out of the gate."
+msgstr "The hero halts well short of the gate, with the walls across the top of the screen and open ground between. Every tower still standing carries a number, and so does every warrior who comes out of the gate."
 
 #: lib/strike-rule.ts:32
 msgid "The hit that leaves the board empty counts double."
@@ -3740,7 +3748,7 @@ msgstr "The hit that leaves the board empty counts double."
 msgid "The keys go dark. Count in your head."
 msgstr "The keys go dark. Count in your head."
 
-#: components/overlays/how-to-play-arcade.tsx:183
+#: components/overlays/how-to-play-arcade.tsx:202
 msgid "The loaves tell you before they run out. Down to one and it turns orange; down to half of one and it turns red, which is one more careful walk and no careless ones."
 msgstr "The loaves tell you before they run out. Down to one and it turns orange; down to half of one and it turns red, which is one more careful walk and no careless ones."
 
@@ -3748,7 +3756,7 @@ msgstr "The loaves tell you before they run out. Down to one and it turns orange
 msgid "THE LONG WAY"
 msgstr "THE LONG WAY"
 
-#: components/overlays/how-to-play-arcade.tsx:90
+#: components/overlays/how-to-play-arcade.tsx:101
 msgid "The map turns as you walk, to keep you pointed forward. Tap the compass in the corner if you would rather north stayed at the top of the screen — it remembers whichever you chose."
 msgstr "The map turns as you walk, to keep you pointed forward. Tap the compass in the corner if you would rather north stayed at the top of the screen — it remembers whichever you chose."
 
@@ -4148,11 +4156,11 @@ msgstr "WAITING FOR HOST"
 msgid "WAITING FOR OTHERS…"
 msgstr "WAITING FOR OTHERS…"
 
-#: components/game/arcade-over.tsx:49
+#: components/game/arcade-over.tsx:47
 msgid "WALL"
 msgstr "WALL"
 
-#: components/overlays/how-to-play-arcade.tsx:131
+#: components/overlays/how-to-play-arcade.tsx:143
 msgid "Warriors leave the gate one at a time, and faster the longer the fight drags on. Dial a warrior’s number and he is gone. Let one reach you and it costs a heart. There is no way out of a siege but winning it, so look at the walls before you dial that way."
 msgstr "Warriors leave the gate one at a time, and faster the longer the fight drags on. Dial a warrior’s number and he is gone. Let one reach you and it costs a heart. There is no way out of a siege but winning it, so look at the walls before you dial that way."
 
@@ -4205,7 +4213,7 @@ msgstr "WHAT’S NEW IN THE GAME?"
 msgid "WHAT’S ON YOUR MIND?"
 msgstr "WHAT’S ON YOUR MIND?"
 
-#: components/overlays/how-to-play-arcade.tsx:72
+#: components/overlays/how-to-play-arcade.tsx:83
 msgid "When the red reaches you it drags you back one crossroad — and the ways you find there are the ones you left."
 msgstr "When the red reaches you it drags you back one crossroad — and the ways you find there are the ones you left."
 

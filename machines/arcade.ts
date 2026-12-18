@@ -242,6 +242,12 @@ export function wayValues(grid: Grid, count: number, rng: Rng): readonly number[
   return parValues(grid, count, rng, { min: PAR_MIN, max: PAR_MAX })
 }
 
+// How often a fan offers a way with bandits on it at this stage — see AMBUSH_CHANCE_ONE,
+// which is nought: the first stage holds no road. Exported for the guide, which tells of
+// bandits only while a run can meet them.
+export const ambushChance = (stage: number): number =>
+  byStage(AMBUSH_CHANCE_ONE, AMBUSH_CHANCE_FULL, stage)
+
 // The fan out of one crossroad, and the crossroads at the far ends of it.
 //
 // Idempotent: a crossroad that already has ways is handed back untouched, which is what
@@ -260,6 +266,10 @@ export function openCrossroad(
   // randomness — one for its fan and one for the names of the places at the end of it — and
   // the only way to keep them from shifting each other is to derive both here.
   seed: number,
+  // How often a fan offers a way with bandits on it. The stage's figure, and nothing but a
+  // test passes another: the first stage holds no road at all, so the guards below could
+  // only be asked of a chance that is not the one a run plays at today.
+  chance = ambushChance(FIRST_STAGE),
 ): ArcadeMap {
   const rng = rngFor(seed, id)
   const at = map[id]
@@ -288,13 +298,10 @@ export function openCrossroad(
   // already a fight — walls are announced and bandits are not, and stacking the unannounced
   // one on top of the announced one would make the warning a lie.
   const banditRng = rngFor(seed, `ambush:${id}`)
-  // How often is a stage's business — see lib/arcade-stage.ts. `FIRST_STAGE` rather than
-  // the run's own stage because there is only the one today; this is one of the three
-  // places that reads the run's stage instead when a second one arrives.
-  const waylaid =
-    !at.ambushed &&
-    at.depth > 0 &&
-    banditRng() < byStage(AMBUSH_CHANCE_ONE, AMBUSH_CHANCE_FULL, FIRST_STAGE)
+  // How often is a stage's business — see `ambushChance`. `FIRST_STAGE` above rather than
+  // the run's own stage because there is only the one today; it is one of the three places
+  // that reads the run's stage instead when a second arrives.
+  const waylaid = !at.ambushed && at.depth > 0 && banditRng() < chance
   // Rolled over the ways that are *not* the walled one rather than over all of them and
   // re-rolled on a clash. A re-roll would land more often on a short fan than on a long
   // one, which would quietly make two-way crossroads the safe ones.

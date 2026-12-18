@@ -5,7 +5,14 @@ import { HowToPlayBullet } from '@/components/overlays/how-to-play-bullet'
 import { HowToPlayCard } from '@/components/overlays/how-to-play-card'
 import { HowToPlaySectionHeader } from '@/components/overlays/how-to-play-section-header'
 import { GAME_SCALE } from '@/constants/colors'
+import { FIRST_STAGE } from '@/lib/arcade-stage'
 import type { SectionKey } from '@/lib/how-to-play-sections'
+import { ambushChance } from '@/machines/arcade'
+
+// Whether a run can meet bandits today. The first stage holds no road, and it is the only
+// stage there is, so the guide says nothing of them until a stage that holds one arrives —
+// the copy is kept rather than cut, and comes back the day the chance does.
+const BANDITS = ambushChance(FIRST_STAGE) > 0
 
 // The guide's ARCADE section — see `HowToPlayOverlay`, which lays the sections out in order.
 export function HowToPlayArcade({
@@ -28,25 +35,29 @@ export function HowToPlayArcade({
             wither behind you.
           </Trans>
         </HowToPlayBullet>
-        <HowToPlayBullet color={GAME_SCALE[4]}>
-          <Trans>
-            Some roads have bandits on them, and nothing says so the first time. The hero
-            is stopped partway along and a band of them closes in from every side, each
-            carrying a number — dial one to cut that man down. They come in off the edges
-            of the screen, so the whole band can be read before the nearest of them
-            arrives. Let one reach you and it costs a heart, and you are driven back to
-            the crossroad you set off from. Clear the road and you walk on, and it may be
-            carrying food or a heart for you.
-          </Trans>
-        </HowToPlayBullet>
-        <HowToPlayBullet color={GAME_SCALE[4]}>
-          <Trans>
-            A road you were driven off is marked with crossed sabres from then on, so you
-            can see the toll before you choose it again. The men you cut down stay down,
-            so the second run at it is a shorter fight — and a road cleared is clear for
-            the rest of the run.
-          </Trans>
-        </HowToPlayBullet>
+        {BANDITS && (
+          <>
+            <HowToPlayBullet color={GAME_SCALE[4]}>
+              <Trans>
+                Some roads have bandits on them, and nothing says so the first time. The
+                hero is stopped partway along and a band of them closes in from every
+                side, each carrying a number — dial one to cut that man down. They come in
+                off the edges of the screen, so the whole band can be read before the
+                nearest of them arrives. Let one reach you and it costs a heart, and you
+                are driven back to the crossroad you set off from. Clear the road and you
+                walk on, and it may be carrying food or a heart for you.
+              </Trans>
+            </HowToPlayBullet>
+            <HowToPlayBullet color={GAME_SCALE[4]}>
+              <Trans>
+                A road you were driven off is marked with crossed sabres from then on, so
+                you can see the toll before you choose it again. The men you cut down stay
+                down, so the second run at it is a shorter fight — and a road cleared is
+                clear for the rest of the run.
+              </Trans>
+            </HowToPlayBullet>
+          </>
+        )}
         <HowToPlayBullet color={GAME_SCALE[4]}>
           <Trans>
             Every village holds out for its own length of time, and the ring drawn around
@@ -103,14 +114,15 @@ export function HowToPlayArcade({
           from a risk worth avoiding into the thing a hungry run has to walk
           toward. */}
       <HowToPlayBody>
-        {t`\nSome villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back; clearing a road of bandits sometimes does.`}
+        {t`\nSome villages have walls, and the two are drawn as two different places — an open village is a scatter of houses, a church and a hall with nothing around them, a walled one is a dark ring of wall with a tower at each corner and a pennant flying over it. Dial toward the walls and you do not walk in. You take it. Three hearts sit on the bar under ADVENTURE, and a siege is the fastest way to spend them. Taking a village always gives one back.`}
+        {BANDITS && t` Clearing a road of bandits sometimes does too.`}
       </HowToPlayBody>
       <HowToPlayCard>
         <HowToPlayBullet color={GAME_SCALE[4]}>
           <Trans>
             The hero halts well short of the gate, with the walls across the top of the
-            screen and open ground between. Every tower on them carries a number, and so
-            does every warrior who comes out of the gate.
+            screen and open ground between. Every tower still standing carries a number,
+            and so does every warrior who comes out of the gate.
           </Trans>
         </HowToPlayBullet>
         <HowToPlayBullet color={GAME_SCALE[4]}>
@@ -168,11 +180,18 @@ export function HowToPlayArcade({
           <Trans>
             A walled village is the only full meal on the map. Take one and all five
             loaves come back — which is why a hungry run has to go looking for a fight
-            rather than away from one. Bandits carry stores rather than a granary:
-            clearing a road sometimes pays a loaf and a half, which is worth having and is
-            never worth walking past a village for.
+            rather than away from one.
           </Trans>
         </HowToPlayBullet>
+        {BANDITS && (
+          <HowToPlayBullet color={GAME_SCALE[4]}>
+            <Trans>
+              Bandits carry stores rather than a granary: clearing a road sometimes pays a
+              loaf and a half, which is worth having and is never worth walking past a
+              village for.
+            </Trans>
+          </HowToPlayBullet>
+        )}
         <HowToPlayBullet color={GAME_SCALE[4]}>
           <Trans>
             The fight itself costs nothing to stand in. Dialling at towers and warriors

@@ -403,8 +403,11 @@ describe('fortified villages', () => {
 })
 
 describe('ambushed ways', () => {
+  // The first stage holds no road (AMBUSH_CHANCE_ONE is nought), so every guard below is
+  // asked at the chance the first stage used to play at — what a later stage will hand in.
+  const CHANCE = 0.16
   const grown = (seed: number, id: string, map = newMap(seed)) =>
-    openCrossroad(map, id, zeros, seed)
+    openCrossroad(map, id, zeros, seed, CHANCE)
 
   // Walk one branch, always taking the first way, growing each fan on the way. The three
   // guards below are all about what one crossroad's fan may offer given the road the hero
@@ -416,7 +419,7 @@ describe('ambushed ways', () => {
     for (let step = 0; step < steps; step++) {
       const next = map[at]?.ways[0]
       if (next === undefined) break
-      map = openCrossroad(map, next.to, zeros, seed)
+      map = openCrossroad(map, next.to, zeros, seed, CHANCE)
       at = next.to
       visited.push(at)
     }
@@ -468,14 +471,29 @@ describe('ambushed ways', () => {
   it('gives back the same roads when the crossroad is grown again', () => {
     const { map, visited } = branch(23, 6)
     const at = visited[2] ?? START
-    const twice = openCrossroad(map, at, busy, 23)
+    const twice = openCrossroad(map, at, busy, 23, CHANCE)
     for (const way of map[at]?.ways ?? []) {
       expect(twice[way.to]?.ambushed).toBe(map[way.to]?.ambushed)
       expect(twice[way.to]?.cutDown).toBeNull()
     }
   })
 
-  it('holds a road on a small share of the fans it grows at the first stage', () => {
+  it('holds no road at all at the first stage', () => {
+    for (let i = 1; i <= 200; i++) {
+      const seed = Math.imul(i, 2654435761) >>> 0
+      let map = openCrossroad(newMap(seed), START, zeros, seed)
+      let at = START
+      for (let step = 0; step < 8; step++) {
+        const next = map[at]?.ways[0]
+        if (next === undefined) break
+        map = openCrossroad(map, next.to, zeros, seed)
+        at = next.to
+      }
+      expect(Object.values(map).some((c) => c.ambushed)).toBe(false)
+    }
+  })
+
+  it('holds a road on a small share of the fans it grows at an early chance', () => {
     // Spread seeds rather than consecutive ones, for the reason the walls' own share test
     // gives: `ambush:` draws the first step of a fresh LCG, and neighbouring inputs walk
     // it in near lockstep.
@@ -492,7 +510,7 @@ describe('ambushed ways', () => {
     // A band rather than a figure, and both ends of it are the decision: an ambush is
     // unannounced, so the first stage has to offer one seldom enough that a new player is
     // mostly walking — and often enough that they meet one at all, a road that never bites
-    // being a rule nobody learns. See AMBUSH_CHANCE_ONE, which this is the share of.
+    // being a rule nobody learns. See CHANCE above, which this is the share of.
     expect(held / fans).toBeGreaterThan(0.08)
     expect(held / fans).toBeLessThan(0.3)
   })

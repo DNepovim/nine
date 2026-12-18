@@ -28,8 +28,8 @@ import { decayed, type Grid } from '@/modes'
 // replayed from a seed and tested without a render.
 //
 // Nothing in here removes a flattened tower. A tower at `left === 0` is rubble that is
-// still drawn and still carries the number it used to answer to — it simply stops being
-// live, which is what `liveValues` is for.
+// still drawn and still holds the number it used to answer to, though the screen no longer
+// shows it — it simply stops being live, which is what `liveValues` is for.
 
 export type Tower = {
   id: string
