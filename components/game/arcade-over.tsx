@@ -1,12 +1,10 @@
 import { Trans, useLingui } from '@lingui/react/macro'
-import { Text, View } from 'react-native'
+import { View } from 'react-native'
 
+import { LinkButton } from '@/components/link-button'
 import { GameOverTitle } from '@/components/overlays/game-over-title'
 import { RunScreen } from '@/components/overlays/run-screen'
-import { TrackedPressable } from '@/components/tracked-pressable'
 import { ARCADE_INK } from '@/constants/colors'
-import { TYPE } from '@/constants/typography'
-import { cn } from '@/lib/cn'
 import type { TitleWords } from '@/lib/game-over-title'
 import { arcadeStats } from '@/lib/run-stats'
 import { darkGradientOf } from '@/modes'
@@ -67,11 +65,12 @@ export function ArcadeOver({
       gradient={darkGradientOf('arcade')}
       cta={{ label: <Trans>PLAY AGAIN</Trans>, onPress: onAgain }}
       exits={
-        <TrackedPressable id="arcade_over.home" onPress={onHome} hitSlop={10}>
-          <Text selectable={false} className={cn(TYPE.quietAction, 'text-dim underline')}>
-            <Trans>HOME</Trans>
-          </Text>
-        </TrackedPressable>
+        <LinkButton
+          id="arcade_over.home"
+          onPress={onHome}
+          icon="home-outline"
+          label={<Trans>HOME</Trans>}
+        />
       }
     />
   )

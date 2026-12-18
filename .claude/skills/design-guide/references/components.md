@@ -121,7 +121,7 @@ Disabled is **opacity**, not a dropped underline — there is no underline to dr
 
 - **Underline and no icon** — `multiplayer-menu`, `multiplayer-game-over`,
   `multiplayer-waiting`, `join-room-overlay`, `tutorial-done-modal`, `account-notice`,
-  `game/step-up-toast` and `game/arcade-over`. These look wrong.
+  and `game/step-up-toast`. These look wrong.
 - **Right look, written inline** — every other `TYPE.quietAction` + `Ionicons size={10}`
   pair (`grep -rn "TYPE.quietAction" components`). These look right and are copies.
 
