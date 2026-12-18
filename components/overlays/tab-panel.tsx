@@ -63,6 +63,7 @@ export function TabPanel({
   halo = false,
   compact = false,
   emptyLine,
+  online = true,
 }: {
   data: PeriodBoard
   // Which period this panel is, and which board it belongs to — between them they pick
@@ -94,6 +95,8 @@ export function TabPanel({
   // `tabSince`, `qualifiesForTab`, `my_medals` and lib/medals.ts — all for one sentence.
   // The caller passing its own line is the smaller change by a wide margin.
   emptyLine?: MessageDescriptor
+  // False while the connection is down. Defaulted so callers that never go offline stay as they are.
+  online?: boolean
 }) {
   const { t } = useLingui()
   const champions = useChampionsContext()
@@ -133,7 +136,9 @@ export function TabPanel({
     unpublished,
     compact ? COMPACT_ROWS : undefined,
   )
-  if (data.error !== null && isEmptyArray(leaders)) {
+  // Offline with nothing to show says so, rather than calling a board nobody could read
+  // empty: an empty board is news about the players, this is news about the line.
+  if ((data.error !== null || !online) && isEmptyArray(leaders)) {
     return (
       <View style={{ width }} className={cn('items-center justify-center', bodyHeight)}>
         <Text selectable={false} className={cn(TYPE.hint, 'text-dim')}>

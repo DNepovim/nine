@@ -29,6 +29,7 @@ import { DIM_INK } from '@/constants/colors'
 import { mono } from '@/constants/theme'
 import { TYPE } from '@/constants/typography'
 import { useChampionsContext } from '@/hooks/use-champions'
+import { useOnline } from '@/hooks/use-online'
 import { usePlayerProfile } from '@/hooks/use-player-profile'
 import { useViewport } from '@/hooks/use-viewport'
 import { playerMarks } from '@/lib/champions'
@@ -99,6 +100,7 @@ export function PlayerProfileOverlay({
   const [dsegLoaded] = useFonts({ DSEG7: DSEG7Font })
   const digitFont = dsegLoaded ? 'DSEG7' : mono
   const { profile, loading, error, reload, patch } = usePlayerProfile(userId)
+  const online = useOnline()
   const [editingMotto, setEditingMotto] = useState(false)
   const [editingName, setEditingName] = useState(false)
   // The one thing this modal does differently for the player holding the phone. Every
@@ -250,7 +252,13 @@ export function PlayerProfileOverlay({
                     selectable={false}
                     className={cn(TYPE.proseSm, 'text-center text-dim')}
                   >
-                    <Trans>This profile could not be loaded.</Trans>
+                    {online ? (
+                      <Trans>This profile could not be loaded.</Trans>
+                    ) : (
+                      <Trans>
+                        You're offline. The profile loads once you're connected.
+                      </Trans>
+                    )}
                   </Text>
                   <TrackedPressable
                     id="profile.try_again"

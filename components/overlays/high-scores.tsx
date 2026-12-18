@@ -128,7 +128,6 @@ export function HighScores({
     week: board.week,
     forever: board.forever,
   }
-  const hasUnpublished = board.forever.unpublished !== null
 
   const underlineStyle = useAnimatedStyle(() => ({
     transform: [{ translateX: underlineLeft.value }],
@@ -305,6 +304,7 @@ export function HighScores({
               key={key}
               data={dataByTab[key]}
               tab={key}
+              online={online}
               headline={headlineOf(gameMode)}
               difficulty={difficulty}
               accentColor={accentColor}
@@ -319,7 +319,7 @@ export function HighScores({
         </ScrollView>
       </View>
 
-      {!online && <OfflineNotice unsynced={hasUnpublished} />}
+      {!online && <OfflineNotice />}
 
       {/* Whether or not the player has anything to publish yet. It used to wait for a
           local best, which meant the one player most in need of the prompt — somebody

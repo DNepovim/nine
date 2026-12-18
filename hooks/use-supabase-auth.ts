@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AppState } from 'react-native'
 
 import { type Flag } from '@/constants/features'
+import { useOnline } from '@/hooks/use-online'
 import { refreshOpenSessions } from '@/hooks/use-open-sessions'
 import {
   addressProblem,
@@ -20,6 +21,7 @@ import {
 } from '@/lib/account-markers'
 import { reloadApp } from '@/lib/app-reload'
 import { announceBoardsMoved } from '@/lib/board-live'
+import { settleNickname, writeCachedNickname } from '@/lib/cached-nickname'
 import { knownFeatures, sameFeatures } from '@/lib/features'
 import { resetLocalPlayer } from '@/lib/local-reset'
 import { sessionVerdict, type SessionVerdict } from '@/lib/session-verdict'
@@ -129,6 +131,9 @@ const inspectSession = async (
 ): Promise<{
   verdict: SessionVerdict
   nickname: string | null
+  // Whether the profile read was answered at all. A read that never reached the server
+  // says nothing about the nickname, which is not the same as the player having none.
+  answered: boolean
   features: ReadonlySet<Flag>
 }> => {
   const [profile, featureRows, account] = await Promise.all([
@@ -145,6 +150,7 @@ const inspectSession = async (
       accountRetryable: isAuthRetryableFetchError(account.error),
     }),
     nickname: typeof profile.data?.nickname === 'string' ? profile.data.nickname : null,
+    answered: profile.error === null,
     // A failed feature read is an ordinary player, not an error worth a screen: the doors
     // it would have opened are all unfinished work, and showing none of them is the right
     // answer to not knowing.
@@ -206,7 +212,7 @@ export function useSupabaseAuth(): AuthState {
         const found = await inspectSession(uid)
 
         if (found.verdict === 'live') {
-          nick = found.nickname
+          nick = await settleNickname(found, uid)
           held = found.features
           // Read off the stored session rather than asked for: every change to either of
           // these passes through this hook, which updates the state as it goes.
@@ -279,6 +285,7 @@ export function useSupabaseAuth(): AuthState {
       if (error !== null || data.user === null) return
       setUserId(data.user.id)
       setNickname(null)
+      void writeCachedNickname(data.user.id, null)
       // The constant itself rather than the usual comparator: a module-level set is
       // already referentially stable, which is the only thing `sameFeatures` is for.
       setFeatures(EMPTY_FEATURES)
@@ -356,6 +363,31 @@ export function useSupabaseAuth(): AuthState {
     }
   }, [isReady, email, userId])
 
+  // A launch with no connection ran on what the device remembered. When the line comes
+  // back, ask the server again for the two things that launch could not read — the name
+  // and the features — so the screen catches up without a relaunch.
+  const online = useOnline()
+  const wasOffline = useRef(false)
+  useEffect(() => {
+    if (!online) wasOffline.current = true
+    // Only a line that came back: a launch that was online read all of this already.
+    if (!online || !wasOffline.current || !isReady || userId === null) return
+    wasOffline.current = false
+    const run = { stale: false }
+    void (async () => {
+      const found = await inspectSession(userId)
+      if (run.stale || found.verdict !== 'live' || !found.answered) return
+      setNickname(found.nickname)
+      void writeCachedNickname(userId, found.nickname)
+      setFeatures((current) =>
+        sameFeatures(current, found.features) ? current : found.features,
+      )
+    })()
+    return () => {
+      run.stale = true
+    }
+  }, [online, isReady, userId])
+
   const updateNickname = async (name: string): Promise<{ error: string | null }> => {
     if (!userId) return { error: 'not_authenticated' }
     const { error } = await supabase
@@ -367,6 +399,7 @@ export function useSupabaseAuth(): AuthState {
       return { error: error.message }
     }
     setNickname(name)
+    void writeCachedNickname(userId, name)
     // Every standing on screen was read with the old name joined onto it, and none of those
     // reads listens to `profiles` — they wait on a score moving. So they are told instead:
     // the boards, the champions and the medal line through the board channel, and the
@@ -380,6 +413,13 @@ export function useSupabaseAuth(): AuthState {
     setMoved(false)
     void clearProfileMoved()
   }
+
+  // The note is about a profile that is gone, and a player who has since named the one
+  // they hold has plainly moved on: telling them again on every launch, beside a greeting
+  // with their own name in it, is the note outliving what it was for.
+  useEffect(() => {
+    if (moved && nickname !== null) dismissMoved()
+  }, [moved, nickname])
 
   // One address, and the server decides what it meant.
   //

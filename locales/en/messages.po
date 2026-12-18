@@ -194,7 +194,7 @@ msgstr "— TODAY TOOK NO NAMES —"
 msgid "— TODAY, NOBODY WAS FAST ENOUGH —"
 msgstr "— TODAY, NOBODY WAS FAST ENOUGH —"
 
-#: components/overlays/tab-panel.tsx:140
+#: components/overlays/tab-panel.tsx:145
 msgid "— UNAVAILABLE —"
 msgstr "— UNAVAILABLE —"
 
@@ -955,19 +955,19 @@ msgstr "Best scores, up top"
 msgid "BETTER ON YOUR PHONE"
 msgstr "BETTER ON YOUR PHONE"
 
-#: modes/challenges/catalog.ts:853
+#: modes/challenges/catalog.ts:855
 msgid "BIN"
 msgstr "BIN"
 
-#: modes/challenges/catalog.ts:850
+#: modes/challenges/catalog.ts:852
 msgid "BINA­RY"
 msgstr "BINA­RY"
 
-#: modes/challenges/catalog.ts:998
+#: modes/challenges/catalog.ts:1000
 msgid "BLACK­OUT"
 msgstr "BLACK­OUT"
 
-#: modes/challenges/catalog.ts:1001
+#: modes/challenges/catalog.ts:1003
 msgid "BLK"
 msgstr "BLK"
 
@@ -1064,7 +1064,7 @@ msgstr "CHALLENGE CLOSES IN"
 #: components/overlays/admin-challenges.tsx:55
 #: components/overlays/admin-overlay.tsx:243
 #: components/overlays/admin-sessions.tsx:57
-#: components/overlays/player-profile-overlay.tsx:301
+#: components/overlays/player-profile-overlay.tsx:309
 #: lib/how-to-play-sections.ts:33
 msgid "CHALLENGES"
 msgstr "CHALLENGES"
@@ -1152,7 +1152,7 @@ msgstr "Come back to Trainee once you have been scoring a while. It is the only 
 msgid "Comfortable. Comfort is how boards change hands."
 msgstr "Comfortable. Comfort is how boards change hands."
 
-#: components/overlays/player-profile-overlay.tsx:371
+#: components/overlays/player-profile-overlay.tsx:379
 msgid "COMPARE WITH ME"
 msgstr "COMPARE WITH ME"
 
@@ -1173,6 +1173,10 @@ msgstr "CONFIRMED"
 #: components/overlays/email-code-modal.tsx:37
 msgid "CONFIRMING…"
 msgstr "CONFIRMING…"
+
+#: components/overlays/offline-notice.tsx:11
+msgid "CONNECT TO SEE OTHERS' BESTS AND SAVE YOURS"
+msgstr "CONNECT TO SEE OTHERS' BESTS AND SAVE YOURS"
 
 #: components/overlays/intro-friends-panel.tsx:75
 msgid "CONNECT TO THE INTERNET TO PLAY WITH FRIENDS"
@@ -1290,7 +1294,7 @@ msgstr "Eat the last of them and the empty row starts to pulse: you are starving
 msgid "EDIT CHALLENGE"
 msgstr "EDIT CHALLENGE"
 
-#: modes/challenges/catalog.ts:854
+#: modes/challenges/catalog.ts:856
 msgid "Eight keys, each on or off."
 msgstr "Eight keys, each on or off."
 
@@ -1345,11 +1349,11 @@ msgstr "Every column leans your way. There is nothing here they hold."
 msgid "Every day was [A]’s except [D]. [B] got exactly one, and made it count."
 msgstr "Every day was [A]’s except [D]. [B] got exactly one, and made it count."
 
-#: modes/challenges/catalog.ts:717
+#: modes/challenges/catalog.ts:719
 msgid "Every hit spins the dial."
 msgstr "Every hit spins the dial."
 
-#: modes/challenges/catalog.ts:924
+#: modes/challenges/catalog.ts:926
 msgid "Every move works backwards. Tap the glass and it cracks."
 msgstr "Every move works backwards. Tap the glass and it cracks."
 
@@ -1566,7 +1570,7 @@ msgstr "Forward a step"
 msgid "Four keys, doubled speed"
 msgstr "Four keys, doubled speed"
 
-#: modes/challenges/catalog.ts:789
+#: modes/challenges/catalog.ts:791
 msgid "FREEZE"
 msgstr "FREEZE"
 
@@ -1574,7 +1578,7 @@ msgstr "FREEZE"
 msgid "Friday"
 msgstr "Friday"
 
-#: modes/challenges/catalog.ts:792
+#: modes/challenges/catalog.ts:794
 msgid "FRZ"
 msgstr "FRZ"
 
@@ -1812,7 +1816,7 @@ msgstr "INSTALL"
 msgid "INTO THE DEEP"
 msgstr "INTO THE DEEP"
 
-#: components/overlays/player-profile-overlay.tsx:147
+#: components/overlays/player-profile-overlay.tsx:149
 msgid "IS THAT YOU?"
 msgstr "IS THAT YOU?"
 
@@ -2108,11 +2112,11 @@ msgstr "Messages sent in"
 msgid "MINUTES"
 msgstr "MINUTES"
 
-#: modes/challenges/catalog.ts:923
+#: modes/challenges/catalog.ts:925
 msgid "MIR"
 msgstr "MIR"
 
-#: modes/challenges/catalog.ts:920
+#: modes/challenges/catalog.ts:922
 msgid "MIR­ROR"
 msgstr "MIR­ROR"
 
@@ -2298,7 +2302,7 @@ msgstr "No role's stack holds this feature."
 msgid "No roles yet."
 msgstr "No roles yet."
 
-#: components/overlays/player-profile-overlay.tsx:313
+#: components/overlays/player-profile-overlay.tsx:321
 msgid "No runs counted yet."
 msgstr "No runs counted yet."
 
@@ -2965,7 +2969,7 @@ msgstr "Record a replay of your play to help us spot bugs. Text fields are blank
 msgid "Records, celebrated"
 msgstr "Records, celebrated"
 
-#: modes/challenges/catalog.ts:713
+#: modes/challenges/catalog.ts:715
 msgid "REELS"
 msgstr "REELS"
 
@@ -3029,7 +3033,7 @@ msgstr "RING"
 msgid "ring {traineeRing} (player-set), gap = min(ring ÷ 3, {traineeGap})"
 msgstr "ring {traineeRing} (player-set), gap = min(ring ÷ 3, {traineeGap})"
 
-#: modes/challenges/catalog.ts:716
+#: modes/challenges/catalog.ts:718
 msgid "RLS"
 msgstr "RLS"
 
@@ -3336,7 +3340,7 @@ msgstr "Skill inside a single run: a long streak, the top multiplier, a stretch 
 msgid "SKIP"
 msgstr "SKIP"
 
-#: components/game/opening-layer.tsx:293
+#: components/game/opening-layer.tsx:295
 msgid "Skip to the run"
 msgstr "Skip to the run"
 
@@ -3736,7 +3740,7 @@ msgstr "The hero halts well short of the gate, with the walls across the top of 
 msgid "The hit that leaves the board empty counts double."
 msgstr "The hit that leaves the board empty counts double."
 
-#: modes/challenges/catalog.ts:1002
+#: modes/challenges/catalog.ts:1004
 msgid "The keys go dark. Count in your head."
 msgstr "The keys go dark. Count in your head."
 
@@ -3778,7 +3782,7 @@ msgstr "The same nine, every run. Be quick."
 msgid "The standings stay exactly as they are and the places settle now. This cannot be undone — running it again is a new session, with a board of its own."
 msgstr "The standings stay exactly as they are and the places settle now. This cannot be undone — running it again is a new session, with a board of its own."
 
-#: modes/challenges/catalog.ts:793
+#: modes/challenges/catalog.ts:795
 msgid "The sum only moves when you hit."
 msgstr "The sum only moves when you hit."
 
@@ -3918,7 +3922,7 @@ msgstr "THIS IS YOUR TOTAL"
 msgid "This one is over. The dial has been kinder to them."
 msgstr "This one is over. The dial has been kinder to them."
 
-#: components/overlays/player-profile-overlay.tsx:253
+#: components/overlays/player-profile-overlay.tsx:256
 msgid "This profile could not be loaded."
 msgstr "This profile could not be loaded."
 
@@ -4040,7 +4044,7 @@ msgstr "TRY {modeName}"
 
 #: components/crash-screen.tsx:27
 #: components/overlays/compare-overlay.tsx:180
-#: components/overlays/player-profile-overlay.tsx:261
+#: components/overlays/player-profile-overlay.tsx:269
 msgid "TRY AGAIN"
 msgstr "TRY AGAIN"
 
@@ -4229,7 +4233,7 @@ msgstr "WHO DO YOU WANT TO BE?"
 msgid "WHO IS BETTER?"
 msgstr "WHO IS BETTER?"
 
-#: components/overlays/player-profile-overlay.tsx:147
+#: components/overlays/player-profile-overlay.tsx:149
 msgid "WHO IS IT?"
 msgstr "WHO IS IT?"
 
@@ -4342,9 +4346,13 @@ msgid "You won't hear about it when a rival takes your record."
 msgstr "You won't hear about it when a rival takes your record."
 
 #: components/overlays/intro-friends-panel.tsx:69
-#: components/overlays/offline-notice.tsx:17
+#: components/overlays/offline-notice.tsx:18
 msgid "YOU'RE OFFLINE"
 msgstr "YOU'RE OFFLINE"
+
+#: components/overlays/player-profile-overlay.tsx:258
+msgid "You're offline. The profile loads once you're connected."
+msgstr "You're offline. The profile loads once you're connected."
 
 #: components/overlays/email-modal.tsx:84
 msgid "you@example.com"

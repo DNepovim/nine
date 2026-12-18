@@ -162,3 +162,8 @@ export const RETIRED_KEYS = [
   // `ASKED_WINNINGS_KEY`, which deliberately took a new string rather than this one.
   'nine.seen-winnings.v1',
 ]
+
+// Who this device last knew itself to be: the profile's id and its nickname, kept so a
+// launch with no connection can still show a signed-in player their own name. The server
+// stays the authority — every successful read overwrites it, a refused session clears it.
+export const NICKNAME_CACHE_KEY = 'nine.nickname.v1'

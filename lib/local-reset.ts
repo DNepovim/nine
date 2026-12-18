@@ -16,6 +16,7 @@ import {
   LOCALE_KEY,
   MEDAL_HISTORY_KEY,
   MODE_KEY,
+  NICKNAME_CACHE_KEY,
   OPTIONS_KEY,
   PROFILE_MOVED_KEY,
   PUSH_CONSENT_KEY,
@@ -55,6 +56,8 @@ export const RESET_KEYS = [
   // Records of play, all of them the previous player's.
   STATS_KEY,
   CAREER_KEY,
+  // The name of the profile that was here, which is the previous player's.
+  NICKNAME_CACHE_KEY,
   ACHIEVEMENTS_KEY,
   LOCAL_SCORES_KEY,
   RUN_TOTALS_KEY,

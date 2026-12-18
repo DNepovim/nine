@@ -1,6 +1,6 @@
 import { isEmptyArray, isOneOf } from 'narrowland'
 
-import { isNetworkFailure, noteRequest } from '@/lib/connectivity'
+import { isNetworkFailure, isOnline, noteRequest } from '@/lib/connectivity'
 import { todayISO } from '@/lib/leaderboard-period'
 import {
   markPublished,
@@ -155,6 +155,9 @@ export async function submitScore(
     return
   }
   if (score <= 0) return
+  // A score is only ever kept online. A run played without a line is simply not saved —
+  // not on the device, not queued for later — and the game over screen says so.
+  if (!isOnline()) return
   // Only a clock-measured mode keeps one. Everything else — every board run, every
   // score-measured session — stores no time, which is what it has always done.
   const timed = measureOf(mode) === 'time'
