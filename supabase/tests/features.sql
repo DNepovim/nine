@@ -316,6 +316,39 @@ begin
   end;
   perform set_config('request.jwt.claims', json_build_object('sub', v_admin)::text, true);
 
+  -- ── A public feature refuses a grant, a revoke and a tick ───────────────────
+  -- 20261218000000_public_refuses_grants.sql. Public beats every stack and override, so
+  -- a row written while it is public would only come back the day it went private again.
+  -- Deleting stays allowed: it leaves nothing behind.
+  update features set visibility = 'public' where key = 'arcade';
+  begin
+    perform set_user_feature(v_other, 'arcade', true);
+    assert false, 'a grant on a public feature should have been refused';
+  exception when others then
+    assert sqlerrm like '%is public%', 'wrong error: ' || sqlerrm;
+  end;
+  begin
+    perform set_user_feature(v_other, 'arcade', false);
+    assert false, 'a revoke on a public feature should have been refused';
+  exception when others then
+    assert sqlerrm like '%is public%', 'wrong error: ' || sqlerrm;
+  end;
+  begin
+    perform set_role_feature('tester', 'arcade', true);
+    assert false, 'a tick on a public feature should have been refused';
+  exception when others then
+    assert sqlerrm like '%is public%', 'wrong error: ' || sqlerrm;
+  end;
+  -- Taking away is still a write the functions accept, public or not.
+  perform set_user_feature(v_other, 'arcade', null);
+  perform set_role_feature('tester', 'arcade', false);
+  assert not exists (select 1 from user_features where feature_key = 'arcade'),
+    'no override should name a public feature';
+  assert not exists (select 1 from role_features
+                      where role_key = 'tester' and feature_key = 'arcade'),
+    'no tick should name a public feature';
+  update features set visibility = 'private' where key = 'arcade';
+
   -- ── Review Focus 3: overrides without a role still appear ───────────────────
   perform set_user_role(v_other, null);
   perform set_user_feature(v_other, 'arcade', true);
