@@ -119,7 +119,20 @@ export function ScoreRow({
       // vertical padding of its own any more — five of these are the tallest thing on
       // the intro screen, and the padding was the cheapest 30px on it.
       className="h-[18px] flex-row items-center rounded-lg px-2"
-      style={highlight ? { backgroundColor: accentColor + '20' } : undefined}
+      // The player's own row: a stronger tint than the faint wash it was, and a bar of the
+      // board's accent down its leading edge, so the row reads at a glance rather than
+      // having to be looked for. The bar is inset by the same pixels the row's padding
+      // loses, so nothing on the row shifts between mine and theirs.
+      style={
+        highlight
+          ? {
+              backgroundColor: accentColor + '33',
+              borderLeftWidth: 3,
+              borderLeftColor: accentColor,
+              paddingLeft: 5,
+            }
+          : undefined
+      }
     >
       <Text
         selectable={false}

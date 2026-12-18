@@ -16,6 +16,7 @@ import {
 import { StepFlow } from '@/components/overlays/step-flow'
 import { SummaryCard } from '@/components/overlays/summary-card'
 import { TextArea } from '@/components/overlays/text-area'
+import { VoteFinish } from '@/components/overlays/vote-finish'
 import { PrimaryButton } from '@/components/primary-button'
 import { DIAL_COLORS } from '@/constants/colors'
 import { TYPE } from '@/constants/typography'
@@ -172,14 +173,7 @@ export function RatingOverlay({
           ) : step === 'vote' ? (
             <View className="items-center">
               <NextVote options={options} onVote={onVote} onClose={close} view={view} />
-              <LinkButton
-                id="vote.dismiss"
-                className="mt-5"
-                icon="close-outline"
-                light={fill !== undefined}
-                label={view.settled ? <Trans>CLOSE</Trans> : <Trans>NOT NOW</Trans>}
-                onPress={close}
-              />
+              <VoteFinish view={view} fill={fill} notNow onClose={close} />
             </View>
           ) : step === 'words' ? (
             <View className="items-center">
