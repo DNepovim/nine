@@ -73,7 +73,7 @@ export function RunOverlays({
     tutorial,
     windowShut,
   } = control
-  const { setMenuOverlay } = dialogs
+  const { setAdminReturn, setMenuOverlay } = dialogs
   const { nickname, userId } = account
   const { setShowNicknameModal } = asks
   const { board, runSessionBoard, runSessionMedals } = boards
@@ -228,6 +228,8 @@ export function RunOverlays({
             // The intro with every board on offer, rather than the one we picked.
             send({ type: 'MENU' })
             setRunSession(null)
+            // The intro, even out of a run admin dealt: this button asks for every board.
+            setAdminReturn(null)
             setStepUpOpen(false)
           }}
         />

@@ -49,10 +49,12 @@ export function MenuDialogs({
   } = control
   const { setModeBeforeSession } = session
   const {
+    adminPage,
     challengeCard,
     howToPlay,
     menuOverlay,
     replayConsent,
+    setAdminReturn,
     setChallengeCard,
     setMenuOverlay,
     setShareInvite,
@@ -143,6 +145,7 @@ export function MenuDialogs({
           over it. ── */}
       {menuOverlay === 'admin' && (
         <AdminOverlay
+          openAt={adminPage}
           viewerId={userId}
           onPreview={(role, label) => {
             rolePreview.start(role, label)
@@ -197,6 +200,10 @@ export function MenuDialogs({
           userId={userId}
           nickname={nickname}
           onStart={(modeId, sessionId) => {
+            // Dealt from a challenge's page in admin — the only door that opens a card as
+            // `lab` — so HOME from this run goes back to that page. Any other door's run
+            // goes home to the intro.
+            setAdminReturn(challengeCard.state === 'lab' ? modeId : null)
             if (sessionId === null) {
               // The lab deals a challenge outside any session, which is the point
               // of it: no window, and so no standings to post to.

@@ -63,11 +63,15 @@ type Notes = {
 }
 
 export function AdminOverlay({
+  openAt = null,
   viewerId,
   onPreview,
   onOpenChallenge,
   onClose,
 }: {
+  // A challenge whose page this opens on, under CHALLENGES, rather than the hub: HOME from
+  // a run that page dealt, which is a step back onto it. Read once, on the way in.
+  openAt?: string | null
   // Who is reading, handed through to the people list so it can say which row is theirs.
   viewerId: string | null
   // Wear a role and go and look, handed through to the ROLES tab. Starting one takes this
@@ -80,7 +84,10 @@ export function AdminOverlay({
   onClose: () => void
 }) {
   const { t } = useLingui()
-  const [section, setSection] = useState<Section>('hub')
+  const [section, setSection] = useState<Section>(openAt === null ? 'hub' : 'challenges')
+  // `openAt`, spent on the first visit to CHALLENGES: BACK to the hub and in again is the
+  // gallery, as it is on every other way in.
+  const [firstPage, setFirstPage] = useState(openAt)
   // Bumped when the messages screen writes, so the badge on MESSAGES — and the figure
   // under it — answer for what the pile holds now rather than for what it held when this
   // overlay opened.
@@ -184,6 +191,7 @@ export function AdminOverlay({
   }, [section])
 
   const toHub = () => {
+    setFirstPage(null)
     setSection('hub')
   }
 
@@ -191,7 +199,13 @@ export function AdminOverlay({
     return <AdminAccess viewerId={viewerId} onPreview={onPreview} onBack={toHub} />
   }
   if (section === 'challenges') {
-    return <AdminChallenges onOpenChallenge={onOpenChallenge} onBack={toHub} />
+    return (
+      <AdminChallenges
+        initialPage={firstPage}
+        onOpenChallenge={onOpenChallenge}
+        onBack={toHub}
+      />
+    )
   }
   if (section === 'stats') return <AdminStats messagesOwed={owed} onBack={toHub} />
   if (section === 'knowledge') return <AdminKnowledge onBack={toHub} />

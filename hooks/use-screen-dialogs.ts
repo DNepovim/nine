@@ -10,6 +10,7 @@ import type { ScreenControl } from '@/hooks/use-run-control'
 import { useSplash } from '@/hooks/use-splash'
 import { useTutorialRequests } from '@/hooks/use-tutorial-request'
 import { useWelcome } from '@/hooks/use-welcome'
+import { challengeReturnOf } from '@/lib/admin/challenge-return'
 import { track } from '@/lib/analytics'
 import { OVERLAY_SCREENS, type MenuOverlayName } from '@/lib/intro-standing'
 import { newRunId } from '@/lib/run-id'
@@ -30,13 +31,18 @@ type TutorialDoor = 'welcome' | 'guide' | 'dev'
 // the menu overlay, the challenge card, the share sheet, the feedback bookmark, the title
 // dialogs, and the asks the app makes of itself — install, replay, update, the welcome.
 export function useScreenDialogs({ control }: { control: ScreenControl }) {
-  const { isMenu, isPaused, isPlaying, pauseRun, send } = control
+  const { isMenu, isPaused, isPlaying, mode, pauseRun, send } = control
   // Which menu-level overlay is open. Only one shows at a time, and the menu
   // itself is hidden while any of them is open — a single source of truth avoids
   // z-order/gating clashes between separate booleans.
   const [menuOverlay, setMenuOverlay] = useState<MenuOverlayName>('none')
-  // Whether the challenge lab was opened from the admin hub, so closing it goes back
-  // there rather than all the way out to the intro.
+  // The challenge whose page in admin dealt the live run, so HOME from that run goes back
+  // onto the page rather than out to the intro — see `challengeReturnOf`. Set by PLAY on
+  // the page, kept through PLAY AGAIN, spent on the way to the intro.
+  const [adminReturn, setAdminReturn] = useState<string | null>(null)
+  // The challenge page admin opens on, while it is being reopened by that HOME. Null on
+  // every other way into admin, which opens on the hub.
+  const [adminPage, setAdminPage] = useState<string | null>(null)
   // The challenge card the player pressed, and the dialog it opened. Held here rather
   // than in `menu-overlay.tsx`: a `ModalCard` mounted inside the paging panel would
   // scrim the panel rather than the screen.
@@ -77,6 +83,23 @@ export function useScreenDialogs({ control }: { control: ScreenControl }) {
   const replayConsent = useReplayConsent()
   const { done: splashDone } = useSplash()
   const { ready: updateReady, apply: applyUpdate } = useAppUpdate()
+
+  // Reaching the intro spends the way back: onto the challenge page the run was dealt
+  // from, if it was, and in any case never again for a later run.
+  useEffect(() => {
+    if (!isMenu || adminReturn === null) return
+    const page = challengeReturnOf(adminReturn, mode)
+    if (page !== null) {
+      setAdminPage(page)
+      setMenuOverlay('admin')
+    }
+    setAdminReturn(null)
+  }, [isMenu, adminReturn, mode])
+  // Admin opens on that page once. Closing it, or leaving it to deal the next run, puts
+  // the next opening back on the hub.
+  useEffect(() => {
+    if (menuOverlay !== 'admin') setAdminPage(null)
+  }, [menuOverlay])
 
   // Close advanced options whenever the game starts or resumes so that pausing
   // again always shows the pause screen, not the advanced options overlay.
@@ -133,6 +156,7 @@ export function useScreenDialogs({ control }: { control: ScreenControl }) {
   const welcome = useWelcome()
 
   return {
+    adminPage,
     applyUpdate,
     arcadeOpen,
     bookmarkRevealed,
@@ -143,6 +167,7 @@ export function useScreenDialogs({ control }: { control: ScreenControl }) {
     installPrompt,
     menuOverlay,
     replayConsent,
+    setAdminReturn,
     setArcadeOpen,
     setBookmarkRevealed,
     setChallengeCard,

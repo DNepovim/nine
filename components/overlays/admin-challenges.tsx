@@ -100,9 +100,13 @@ const asOpenSession = (session: AdminSession): OpenSession => ({
 })
 
 export function AdminChallenges({
+  initialPage = null,
   onOpenChallenge,
   onBack,
 }: {
+  // The challenge whose page is open on the way in — the one a run was just dealt from,
+  // when HOME from that run comes back here. Null opens on the gallery.
+  initialPage?: string | null
   // PLAY on a challenge's page. Up to the app root, which owns the dialog that deals it.
   onOpenChallenge: (modeId: string, session: OpenSession | null) => void
   onBack: () => void
@@ -112,7 +116,7 @@ export function AdminChallenges({
   const [tab, setTab] = useState<Tab>('gallery')
   // The challenge whose page is open over the gallery. State here, the way the planner
   // holds its form: reached from the gallery, and BACK returns to it.
-  const [page, setPage] = useState<string | null>(null)
+  const [page, setPage] = useState<string | null>(initialPage)
   const [sessions, setSessions] = useState<readonly AdminSession[]>([])
   const [ratings, setRatings] = useState<ReadonlyMap<string, ChallengeRating>>(new Map())
   const [openedAt, setOpenedAt] = useState(() => Date.now())
