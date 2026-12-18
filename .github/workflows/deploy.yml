@@ -88,7 +88,8 @@ jobs:
       # `--ref` also matters for a second reason: without it the CLI packages and
       # uploads the local project directory. `--wait` makes this job's result the
       # deploy's real outcome rather than "the run was created" — exit 11 is a
-      # failed run, 12 a canceled one.
+      # failed run, 12 a canceled one. The build, and with it the source map upload
+      # to PostHog, happens inside that EAS run — see .eas/workflows/deploy.yml.
       - name: Run the EAS deploy workflow
         env:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}

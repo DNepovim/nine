@@ -197,6 +197,9 @@ importers:
       eslint-plugin-unused-imports:
         specifier: ^4.4.1
         version: 4.4.1(@typescript-eslint/eslint-plugin@8.64.0(@typescript-eslint/parser@8.64.0(eslint@10.1.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.1.0(jiti@2.7.0))(typescript@5.9.3))(eslint@10.1.0(jiti@2.7.0))
+      hog:
+        specifier: 1.3.3
+        version: 1.3.3
       knip:
         specifier: ^6.27.0
         version: 6.27.0
@@ -2040,6 +2043,46 @@ packages:
 
   '@posthog/core@1.48.2':
     resolution: {integrity: sha512-zZNvsEg+YCezvJKeWdaZ77ngjKJvGnAEo31DIy2guYeDtZ5kNjJ4c6CkwqtmXmwNXjzOFGJyshzv3Fv2gHVJYA==}
+
+  '@posthog/hog-darwin-arm64@1.3.3':
+    resolution: {integrity: sha512-MDUE3ecU7B05r0VWG1GuAJchj38KRKcrQUZk2vEV7uJJupc/F9mOMDZWiCDrkhHPDHCjfhrxCn4Pod++o18yUg==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@posthog/hog-darwin-x64@1.3.3':
+    resolution: {integrity: sha512-ZMic1RJ+8Kbik0AauH1N4eIIoZVuNyRv+iXX1bFyuQvMNWOAoAUu0OL5qObwBHhVElwMFLpJepCdxkudmyCMUA==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@posthog/hog-linux-arm64-musl@1.3.3':
+    resolution: {integrity: sha512-wMS2oiRH6FCifqLyNevSRw/QOfpzPBVCZUz9FrDV96IvvcoRnmFZWM07MmhV92vEletirhG4wqen3XxAOyDQNQ==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@posthog/hog-linux-arm64@1.3.3':
+    resolution: {integrity: sha512-ha6is/iF0Llqc99ynhp2nFQA/Dsuu2FBxh0GbnZjBFSu6uWXrY9xGAzrKuabWAd6y8YBMKv3pGsb3EKy7LuecQ==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@posthog/hog-linux-x64-musl@1.3.3':
+    resolution: {integrity: sha512-Kk/frObWJ5faRZIalMJhhdN+ioWblHJrXmGYjLiqJWseovee6h9TV4/pYBMq4LzVmN5FvOgMs/eukxvWV86kMw==}
+    cpu: [x64]
+    os: [linux]
+
+  '@posthog/hog-linux-x64@1.3.3':
+    resolution: {integrity: sha512-Vo1TiEo9hHm24R8QT5fy//lDCRBBLCM7peoixSQgYQSlH+312fvSuCH4nFW5CwFlVtfZ3QJIlwKZ+R8pY58TgQ==}
+    cpu: [x64]
+    os: [linux]
+
+  '@posthog/hog-windows-arm64@1.3.3':
+    resolution: {integrity: sha512-PaVRH0SbKSKD8Vdy3HC+UV85EPGjRfUjDVtMFrj/Z/sDZxQK/q7VIrTsWvMbDeUREpDfMRwOjOR42C9elLdafQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@posthog/hog-windows-x64@1.3.3':
+    resolution: {integrity: sha512-g4EMSIjDWBD2cFRphojBocxXptCeIqq//eHMcB2COvTfZn53p3ThrV5edH8yMFOKfpbaF4jQcSfFJkN41tbPbg==}
+    cpu: [x64]
+    os: [win32]
 
   '@posthog/types@1.404.1':
     resolution: {integrity: sha512-i2Gei6ARfOSBeTN4s2yUP1p97s2UNI+1NWmtLjhnR/V6t3RFOfI1sBWKcJNWHjtoOCCWoAFU+PNPY6SgT2VtEQ==}
@@ -4389,6 +4432,11 @@ packages:
 
   hermes-parser@0.35.0:
     resolution: {integrity: sha512-9JLjeHxBx8T4CAsydZR49PNZUaix+WpQJwu9p2010lu+7Kwl6D/7wYFFJxoz+aXkaaClp9Zfg6W6/zVlSJORaA==}
+
+  hog@1.3.3:
+    resolution: {integrity: sha512-tVUCleMJRxGw8fba5EGXRD16veYOBEu86xpWd6872N95Z1YlRGM7dajjPqhmq3P6YWee1jdbj8s2LBUidxBGzQ==}
+    engines: {node: '>=18'}
+    hasBin: true
 
   hoist-non-react-statics@3.3.2:
     resolution: {integrity: sha512-/gGivxi8JPKWNm/W0jSmzcMPpfpPLc3dY/6GxhX2hQ9iGj3aDfklV4ET7NjKpSinLpJ5vafa9iiGIEZg10SfBw==}
@@ -9303,6 +9351,30 @@ snapshots:
     dependencies:
       '@posthog/types': 1.404.1
 
+  '@posthog/hog-darwin-arm64@1.3.3':
+    optional: true
+
+  '@posthog/hog-darwin-x64@1.3.3':
+    optional: true
+
+  '@posthog/hog-linux-arm64-musl@1.3.3':
+    optional: true
+
+  '@posthog/hog-linux-arm64@1.3.3':
+    optional: true
+
+  '@posthog/hog-linux-x64-musl@1.3.3':
+    optional: true
+
+  '@posthog/hog-linux-x64@1.3.3':
+    optional: true
+
+  '@posthog/hog-windows-arm64@1.3.3':
+    optional: true
+
+  '@posthog/hog-windows-x64@1.3.3':
+    optional: true
+
   '@posthog/types@1.404.1': {}
 
   '@radix-ui/primitive@1.1.3': {}
@@ -11852,6 +11924,17 @@ snapshots:
     dependencies:
       hermes-estree: 0.35.0
     optional: true
+
+  hog@1.3.3:
+    optionalDependencies:
+      '@posthog/hog-darwin-arm64': 1.3.3
+      '@posthog/hog-darwin-x64': 1.3.3
+      '@posthog/hog-linux-arm64': 1.3.3
+      '@posthog/hog-linux-arm64-musl': 1.3.3
+      '@posthog/hog-linux-x64': 1.3.3
+      '@posthog/hog-linux-x64-musl': 1.3.3
+      '@posthog/hog-windows-arm64': 1.3.3
+      '@posthog/hog-windows-x64': 1.3.3
 
   hoist-non-react-statics@3.3.2:
     dependencies:
