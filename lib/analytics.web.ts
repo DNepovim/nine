@@ -6,6 +6,7 @@ import {
   type AnalyticsEvent,
   type AnalyticsEvents,
 } from '@/lib/analytics-events'
+import type { CurrentScreen } from '@/lib/current-screen'
 import { env } from '@/lib/env'
 import { SHARE_URL } from '@/lib/invite-message'
 import { POSTHOG_HOST } from '@/lib/posthog-project'
@@ -27,6 +28,11 @@ const HOST = POSTHOG_HOST
 const PRODUCTION_HOST = new URL(SHARE_URL).hostname
 
 let started = false
+
+// The screen showing right now — see lib/current-screen.ts. Kept here as well as on the
+// client because the client may not exist yet: `start` registers whatever this holds by
+// then, so the first event of a visit cannot carry the screen the last visit ended on.
+let screen: CurrentScreen = 'splash'
 
 // The live client once `start` has run, and the calls that arrived before it did.
 // Everything below queues onto `waiting` until the client exists, then replays in
@@ -95,6 +101,7 @@ const start = (): void => {
   // session is the installed app or a browser tab — see types/install.ts. Both ride on
   // every event from here on, including the ones already queued in `waiting`.
   posthog.register({ build: BUILD_ID, install_mode: installMode() })
+  posthog.register_for_session({ current_screen: screen })
 
   client = posthog
   for (const fn of waiting) fn(posthog)
@@ -166,6 +173,19 @@ export const setReplayConsent = (granted: boolean): void => {
   withClient((p) => {
     if (granted) p.startSessionRecording()
     else p.stopSessionRecording()
+  })
+}
+
+// Where the player is, on every event from here on — `$exception` included, which is the
+// point: an unhandled error has no call site of ours to say which screen it broke on.
+// Per session for the same reason as the run context below: a screen does not outlive
+// the visit it was shown in. Also a step in the trail `track` leaves, so an exception
+// shows the screens that led to it as well as the one it happened on.
+export const setScreen = (next: CurrentScreen): void => {
+  screen = next
+  withClient((p) => {
+    p.addExceptionStep('screen', { current_screen: next })
+    p.register_for_session({ current_screen: next })
   })
 }
 
