@@ -1,5 +1,5 @@
 import { Trans } from '@lingui/react/macro'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ScrollView, Text, TextInput, View } from 'react-native'
 
 import { AdminScreen } from '@/components/overlays/admin-screen'
@@ -64,42 +64,91 @@ export function AdminFeature({
   const [noteHeight, setNoteHeight] = useState(0)
   const [reach, setReach] = useState<FeatureReach>({ roles: [], people: [] })
   const [loading, setLoading] = useState(true)
-  const [busy, setBusy] = useState(false)
+  // Only CONFIRM waits on a visibility write, and only so it cannot be pressed twice. No
+  // flag for the screen: one `busy` dimmed and shut the three options from the moment the
+  // screen opened and across every write, so the first tap on one landed on nothing — the
+  // bug 46ebbf2 fixed on the list and this screen brought back.
+  const [confirming, setConfirming] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Writes go out one after another. A tap on CONFIRM blurs the note first, and that
+  // blur's write carries the old visibility: sent side by side, whichever landed last
+  // would win. Queued, the later one always does.
+  const queue = useRef<Promise<void>>(Promise.resolve())
+  // How many writes are queued or in flight. Only the last reads back — an earlier one's
+  // read would put the old visibility on screen under a confirm still waiting its turn.
+  const waiting = useRef(0)
+  // The note the latest write carried, so a blur after a write that already sent the
+  // draft does not send it again.
+  const sentNote = useRef(feature.note ?? '')
+  // Whether any write has been sent since the screen opened. The opening read is from
+  // before it, so once this is set that read has nothing to say.
+  const wrote = useRef(false)
 
   const locked = row.key === PROTECTED_FEATURE
 
-  // The row and who it reaches, read together: a visibility write changes both.
-  const read = async () => {
-    const res = await readFeature(feature.key)
-    if (res.row !== null) setRow(res.row)
-    setReach(res.reach)
-    return res.error
+  // Visibility and note go to the server as one write, so each sends the other's current
+  // value — the draft note, not the one the row was opened with.
+  const write = (visibility: Feature['visibility'], nextNote: string) => {
+    waiting.current += 1
+    wrote.current = true
+    sentNote.current = nextNote
+    // A write is the admin acting again, so it is the one thing that clears a refusal
+    // still on screen. A later write landing cleanly must not hide an earlier one that
+    // was turned away.
+    if (waiting.current === 1) setError(null)
+    const run = async () => {
+      try {
+        const res = await setFeature(
+          feature.key,
+          visibility,
+          nextNote === '' ? null : nextNote,
+        )
+        if (res.error === null) onChanged()
+        else setError(res.error)
+        if (waiting.current > 1) return
+        // The row and who it reaches, read together: a visibility write changes both.
+        const back = await readFeature(feature.key)
+        if (waiting.current > 1) return
+        if (back.row !== null) setRow(back.row)
+        setReach(back.reach)
+        if (back.error !== null) setError((current) => current ?? back.error)
+      } catch (thrown) {
+        // Caught here so the queue stays usable: a rejected link would skip every write
+        // after it.
+        setError(thrown instanceof Error ? thrown.message : String(thrown))
+      } finally {
+        waiting.current -= 1
+      }
+    }
+    queue.current = queue.current.then(run)
+    return queue.current
   }
 
   useEffect(() => {
     void (async () => {
       const res = await readFeature(feature.key)
+      setLoading(false)
+      // A write started before this landed reads back for itself, and this read is from
+      // before it: applied, it would put the old visibility back on screen and the next
+      // note blur would send that back to the server.
+      if (wrote.current) return
       if (res.row !== null) setRow(res.row)
       setReach(res.reach)
       setError(res.error)
-      setLoading(false)
     })()
     // Read once on open, keyed on the feature. Every write below reloads deliberately.
   }, [feature.key])
 
-  // Visibility and note go to the server as one write, so each sends the other's current
-  // value — the draft note, not the one the row was opened with.
-  const write = async (visibility: Feature['visibility'], nextNote: string) => {
-    setBusy(true)
+  const confirm = async (visibility: Feature['visibility']) => {
+    setConfirming(true)
     // The switch moves on the confirm. A write and a read stand between the press and
     // the truth, and a control that shows nothing until both land is one you press again.
     setRow((current) => ({ ...current, visibility }))
-    const res = await setFeature(row.key, visibility, nextNote === '' ? null : nextNote)
-    const readError = await read()
-    setError(res.error ?? readError)
-    setBusy(false)
-    if (res.error === null) onChanged()
+    try {
+      await write(visibility, note)
+    } finally {
+      setConfirming(false)
+    }
   }
 
   return (
@@ -144,9 +193,12 @@ export function AdminFeature({
           // position starts the choice over from there.
           key={row.visibility}
           visibility={row.visibility}
-          disabled={busy || loading || locked}
+          // Not shut while the screen reads: the row the list handed over already says
+          // where the switch stands. Only the tables of who it reaches wait for the read.
+          disabled={locked}
+          confirming={confirming}
           onConfirm={(next) => {
-            void write(next, note)
+            void confirm(next)
           }}
         />
         {locked && (
@@ -164,9 +216,8 @@ export function AdminFeature({
           value={note}
           onChangeText={setNote}
           onBlur={() => {
-            if (note !== (row.note ?? '')) void write(row.visibility, note)
+            if (note !== sentNote.current) void write(row.visibility, note)
           }}
-          editable={!busy}
           placeholder="why"
           placeholderTextColor={DIM_INK}
           multiline

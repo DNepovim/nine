@@ -153,11 +153,10 @@ export function AdminRole({
                 // A hidden feature is faded: this stack decides nothing about it, and the
                 // switch that does is on the FEATURES tab.
                 faded: feature.visibility === 'hidden',
-                onPress: pending.has(feature.key)
-                  ? undefined
-                  : () => {
-                      void toggle(feature.key, on)
-                    },
+                disabled: pending.has(feature.key),
+                onPress: () => {
+                  void toggle(feature.key, on)
+                },
                 cells: [
                   <AdminTick on={on} />,
                   featureLabel(feature.key),
