@@ -27,9 +27,9 @@ const AnimatedPath = Animated.createAnimatedComponent(Path)
 // A tower on the wall of a besieged village, and the number it answers to.
 //
 // Damage is height, not a gauge: a tower knocked halfway down says what a bar under it
-// would say, and says it in the map's own language. At nought it is a stump of rubble that
-// still carries the number it died under — dialling that number does nothing, which is what
-// the flattened silhouette is there to tell you.
+// would say, and says it in the map's own language. At nought it is a stump of rubble with
+// an empty disc at its foot: the number it died under goes with it, because a number left
+// standing on rubble read as one still to be dialled.
 //
 // The shape is drawn by the hand in lib/siege-marks.ts, which is also the hand every
 // mountain on the sheet is drawn by. Nothing here is a rectangle: the tower leans, draws in
@@ -156,6 +156,10 @@ const TURN_MS = 130
 // turn — a number that changed the instant the key was pressed would have answered before
 // the stone was loosed, and one that waited for the dust would leave the old number sitting
 // there to be dialled again.
+//
+// A felled tower's number goes out on the same beat and does not come back. The tower keeps
+// the value in the siege — see `asked` in machines/siege.ts — but nothing answers to it, and
+// a number on rubble was read as one still to dial.
 export function TowerNumber({
   tower,
   x,
@@ -172,7 +176,16 @@ export function TowerNumber({
   face: string
 }) {
   const [shown, setShown] = useState(tower.value)
-  const turn = useSharedValue(1)
+  const fallen = tower.left === 0
+  const turn = useSharedValue(fallen ? 0 : 1)
+
+  useEffect(() => {
+    if (!fallen) return
+    turn.value = withDelay(
+      Math.max(0, STONE_MS - TURN_MS),
+      withTiming(0, { duration: TURN_MS }),
+    )
+  }, [fallen])
 
   useEffect(() => {
     if (shown === tower.value) return
