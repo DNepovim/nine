@@ -43,7 +43,14 @@ jobs:
         # Fails before the expensive build rather than mid-build if the
         # EXPO_PUBLIC_* values are missing from the EAS environment.
         run: pnpm check-env
-      - name: Build web (export + service worker)
+      # Exports with source maps, hands them to PostHog and deletes them before the
+      # service worker and the deploy ever see dist/ — see scripts/sourcemaps.js. The
+      # upload reads HOG_PERSONAL_API_KEY (a personal key with error_tracking:write),
+      # HOG_PROJECT_ID and HOG_HOST (https://eu.posthog.com) from this project's
+      # production environment on EAS, the key as a secret. They live here rather than
+      # in GitHub because this is where the build runs: the maps never exist anywhere
+      # else. Without them the build still ships, with minified stacks and no maps.
+      - name: Build web (export + source maps + service worker)
         run: pnpm run build:web
       - name: Deploy to EAS Hosting (production)
         run: pnpm dlx eas-cli@latest deploy --prod --non-interactive

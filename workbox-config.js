@@ -15,6 +15,9 @@ module.exports = {
     'assets/**/.pnpm/**',
   ],
   swDest: 'dist/sw.js',
+  // No maps for the worker either: nothing reads them, and dist/ ships no source maps —
+  // see scripts/sourcemaps.js.
+  sourcemap: false,
   // The Expo web bundle is large; raise the limit so it gets precached for offline use.
   maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
   // First install claims the page straight away, so the app is offline-capable from
