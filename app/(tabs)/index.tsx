@@ -14,6 +14,7 @@ import { RolePreviewBadge } from '@/components/role-preview-badge'
 import { SurfaceWash } from '@/components/surface-wash'
 import { BoardProvider } from '@/hooks/use-board'
 import { ChampionsProvider } from '@/hooks/use-champions'
+import { useCurrentScreen } from '@/hooks/use-current-screen'
 import { FlagsProvider } from '@/hooks/use-flags'
 import { useIntroStanding } from '@/hooks/use-intro-standing'
 import { useLaunchAsks } from '@/hooks/use-launch-asks'
@@ -69,6 +70,7 @@ export default function GameScreen() {
   const field = usePlayField({ control, boards, announcements, ending })
   const dying = useLifeLoss({ control, dialogs, field })
   const intro = useIntroStanding({ control, dialogs, account, asks, announcements })
+  useCurrentScreen({ control, dialogs, intro })
 
   const { email, pendingEmail, rolePreview, shownFeatures, updateNickname, userId } =
     account

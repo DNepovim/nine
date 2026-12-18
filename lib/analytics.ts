@@ -1,4 +1,5 @@
 import type { AnalyticsEvent, AnalyticsEvents } from '@/lib/analytics-events'
+import type { CurrentScreen } from '@/lib/current-screen'
 
 // The native half of analytics: nothing.
 //
@@ -23,6 +24,10 @@ export const setAdminOptOut = (_isAdmin: boolean): void => {
 }
 
 export const setReplayConsent = (_granted: boolean): void => {
+  // No native analytics yet.
+}
+
+export const setScreen = (_screen: CurrentScreen): void => {
   // No native analytics yet.
 }
 
