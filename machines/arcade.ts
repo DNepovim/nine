@@ -3,7 +3,7 @@ import { byStage, FIRST_STAGE } from '@/lib/arcade-stage'
 import { settlementName } from '@/lib/place-names'
 import { idSeed, seeded, type Rng } from '@/lib/rng'
 import { parTable, speedFactor } from '@/machines/scoring'
-import { decayed, FAST_HIT_THRESHOLD, NINE_DIAL, type Grid } from '@/modes'
+import { decayed, FAST_HIT_THRESHOLD, NINE_DIAL, sumOf, type Grid } from '@/modes'
 
 // The dial an arcade run is played on. The same nine keys as everywhere else: the mode
 // changes where a run goes, not what is pressed to get there. Named rather than reached
@@ -238,8 +238,53 @@ export function parValues(
 }
 
 // What every way at a crossroad costs from the grid as it stands when the crossroad opens.
-export function wayValues(grid: Grid, count: number, rng: Rng): readonly number[] {
-  return parValues(grid, count, rng, { min: PAR_MIN, max: PAR_MAX })
+//
+// `exclude` is the numbers the crossroad before this one offered: a fan that asks for the
+// same sums as the one the hero has just left reads as the same crossroad twice.
+export function wayValues(
+  grid: Grid,
+  count: number,
+  rng: Rng,
+  exclude: readonly number[] = [],
+): readonly number[] {
+  return parValues(grid, count, rng, { min: PAR_MIN, max: PAR_MAX, exclude })
+}
+
+// A crossroad the hero comes back to holding a sum that one of its ways answers to.
+//
+// The rule is that the number the hero arrives with is never one of the ways: reached by a
+// retreat or a fight the hero was driven out of, a fan grown long ago can offer exactly the
+// sum the dial now shows, which is a way already taken before a key is touched. Such a way
+// is given a new number — worked out from the grid the hero holds, and off every number the
+// fan or the crossroad behind it already uses. Ways that do not clash are left alone, so a
+// crossroad changes only where it had to.
+export function clearWays(
+  map: ArcadeMap,
+  id: string,
+  grid: Grid,
+  seed: number,
+): ArcadeMap {
+  const at = map[id]
+  if (at === undefined) return map
+  const sum = sumOf(ARCADE_DIAL, grid)
+  if (!at.ways.some((way) => way.value === sum)) return map
+
+  const behind =
+    at.from === null ? [] : (map[at.from]?.ways.map((way) => way.value) ?? [])
+  const used = new Set<number>([sum, ...behind, ...at.ways.map((way) => way.value)])
+  const rng = rngFor(seed, `clear:${id}:${sum}`)
+  const ways = at.ways.map((way) => {
+    if (way.value !== sum) return way
+    const [value] = parValues(grid, 1, rng, {
+      min: PAR_MIN,
+      max: PAR_MAX,
+      exclude: [...used],
+    })
+    if (value === undefined) return way
+    used.add(value)
+    return { ...way, value }
+  })
+  return { ...map, [id]: { ...at, ways } }
 }
 
 // The fan out of one crossroad, and the crossroads at the far ends of it.
@@ -267,7 +312,11 @@ export function openCrossroad(
   if (at.ways.length > 0) return map
 
   const count = pick(WAY_COUNTS, rng) ?? 3
-  const values = wayValues(grid, count, rng)
+  // Not the sums the crossroad behind offered. A way in is one of them, so this also keeps
+  // the number the hero just dialled off the fan it arrives at.
+  const behind =
+    at.from === null ? [] : (map[at.from]?.ways.map((way) => way.value) ?? [])
+  const values = wayValues(grid, count, rng, behind)
   if (values.length === 0) return map
 
   // Rolled on a stream of its own rather than on the fan's, so adding walls to the map

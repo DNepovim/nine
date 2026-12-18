@@ -13,7 +13,7 @@ import {
 } from '@/constants/siege'
 import { FIRST_STAGE, STAGE_FULL } from '@/lib/arcade-stage'
 import { computePar, parTable } from '@/machines/scoring'
-import { NINE_DIAL, type Grid } from '@/modes'
+import { NINE_DIAL, sumOf, type Grid } from '@/modes'
 
 import {
   advance,
@@ -483,5 +483,15 @@ describe('the schedule a village sends its warriors on', () => {
     expect(result.lost).toBe(false)
     expect(result.siege.warriors).toHaveLength(3)
     expect(result.siege.nextAt).toBeGreaterThan(full.nextAt)
+  })
+})
+
+describe('the number the hero arrives with', () => {
+  it('is never the number of a tower', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const siege = newSiege('1.2', STAGE_FULL, seed, busy, 0)
+      const arrived = sumOf(NINE_DIAL, busy)
+      expect(siege.towers.map((tower) => tower.value)).not.toContain(arrived)
+    }
   })
 })

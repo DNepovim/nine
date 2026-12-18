@@ -30,6 +30,7 @@ import {
 } from '@/machines/ambush'
 import {
   ARCADE_DIAL,
+  clearWays,
   crossroadClock,
   deepen,
   isStrike,
@@ -719,6 +720,8 @@ export function useArcadeRun() {
           // at, which is still a way.
           return {
             ...r,
+            // The number the hero comes back holding must not be one of the ways here.
+            map: clearWays(r.map, back, r.grid, r.seed),
             at: back,
             phase: 'bloom',
             moving: null,
@@ -914,6 +917,7 @@ export function useArcadeRun() {
           r.phase === 'driven'
             ? {
                 ...r,
+                map: clearWays(r.map, r.at, r.grid, r.seed),
                 phase: 'bloom',
                 moving: null,
                 ambush: null,

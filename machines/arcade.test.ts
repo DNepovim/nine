@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
 import { computePar, parTable } from '@/machines/scoring'
-import { NINE_DIAL, type Grid } from '@/modes'
+import { NINE_DIAL, sumOf, type Grid } from '@/modes'
 
 import {
+  clearWays,
   crossroadClock,
   deepen,
   idSeed,
@@ -611,5 +612,48 @@ describe('deepen', () => {
       const { map, at } = deepen(newMap(seed), START, zeros, seed, 9)
       expect(map[at]?.fortified).toBe(false)
     }
+  })
+})
+
+describe('a crossroad after another', () => {
+  it('never offers a sum the crossroad behind it offered', () => {
+    for (let seed = 1; seed <= 40; seed++) {
+      const first = openCrossroad(newMap(seed), START, busy, seed)
+      const behind = first[START]?.ways.map((way) => way.value) ?? []
+      const next = first[START]?.ways[0]?.to
+      if (next === undefined) continue
+      const second = openCrossroad(first, next, busy, seed)
+      for (const way of second[next]?.ways ?? []) {
+        expect(behind).not.toContain(way.value)
+      }
+    }
+  })
+})
+
+describe('clearWays', () => {
+  it('renumbers a way that answers to the sum the hero holds, and nothing else', () => {
+    const opened = openCrossroad(newMap(5), START, busy, 5)
+    const here = opened[START]
+    const target = here?.ways[1]
+    if (here === undefined || target === undefined) throw new Error('no fan')
+    // The hero comes back holding a grid whose sum is exactly that way's number.
+    const held: Grid = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    const sum = sumOf(NINE_DIAL, held)
+    const clashing = {
+      ...opened,
+      [START]: {
+        ...here,
+        ways: here.ways.map((way, i) => (i === 1 ? { ...way, value: sum } : way)),
+      },
+    }
+    const after = clearWays(clashing, START, held, 5)[START]?.ways ?? []
+    expect(after.map((way) => way.value)).not.toContain(sum)
+    expect(after).toHaveLength(here.ways.length)
+    expect(after[0]?.value).toBe(here.ways[0]?.value)
+  })
+
+  it('hands back the same map when nothing clashes', () => {
+    const opened = openCrossroad(newMap(5), START, busy, 5)
+    expect(clearWays(opened, START, zeros, 5)).toBe(opened)
   })
 })
