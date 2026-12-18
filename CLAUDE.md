@@ -150,15 +150,15 @@ Work worth a document goes through seven stages, one skill each, and they **chai
 brainstorm → shape → spec → build → verify → review → ship
 ```
 
-| Stage           | Skill        | Produces                                                             |
-| --------------- | ------------ | -------------------------------------------------------------------- |
-| **brainstorm**  | `brainstorm` | Costed directions for an itch. Decides nothing. Optional.            |
-| **shape**       | `shape`      | The appetite, the boundary, the rabbit holes, and the **track**.     |
-| **spec**        | `spec`       | The contract: domain words, files, data, gates, acceptance criteria. |
-| **build**       | `build`      | The code, task by task, against those criteria.                      |
-| **verify**      | `verify`     | A pass or fail per criterion. Hands **backwards** on a failure.      |
-| **code review** | `review`     | `/code-review` and the house pass. Also hands backwards.             |
-| **ship**        | `ship`       | Commit, branch + PR or `main`, and the offer to **`deploy`**.        |
+| Stage           | Skill        | Produces                                                                                                    |
+| --------------- | ------------ | ----------------------------------------------------------------------------------------------------------- |
+| **brainstorm**  | `brainstorm` | Costed directions for an itch. Decides nothing. Optional.                                                   |
+| **shape**       | `shape`      | The appetite, the boundary, the rabbit holes, and the **track**.                                            |
+| **spec**        | `spec`       | The contract: domain words, files, data, gates, acceptance criteria.                                        |
+| **build**       | `build`      | The code, task by task, against those criteria.                                                             |
+| **verify**      | `verify`     | A pass or fail per criterion. Hands **backwards** on a failure.                                             |
+| **code review** | `review`     | `/code-review` and the house pass. Also hands backwards.                                                    |
+| **ship**        | `cairn:land` | Commit, branch + PR or `main`, and the offer to **`deploy`**. Repo rules: `.claude/skills/sdlc/LANDING.md`. |
 
 The state lives on disk — `docs/work/<date>-<slug>/spec.md` and `plan.md` — so any stage can be run in a session that knows nothing about the ones before it. `.claude/skills/sdlc/PROTOCOL.md` owns that format; **`sdlc`** is the status board (`/sdlc`) and the dispatcher for work whose stage isn't obvious.
 

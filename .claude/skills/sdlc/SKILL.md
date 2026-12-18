@@ -16,14 +16,14 @@ because the state is on disk:
 | build       | **`build`**      | The code, against the criteria.             |
 | verify      | **`verify`**     | Does it do what the spec said?              |
 | code review | **`review`**     | Is it code this repo wants to keep?         |
-| ship        | **`ship`**       | Commit, PR or `main`, and the deploy offer. |
+| ship        | **`cairn:land`** | Commit, PR or `main`, and the deploy offer. |
 
 Read `.claude/skills/sdlc/PROTOCOL.md` — it owns the work-item format, the loading
 rule, the order guard, the advisor and the hand-off, and every skill above obeys it.
 
 The stages **chain**: each invokes the next when it finishes, and puts its questions
 to the **`sdlc-advisor`** agent (`.claude/agents/sdlc-advisor.md`) before the user. A
-piece of work started at any stage runs through to `ship` and stops for the user only
+piece of work started at any stage runs through to the ship stage and stops for the user only
 where the advisor says the decision is theirs — and at the deploy offer.
 
 ## `/sdlc` — the status board

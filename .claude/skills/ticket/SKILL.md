@@ -205,7 +205,7 @@ That line is the whole link, and the only one: it is how a cold session gets fro
 branch back to the ticket. `PROTOCOL.md` documents the field.
 
 **Onward.** `In Testing` and `Hotovo` are moved by hand — no skill does it today, and
-`ship` has never heard of Jira. Offer the move when a pickup's work is visibly past
+`cairn:land` has never heard of Jira. Offer the move when a pickup's work is visibly past
 In Development, and transition only on the user's word.
 
 ## Guidelines

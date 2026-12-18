@@ -70,7 +70,7 @@ somewhere and pays for when it is broken:
 
 `/code-review` already covered simplification, so there is no separate `simplify` pass.
 If Steps 1–3 changed any code, run `pnpm typecheck` and the tests of the files you
-touched. Leave the full **`check`** to `ship`.
+touched. Leave the full **`check`** to the ship stage.
 
 ## Step 5 — Write it up and hand off
 
@@ -83,13 +83,13 @@ is the one that pays off — it is where the next `brainstorm` starts.
 - **Something needs real work** — `Next: /build <slug>`, and say what reopens. Back
   through **`verify`** afterwards; a fix that skipped verification is an unverified
   build with a review attached.
-- **Clean** — `Next: /ship <slug>`.
+- **Clean** — `Next: /cairn:land <slug>`.
 
 ## Hand off
 
 Write `Next:`, then invoke that skill — **`build`** when something reopened (counted
-as going backwards, per the protocol), otherwise **`ship`**:
+as going backwards, per the protocol), otherwise **`cairn:land`** (the ship stage):
 
-`Next: /ship <slug>` — checks, the news entry, the commit, the branch or `main`, and
-the deploy offer. `ship` reads this item's spec for the _why_ behind the commit and
+`Next: /cairn:land <slug>` — checks, the news entry, the commit, the branch or `main`, and
+the deploy offer. `cairn:land` reads `.claude/skills/sdlc/LANDING.md` and this item's spec for the _why_ behind the commit and
 the PR.

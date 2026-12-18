@@ -27,7 +27,7 @@ not cite: get the shape from `--stat`, then `git diff -- <paths>` for the two or
 three files that carry the actual decision.
 
 **Checks must be green before committing.** If the caller already ran the
-**`check`** skill in this turn (`ship` does), don't run it again. Otherwise run it
+**`check`** skill in this turn (`cairn:land` does), don't run it again. Otherwise run it
 now; if anything can't be made green, stop and report rather than committing
 failing code.
 

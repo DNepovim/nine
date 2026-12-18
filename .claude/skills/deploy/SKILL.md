@@ -43,7 +43,7 @@ Report the commit that will go out: short sha and subject. Then:
 
 - **Tree dirty, or branch ahead of `origin/main`** — say so plainly and ask
   whether to ship `origin/main` as it stands or commit and push first. The
-  **`ship`** skill owns getting work onto `main`; don't reimplement it here.
+  **`cairn:land`** skill owns getting work onto `main`; don't reimplement it here.
 - **Not on `main`** — the deploy still takes `main`. Say it out loud.
 
 ## Step 2 — Check the ref

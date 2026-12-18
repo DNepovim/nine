@@ -82,7 +82,7 @@ Ask (advisor first), with a recommendation based on what Steps 3 and 4 turned up
 Send it in the same advisor call as the appetite when Step 3 already shows the
 answer — one round trip, not two:
 
-- **Small** — shape → **`build`** → **`verify`** → **`ship`**. No `spec.md` contract
+- **Small** — shape → **`build`** → **`verify`** → **`cairn:land`**. No `spec.md` contract
   section and no `plan.md`; the tasks and the acceptance criteria go straight into
   this document, briefly. Recommend this when nothing new is being named, the schema
   is untouched, and the whole thing is one sitting.

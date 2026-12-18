@@ -12,7 +12,7 @@ brainstorm → shape → spec → build → verify → review → ship
 
 `brainstorm` is optional — it exists for an itch, not for a task. `spec` is skipped
 on the **small** track. `verify` and `review` both hand **backwards** when they find
-something; only `ship` ends the cycle.
+something; only the ship stage (`cairn:land`, per `LANDING.md`) ends the cycle.
 
 Each stage **runs the next one itself** (see the hand-off below), and puts its
 questions to the **`sdlc-advisor`** agent before the user (see Asking). The user is
@@ -54,7 +54,7 @@ Started: 2026-10-07
 - **Next** — the literal command to type next. A stage that hands backwards writes
   the backwards command here.
 - **Track** — `small` or `full`, decided by `shape`.
-- **Branch** — written by `shape` as an intention; `ship` is what actually creates it.
+- **Branch** — written by `shape` as an intention; `cairn:land` is what actually creates it.
 - **Ticket** — the Jira key, written by **`ticket`**. Absent on work that never got
   one; never invented by another stage.
 
@@ -142,7 +142,7 @@ Every later stage and every advisor pays to read what an earlier stage wrote. So
 
 The chain stops only when:
 
-- **`ship` finishes.** The deploy offer at its end is the last thing the user sees;
+- **The ship stage (`cairn:land`) finishes.** The deploy offer at its end is the last thing the user sees;
   deploying is never part of the chain.
 - **A question was escalated** and the user has to answer it. After the answer, carry
   on and keep chaining.

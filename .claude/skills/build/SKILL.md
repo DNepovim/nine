@@ -26,7 +26,7 @@ player sees, the **`design-guide`** skill before choosing a colour, a size or a 
   meaningless.
 - **The full check suite.** **`verify`** owns `pnpm check`. Run the tests you touched
   and typecheck when you suspect it; don't run the gate eight times.
-- **Committing.** **`ship`** owns that, at the end of the cycle.
+- **Committing.** **`cairn:land`** owns that, at the ship stage.
 - **Tidying the neighbourhood.** A refactor the spec didn't ask for belongs in its own
   work item. Note it, move on.
 
