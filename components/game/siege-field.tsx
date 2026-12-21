@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Animated, { useAnimatedStyle, type SharedValue } from 'react-native-reanimated'
 
 import { SiegeBlow } from '@/components/game/siege-blow'
+import { SiegeFlame } from '@/components/game/siege-flame'
 import { SiegeRampart } from '@/components/game/siege-rampart'
 import { SiegeTower, TOWER_DISC, TowerNumber } from '@/components/game/siege-tower'
 import { SiegeWarrior } from '@/components/game/siege-warrior'
@@ -204,6 +205,9 @@ export function SiegeField({
           hatch={hatch}
           face={face}
         />
+      ))}
+      {wall.map(({ tower, x, y }) => (
+        <SiegeFlame key={tower.id} tower={tower} x={x} y={y} blood={blood} />
       ))}
       {/* Every number over every tower — see the note at the top of siege-tower.tsx. */}
       {wall.map(({ tower, x, y }) => (

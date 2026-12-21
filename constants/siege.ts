@@ -22,6 +22,12 @@ export const TOWERS_FULL = 6
 export const TOWER_HITS_ONE = 2
 export const TOWER_HITS_FULL = 4
 
+// What a strike — a tower reached by the shortest route there is — takes off it: two hits
+// rather than one, and no longer the whole tower. A first-stage tower stands for two, so it
+// still comes down to a clean answer; what changes is the later, taller wall, where reading
+// it is worth a hit more than hurrying at it but no longer skips the climb.
+export const STRIKE_HITS = 2
+
 // The press band every number in a siege is drawn from. Cheaper than a fan's three to
 // four, because a crossroad asks for one number and a siege asks for dozens.
 export const SIEGE_PAR_MIN = 2
@@ -135,6 +141,10 @@ export const GATE_DROP = 13
 // damage rather than a thing that happened at the same time.
 export const ARROW_MS = 170
 export const STONE_MS = 300
+
+// How long a tower takes to settle after a hit. Shared by the tower and the flame on it, so
+// the fire sinks on the tower's own beat rather than on a copy of its number.
+export const CHIP_MS = 220
 
 // What each shot leaves: dust off the stone, blood off the arrow. Longer than the shot by
 // some way — the shot is the event and this is it settling.

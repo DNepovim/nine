@@ -4,6 +4,7 @@ import {
   SIEGE_PAR_MAX,
   SIEGE_PAR_MIN,
   SPAWN_FIRST_ONE,
+  STRIKE_HITS,
   TOWER_HITS_FULL,
   TOWER_HITS_ONE,
   TOWERS_FULL,
@@ -36,7 +37,7 @@ const zeros: Grid = [0, 0, 0, 0, 0, 0, 0, 0, 0]
 const busy: Grid = [3, 7, 1, 9, 2, 4, 0, 6, 8]
 
 // A fight some way into an answer that has wandered, which is what a chip takes: a tower
-// only comes down whole when the route to it was exactly par, so every test about chipping
+// only takes a strike when the route to it was exactly par, so every test about chipping
 // has to be a test about a route that was not.
 const scrambled = (siege: Siege): Siege => ({ ...siege, presses: 99 })
 
@@ -282,15 +283,24 @@ describe('land', () => {
   describe('a clean route', () => {
     const par = computePar(NINE_DIAL, zeros, first.value)
 
-    it('fells the tower whole, however many hits it had left', () => {
-      const tall = {
-        ...siege,
-        towers: siege.towers.map((t) => (t.id === first.id ? { ...t, left: 5 } : t)),
-        presses: par - 1,
+    const standingFor = (left: number): Siege => ({
+      ...siege,
+      towers: siege.towers.map((t) => (t.id === first.id ? { ...t, left } : t)),
+      presses: par - 1,
+    })
+
+    it('takes a strike off a tall tower and leaves it standing', () => {
+      const hit = land(standingFor(5), 0, first.value, zeros, 0)
+      expect(hit.tower?.left).toBe(5 - STRIKE_HITS)
+      expect(hit.siege.blow?.tower).toEqual({ id: first.id, felled: false })
+    })
+
+    it('fells a tower that had a strike or fewer left', () => {
+      for (const left of [1, STRIKE_HITS]) {
+        const hit = land(standingFor(left), 0, first.value, zeros, 0)
+        expect(hit.tower?.left).toBe(0)
+        expect(hit.siege.blow?.tower).toEqual({ id: first.id, felled: true })
       }
-      const hit = land(tall, 0, first.value, zeros, 0)
-      expect(hit.tower?.left).toBe(0)
-      expect(hit.siege.blow?.tower).toEqual({ id: first.id, felled: true })
     })
 
     it('chips by one when a press was wasted on the way', () => {

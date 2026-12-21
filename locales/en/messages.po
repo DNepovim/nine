@@ -2946,8 +2946,8 @@ msgid "Reach 25 hits in one run before losing a life."
 msgstr "Reach 25 hits in one run before losing a life."
 
 #: components/overlays/how-to-play-adventure.tsx:136
-msgid "Reach a tower’s number by the shortest route there is and the whole tower comes down at once, however many hits it had left. Waste a move getting there and you only chip it. Reading the wall is worth more than hurrying at it."
-msgstr "Reach a tower’s number by the shortest route there is and the whole tower comes down at once, however many hits it had left. Waste a move getting there and you only chip it. Reading the wall is worth more than hurrying at it."
+msgid "Reach a tower’s number by the shortest route there is and it takes two hits at once instead of one. Waste a move getting there and you only chip it. A tower that has been hit burns. Reading the wall is worth more than hurrying at it."
+msgstr "Reach a tower’s number by the shortest route there is and it takes two hits at once instead of one. Waste a move getting there and you only chip it. A tower that has been hit burns. Reading the wall is worth more than hurrying at it."
 
 #: constants/achievements.ts:329
 msgid "Reach the ×8 multiplier."

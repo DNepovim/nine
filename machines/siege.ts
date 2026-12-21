@@ -6,6 +6,7 @@ import {
   SPAWN_EVERY_ONE,
   SPAWN_FIRST_FULL,
   SPAWN_FIRST_ONE,
+  STRIKE_HITS,
   TOWER_HITS_FULL,
   TOWER_HITS_ONE,
   TOWERS_FULL,
@@ -230,11 +231,11 @@ const walked = (warrior: Warrior, now: number): number =>
 // back into the pool the moment it is gone from the tower, so a man can be sent out under
 // it later.
 //
-// And a tower reached by the shortest route there is comes down whole, however many hits it
-// was standing for. That is the one thing in a siege that rewards reading the wall rather
+// And a tower reached by the shortest route there is takes `STRIKE_HITS` instead of one,
+// which brings a short tower down whole and a tall one two steps nearer. That is the one thing in a siege that rewards reading the wall rather
 // than hurrying at it: `accuracyFactor` is the curve a hit is scored by everywhere else in
 // the app, and it is 1 only when the player spent exactly par — so a clean answer is worth
-// the whole tower and a scrambled one is worth the chip it always was. Par is measured from
+// a strike and a scrambled one is worth the chip it always was. Par is measured from
 // `refGrid`, the dial as it stood when this answer began, for the same reason a target's par
 // is: a route has to be counted from where the player started dialling.
 export function land(
@@ -262,7 +263,7 @@ export function land(
         computePar(ADVENTURE_DIAL, siege.refGrid, nextSum),
         spent.presses,
       ) === 1
-    const left = clean ? 0 : struck.left - 1
+    const left = Math.max(0, struck.left - (clean ? STRIKE_HITS : 1))
     const chipped: Tower = {
       ...struck,
       left,

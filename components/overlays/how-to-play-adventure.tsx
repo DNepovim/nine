@@ -107,8 +107,8 @@ export function HowToPlayAdventure({
       </HowToPlayCard>
       {/* The siege. Four things a player cannot safely find out by playing: that a
           wall is a fight, that a tower is chipped by arriving at its number rather
-          than sitting on it, that a route of exactly par brings the whole tower
-          down — which is the one thing in the mode that pays for reading rather
+          than sitting on it, that a route of exactly par takes two hits off a tower
+          rather than one — which is the one thing in the mode that pays for reading rather
           than hurrying, and which nothing on the screen announces — and that a
           walled village is the only food on the map, which is what turns the fight
           from a risk worth avoiding into the thing a hungry run has to walk
@@ -134,9 +134,9 @@ export function HowToPlayAdventure({
         </HowToPlayBullet>
         <HowToPlayBullet color={GAME_SCALE[4]}>
           <Trans>
-            Reach a tower’s number by the shortest route there is and the whole tower
-            comes down at once, however many hits it had left. Waste a move getting there
-            and you only chip it. Reading the wall is worth more than hurrying at it.
+            Reach a tower’s number by the shortest route there is and it takes two hits at
+            once instead of one. Waste a move getting there and you only chip it. A tower
+            that has been hit burns. Reading the wall is worth more than hurrying at it.
           </Trans>
         </HowToPlayBullet>
         <HowToPlayBullet color={GAME_SCALE[4]}>

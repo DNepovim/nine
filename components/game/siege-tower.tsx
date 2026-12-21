@@ -11,7 +11,7 @@ import Animated, {
 } from 'react-native-reanimated'
 import Svg, { Circle, Path } from 'react-native-svg'
 
-import { STONE_MS } from '@/constants/siege'
+import { CHIP_MS, STONE_MS } from '@/constants/siege'
 import { mapLabel } from '@/constants/theme'
 import {
   TOWER_REACH,
@@ -76,7 +76,6 @@ const FONT = 7.5
 // a tower damaged by the dial rather than by the shot crossing the ground at it — and the
 // whole of what the stone is for is that the player sees the cause reach the effect. See
 // siege-blow.tsx, which looses it.
-const CHIP_MS = 220
 
 export function SiegeTower({
   tower,
